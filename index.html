@@ -13,7 +13,7 @@
   #top { display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; border-bottom:3px solid #141414; padding-bottom:6px; }
   #clock { font-size:44px; font-weight:700; line-height:1; letter-spacing:2px; }
   #date { font-size:20px; color:#444; margin-top:5px; }
-  #weather { text-align:right; padding-top:26px; }
+  #weather { text-align:right; padding-top:34px; }
   #temp { font-size:40px; font-weight:700; line-height:1; }
   #temp small { font-size:20px; color:#555; }
   #verdict { font-size:20px; font-weight:700; margin-top:6px; }
@@ -82,6 +82,7 @@
   #themebtn { position:absolute; top:10px; right:16px; z-index:5; font-family:inherit; font-size:15px; font-weight:700; background:#fff; color:#141414; border:2.5px solid #141414; border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:4px 14px; }
   body.night #themebtn { background:#1a2129; color:#f2f5f7; border-color:#f2f5f7; }
   body.night #tmap .placenames { fill:#f2f5f7; }
+  body.night #tmap .placenames circle { fill:#101418; stroke:#f2f5f7; }
 </style>
 </head>
 <body>
@@ -112,7 +113,7 @@
   </div>
 </div>
 
-<div id="traffic"><h3>揸車去邊度塞唔塞 <small>運輸署實時行車時間 · 綠暢順 黃緩慢 紅擠塞</small></h3>
+<div id="traffic"><h3>揸車去邊度塞唔塞 <small>運輸署實時車速估算 · 綠暢順 黃緩慢 紅擠塞</small></h3>
 <svg id="tmap" width="100%" height="96" viewBox="0 0 980 118" preserveAspectRatio="xMidYMid meet">
   <path d="M0 96 Q180 78 330 92 Q520 108 700 94 Q860 82 980 96 L980 118 L0 118 Z" fill="#bfe3f2" stroke="none"/>
   <text x="430" y="112" font-size="13" fill="#5b87a0">海</text>
@@ -120,22 +121,22 @@
     <path id="ln-tuenmun" d="M300 52 Q190 34 96 42" stroke="#bbb" stroke-width="7"/>
     <path id="ln-tsuenwan" d="M300 52 Q420 34 512 40" stroke="#bbb" stroke-width="7"/>
     <path id="ln-tsingyi" d="M300 60 Q440 84 548 82" stroke="#bbb" stroke-width="7"/>
-    <path id="ln-shatin" d="M512 40 Q610 16 694 20" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-shatin" d="M512 36 Q700 -2 884 26" stroke="#bbb" stroke-width="7"/>
     <path id="ln-laichikok" d="M512 40 Q580 44 632 48" stroke="#bbb" stroke-width="7"/>
     <path id="ln-mongkok" d="M632 48 Q692 50 748 52" stroke="#bbb" stroke-width="7"/>
-    <path id="ln-wongtaisin" d="M752 52 Q820 40 884 34" stroke="#bbb" stroke-width="7"/>
-    <path id="ln-tst" d="M748 58 Q768 78 782 90" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-wongtaisin" d="M512 44 Q700 30 884 52" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-tst" d="M552 82 Q670 96 782 90" stroke="#bbb" stroke-width="7"/>
   </g>
   <g class="placenames" font-size="17" font-weight="700" fill="#141414" text-anchor="middle">
     <circle cx="300" cy="54" r="8" fill="#141414"/><text x="300" y="34">深井（屋企）</text>
-    <circle cx="92" cy="42" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="92" y="24">屯門</text><text id="tm-tuenmun" x="92" y="66" font-size="15" fill="#555">-- 分鐘</text>
-    <circle cx="512" cy="40" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="512" y="22">荃灣</text><text id="tm-tsuenwan" x="512" y="64" font-size="15" fill="#555">-- 分鐘</text>
-    <circle cx="552" cy="82" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="552" y="66">青衣</text><text id="tm-tsingyi" x="610" y="88" font-size="15" fill="#555">-- 分鐘</text>
-    <circle cx="698" cy="20" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="698" y="14">沙田</text><text id="tm-shatin" x="762" y="26" font-size="15" fill="#555">-- 分鐘</text>
-    <circle cx="636" cy="48" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="636" y="32">荔枝角</text><text id="tm-laichikok" x="636" y="72" font-size="15" fill="#555">-- 分鐘</text>
-    <circle cx="752" cy="52" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="752" y="36">旺角</text><text id="tm-mongkok" x="820" y="58" font-size="15" fill="#555">-- 分鐘</text>
-    <circle cx="784" cy="92" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="842" y="88">尖沙咀</text><text id="tm-tst" x="842" y="108" font-size="15" fill="#555">-- 分鐘</text>
-  <circle cx="888" cy="34" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="888" y="18">黃大仙</text><text id="tm-wongtaisin" x="888" y="58" font-size="15" fill="#555">-- 分鐘</text>
+    <circle cx="92" cy="42" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="92" y="24">屯門</text><text id="tm-tuenmun" x="92" y="66" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="512" cy="40" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="512" y="22">荃灣</text><text id="tm-tsuenwan" x="512" y="64" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="552" cy="82" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="552" y="66">青衣</text><text id="tm-tsingyi" x="610" y="88" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="888" cy="26" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="888" y="14">沙田</text><text id="tm-shatin" x="888" y="48" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="636" cy="48" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="636" y="32">荔枝角</text><text id="tm-laichikok" x="636" y="72" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="752" cy="52" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="752" y="36">旺角</text><text id="tm-mongkok" x="820" y="58" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="784" cy="92" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="842" y="88">尖沙咀</text><text id="tm-tst" x="842" y="108" font-size="15" fill="#888">-- 分鐘</text>
+  <circle cx="888" cy="52" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="888" y="76">黃大仙</text><text id="tm-wongtaisin" x="888" y="94" font-size="15" fill="#888">-- 分鐘</text>
   </g>
 </svg></div>
 <div id="foot">
@@ -401,21 +402,60 @@ function loadTraffic() {
     var speeds = {}, m;
     var re = /<segment_id>(\d+)<\/segment_id><speed>([\d.]+)<\/speed><valid>Y<\/valid>/g;
     while ((m = re.exec(xhr.responseText)) !== null) speeds[m[1]] = parseFloat(m[2]);
-    for (var i = 0; i < DESTS.length; i++) {
-      var d = DESTS[i], vals = [], j;
-      for (j = 0; j < d.rids.length; j++) {
-        if (speeds[d.rids[j]]) vals.push(speeds[d.rids[j]]);
-      }
+    var byId = {}, i, j;
+    for (i = 0; i < DESTS.length; i++) byId[DESTS[i].id] = DESTS[i];
+    function segVals(ids) {
+      var vals = [];
+      for (var k = 0; k < ids.length; k++) if (speeds[ids[k]]) vals.push(speeds[ids[k]]);
+      return vals;
+    }
+    function diff(a, b) {
+      var inB = {}, out = [];
+      for (var k = 0; k < b.length; k++) inB[b[k]] = 1;
+      for (var k2 = 0; k2 < a.length; k2++) if (!inB[a[k2]]) out.push(a[k2]);
+      return out.length >= 3 ? out : a;
+    }
+    function colourOf(vals) {
+      if (!vals.length) return null;
+      vals.sort(function(a, b) { return a - b; });
+      var q1 = vals[Math.floor(vals.length / 4)];
+      return q1 >= 40 ? '#1db954' : (q1 >= 25 ? '#f5a623' : '#e53935');
+    }
+    function tail(ids, n) { return ids.slice(Math.max(0, ids.length - n)); }
+    // Segment colouring: each drawn line only uses its own stretch of road.
+    // Sha Tin / Lai Chi Kok routes share the Tsuen Wan corridor, so the
+    // set-difference is that stretch. Mong Kok / Wong Tai Sin / TST routes
+    // take different corridors from early on, so a set-difference would
+    // colour almost the whole journey; use the final approach segments
+    // (roughly the last 4-5 km into Mong Kok / Wong Tai Sin, last ~2-3 km
+    // into TST) so congestion near Sham Tseng does not colour those lines.
+    var LINES = [
+      ['tuenmun', byId.tuenmun.rids],
+      ['tsuenwan', byId.tsuenwan.rids],
+      ['tsingyi', byId.tsingyi.rids],
+      ['shatin', diff(byId.shatin.rids, byId.tsuenwan.rids)],
+      ['laichikok', diff(byId.laichikok.rids, byId.tsuenwan.rids)],
+      ['mongkok', tail(byId.mongkok.rids, 20)],
+      ['wongtaisin', tail(byId.wongtaisin.rids, 18)],
+      ['tst', tail(byId.tst.rids, 12)]
+    ];
+    for (i = 0; i < LINES.length; i++) {
+      var c = colourOf(segVals(LINES[i][1]));
+      var ln = document.getElementById('ln-' + LINES[i][0]);
+      if (ln && c) ln.setAttribute('stroke', c);
+    }
+    for (i = 0; i < DESTS.length; i++) {
+      var d = DESTS[i], vals = segVals(d.rids);
       if (!vals.length) continue;
       vals.sort(function(a, b) { return a - b; });
       var med = vals[Math.floor(vals.length / 2)];
       var mins = Math.round(d.dist / 1000 / med * 60 * 1.3);
-      var q1 = vals[Math.floor(vals.length / 4)];
-      var color = q1 >= 40 ? '#1db954' : (q1 >= 25 ? '#f5a623' : '#e53935');
-      var ln = document.getElementById('ln-' + d.id);
-      if (ln) ln.setAttribute('stroke', color);
       var tm = document.getElementById('tm-' + d.id);
-      if (tm) { tm.firstChild.nodeValue = '約 ' + mins + ' 分鐘'; tm.setAttribute('fill', color); }
+      if (tm) {
+        tm.firstChild.nodeValue = '約 ' + mins + ' 分鐘';
+        var c2 = colourOf(vals.slice());
+        if (c2) tm.setAttribute('fill', c2);
+      }
     }
   };
   xhr.send();
