@@ -9,7 +9,7 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-box-sizing:border-box; }
   html, body { height:100%; overflow:hidden; }
-  body { background:#fdfdf7; color:#141414; font-family:"Noteworthy","Chalkboard SE","PingFang HK","PingFang TC",sans-serif; padding:6px 16px; }
+  body { background:#fdfdf7; color:#141414; font-family:"Noteworthy","Chalkboard SE","PingFang HK","PingFang TC",sans-serif; padding:0; }
   #top { display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; border-bottom:3px solid #141414; padding-bottom:6px; }
   #clock { font-size:44px; font-weight:700; line-height:1; letter-spacing:2px; }
   #date { font-size:20px; color:#444; margin-top:5px; }
@@ -83,7 +83,7 @@
   body.night #themebtn { background:#1a2129; color:#f2f5f7; border-color:#f2f5f7; }
   body.night #tmap .placenames { fill:#f2f5f7; }
   body.night #tmap .placenames circle { fill:#101418; stroke:#f2f5f7; }
-  #app { width:1024px; height:768px; -webkit-transform-origin:0 0; transform-origin:0 0; }
+  #app { position:relative; width:1024px; height:768px; padding:6px 16px; -webkit-transform-origin:0 0; transform-origin:0 0; }
 </style>
 </head>
 <body><div id="app">
@@ -481,6 +481,7 @@ function fitScreen() {
   app.style.webkitTransform = 'scale(' + scale + ')';
   app.style.transform = 'scale(' + scale + ')';
   app.style.marginLeft = Math.max(0, (w - 1024 * scale) / 2) + 'px';
+  app.style.marginTop = Math.max(0, (h - 768 * scale) / 2) + 'px';
 }
 window.onresize = fitScreen;
 fitScreen();
