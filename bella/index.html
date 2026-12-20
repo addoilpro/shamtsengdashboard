@@ -1,1 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>出門口 Dashboard</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-box-sizing:border-box; }
+  html, body { height:100%; overflow:hidden; }
+  body { background:#fdfdf7; color:#141414; font-family:"Noteworthy","Chalkboard SE","PingFang HK","PingFang TC",sans-serif; padding:6px 16px; }
+  #top { display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; border-bottom:3px solid #141414; padding-bottom:6px; }
+  #clock { font-size:44px; font-weight:700; line-height:1; letter-spacing:2px; }
+  #date { font-size:20px; color:#444; margin-top:5px; }
+  #weather { text-align:right; padding-top:34px; }
+  #temp { font-size:40px; font-weight:700; line-height:1; }
+  #temp small { font-size:20px; color:#555; }
+  #verdict { font-size:20px; font-weight:700; margin-top:6px; }
+  #tips { display:-webkit-flex; display:flex; margin-top:7px; }
+  .tip { -webkit-flex:1; flex:1; background:#fff; border:2.5px solid #141414; border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:5px 12px; margin-right:10px; font-size:20px; text-align:center; }
+  .tip:last-child { margin-right:0; }
+  .tip b { text-decoration:underline; }
+  .tip.warn { background:#141414; color:#fdfdf7; }
+  #cols { display:-webkit-flex; display:flex; margin-top:7px; }
+  .col { -webkit-flex:1; flex:1; min-width:0; }
+  .col.left { margin-right:14px; }
+  .stop h2 { font-size:22px; font-weight:700; margin-bottom:6px; }
+  .stop h2 .doodle { vertical-align:-4px; margin-right:6px; }
+  .route { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; background:#fff; border:2.5px solid #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:3px 12px; margin-bottom:4px; }
+  .badge { font-size:28px; font-weight:700; width:94px; -webkit-flex-shrink:0; flex-shrink:0; }
+  .dest { font-size:20px; white-space:nowrap; overflow:hidden; -webkit-flex:1; flex:1; min-width:0; line-height:1.25; }
+  .dest small { display:block; font-size:14px; color:#666; }
+  .etas { text-align:right; white-space:nowrap; -webkit-flex-shrink:0; flex-shrink:0; }
+  .eta1 { font-size:30px; font-weight:700; line-height:1.05; }
+  .eta1.soon { background:#141414; color:#fdfdf7; border-radius:12px; padding:0 10px; display:inline-block; min-width:168px; text-align:center; }
+  .eta1 small { font-size:18px; font-weight:400; color:#666; }
+  .eta1.soon small { color:#fdfdf7; }
+  .eta23 { font-size:15px; color:#666; margin-top:2px; }
+  .none { font-size:20px; color:#888; }
+  #outlook { border:2.5px dashed #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:12px 16px; margin-top:4px; font-size:17px; line-height:1.5; }
+  #outlook b { font-weight:700; }
+  #foot { margin-top:5px; font-size:13px; color:#888; display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; }
 
+  /* Night theme: dark background, white ink */
+  body.night { background:#101418; color:#f2f5f7; }
+  body.night #top { border-bottom-color:#f2f5f7; }
+  body.night #date, body.night #temp small, body.night .dest small, body.night .eta23 { color:#9fb2c1; }
+  body.night .tip, body.night .route { background:#1a2129; border-color:#f2f5f7; }
+  body.night .tip.warn { background:#f2f5f7; color:#101418; }
+  body.night .eta1.soon { background:#f2f5f7; color:#101418; }
+  body.night .eta1.soon small { color:#101418; }
+  body.night .eta1 small { color:#9fb2c1; }
+  body.night #outlook { border-color:#f2f5f7; }
+  body.night #foot { color:#5f7182; }
+  body.night .none { color:#9fb2c1; }
+  body.night svg.doodle { stroke:#f2f5f7; }
+  body.night svg.doodle circle { fill:#101418; }
+
+  #pets { margin-top:6px; text-align:center; }
+  #petsimg { height:112px; max-width:100%; }
+  body.night #petsimg { -webkit-filter:invert(1); filter:invert(1); }
+  .pet { -webkit-flex:1; flex:1; text-align:center; }
+  .pet .nm { font-size:14px; font-weight:700; margin-top:1px; }
+  .pet svg { display:block; margin:0 auto; }
+  body.night .pet svg { stroke:#f2f5f7; }
+  body.night .pet svg .fillbg { fill:#101418; }
+
+  .hiddenpet { position:absolute; z-index:0; pointer-events:none; }
+  body.night .hiddenpet { -webkit-filter:invert(1); filter:invert(1); }
+  #top, #tips, #cols, #foot { position:relative; z-index:1; }
+  #scene { text-align:center; margin-top:4px; }
+  #sceneimg { height:118px; max-width:100%; }
+  body.night #sceneimg { -webkit-filter:invert(1); filter:invert(1); }
+
+  #traffic { margin-top:6px; border:2.5px solid #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:4px 10px 2px; background:#fff; }
+  body.night #traffic { background:#1a2129; border-color:#f2f5f7; }
+  #traffic h3 { font-size:16px; font-weight:700; }
+  #traffic h3 small { font-weight:400; color:#666; font-size:13px; }
+  body.night #traffic h3 small { color:#9fb2c1; }
+
+  #themebtn { position:absolute; top:10px; right:16px; z-index:5; font-family:inherit; font-size:15px; font-weight:700; background:#fff; color:#141414; border:2.5px solid #141414; border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:4px 14px; }
+  body.night #themebtn { background:#1a2129; color:#f2f5f7; border-color:#f2f5f7; }
+  body.night #tmap .placenames { fill:#f2f5f7; }
+  body.night #tmap .placenames circle { fill:#101418; stroke:#f2f5f7; }
+</style>
+</head>
+<body>
+
+<button id="themebtn" onclick="cycleTheme()">主題：自動</button>
+<div id="top">
+  <div>
+    <div id="clock">--:--</div>
+    <div id="date"></div>
+  </div>
+  <div id="weather">
+    <div id="temp"><span id="wxicon"></span>--<small>°C 深井</small></div>
+    <div id="verdict">載入天氣中…</div>
+  </div>
+</div>
+
+<div id="tips"></div>
+
+<div id="cols">
+  <div class="col left stop">
+    <h2><svg class="doodle" width="44" height="26" viewBox="0 0 44 26" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="34" height="15" rx="3"/><line x1="3" y1="12" x2="37" y2="12"/><line x1="11" y1="4" x2="11" y2="12"/><line x1="19" y1="4" x2="19" y2="12"/><line x1="27" y1="4" x2="27" y2="12"/><circle cx="11" cy="21" r="3" fill="#fdfdf7"/><circle cx="29" cy="21" r="3" fill="#fdfdf7"/></svg>海韻花園站</h2>
+    <div id="stopA"></div>
+  </div>
+  <div class="col stop">
+    <h2><svg class="doodle" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"><path d="M3 14 L17 3 L31 14"/><rect x="7" y="14" width="20" height="12"/><rect x="14" y="18" width="6" height="8"/></svg>碧堤半島站</h2>
+    <div id="stopB"></div>
+    <div id="outlook"></div>
+  </div>
+</div>
+
+<div id="traffic"><h3>揸車去邊度塞唔塞 <small>運輸署實時車速估算 · 綠暢順 黃緩慢 紅擠塞</small></h3>
+<svg id="tmap" width="100%" height="96" viewBox="0 0 980 118" preserveAspectRatio="xMidYMid meet">
+  <path d="M0 96 Q180 78 330 92 Q520 108 700 94 Q860 82 980 96 L980 118 L0 118 Z" fill="#bfe3f2" stroke="none"/>
+  <text x="430" y="112" font-size="13" fill="#5b87a0">海</text>
+  <g stroke-linecap="round" fill="none">
+    <path id="ln-tuenmun" d="M300 52 Q190 34 96 42" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-tsuenwan" d="M300 52 Q420 34 512 40" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-tsingyi" d="M300 60 Q440 84 548 82" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-shatin" d="M512 36 Q700 -2 884 26" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-laichikok" d="M512 40 Q580 44 632 48" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-mongkok" d="M632 48 Q692 50 748 52" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-wongtaisin" d="M512 44 Q700 30 884 52" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-tst" d="M552 82 Q670 96 782 90" stroke="#bbb" stroke-width="7"/>
+  </g>
+  <g class="placenames" font-size="17" font-weight="700" fill="#141414" text-anchor="middle">
+    <circle cx="300" cy="54" r="8" fill="#141414"/><text x="300" y="34">深井（屋企）</text>
+    <circle cx="92" cy="42" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="92" y="24">屯門</text><text id="tm-tuenmun" x="92" y="66" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="512" cy="40" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="512" y="22">荃灣</text><text id="tm-tsuenwan" x="512" y="64" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="552" cy="82" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="552" y="66">青衣</text><text id="tm-tsingyi" x="610" y="88" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="888" cy="26" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="888" y="14">沙田</text><text id="tm-shatin" x="822" y="12" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="636" cy="48" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="636" y="32">荔枝角</text><text id="tm-laichikok" x="636" y="72" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="752" cy="52" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="752" y="36">旺角</text><text id="tm-mongkok" x="752" y="74" font-size="15" fill="#888">-- 分鐘</text>
+    <circle cx="784" cy="92" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="820" y="96">尖沙咀</text><text id="tm-tst" x="820" y="114" font-size="15" fill="#888">-- 分鐘</text>
+  <circle cx="888" cy="52" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="888" y="76">黃大仙</text><text id="tm-wongtaisin" x="888" y="94" font-size="15" fill="#888">-- 分鐘</text>
+  </g>
+</svg></div>
+<div id="foot">
+  <span>資料來源：九巴／城巴實時到站、香港天文台</span>
+  <span id="updated"></span>
+</div>
+
+<script>
+// ES5 only: iPad mini 2 (iOS 12 Safari)
+var ROUTES = [
+  { stop:'A', co:'kmb', route:'52X',  dir:'O', dest:'往 旺角', url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/52X/1' },
+  { stop:'A', co:'kmb', route:'234A', dir:'O', dest:'往 荃灣西',       url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/234A/1' },
+  { stop:'A', co:'kmb', route:'234B', dir:'I', dest:'往 荃灣西',       url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/234B/1' },
+  { stop:'A', co:'ctb', route:'952',  dir:'O', dest:'往 銅鑼灣', url:'https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002618/952' },
+  { stop:'A', co:'kmb', route:'A38',  dir:'O', dest:'往 機場',           url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/1684F750FEB1342E/A38/1' },
+  { stop:'B', co:'kmb', route:'52X',  dir:'I', dest:'往 屯門市中心',     url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/B47C12A965D7B481/52X/1' },
+  { stop:'B', co:'ctb', route:'952',  dir:'I', dest:'往 屯門置樂', url:'https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002619/952' }
+];
+
+function getJSON(url, cb) {
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', url, true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        try { cb(null, JSON.parse(xhr.responseText)); } catch (e) { cb(e); }
+      } else { cb(new Error('HTTP ' + xhr.status)); }
+    }
+  };
+  xhr.send();
+}
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+function tickClock() {
+  var now = new Date();
+  document.getElementById('clock').innerHTML = pad(now.getHours()) + ':' + pad(now.getMinutes());
+  var days = ['日','一','二','三','四','五','六'];
+  document.getElementById('date').innerHTML =
+    now.getFullYear() + '年' + (now.getMonth()+1) + '月' + now.getDate() + '日 星期' + days[now.getDay()];
+}
+
+function etaHTML(cfg, etas) {
+  var mins = [], i, m;
+  var now = new Date().getTime();
+  for (i = 0; i < etas.length; i++) {
+    if (!etas[i]) continue;
+    m = Math.round((new Date(etas[i]).getTime() - now) / 60000);
+    if (m >= 0) mins.push({ m: m, t: etas[i] });
+  }
+  var right;
+  if (!mins.length) {
+    right = '<div class="none">暫無班次</div>';
+  } else {
+    var first = mins[0];
+    var label = first.m <= 1 ? '即將到站' : first.m + '<small> 分鐘</small>';
+    right = '<div class="eta1' + (first.m <= 5 ? ' soon' : '') + '">' + label + '</div>';
+    var rest = [];
+    for (i = 1; i < mins.length && i < 3; i++) {
+      var d = new Date(mins[i].t);
+      rest.push(mins[i].m + ' 分鐘 (' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ')');
+    }
+    if (rest.length) right += '<div class="eta23">之後 ' + rest.join(' · ') + '</div>';
+  }
+  return '<div class="route"><div class="badge ' + cfg.co + '">' + cfg.route + '</div>' +
+    '<div class="dest">' + cfg.dest + '<small>' + (cfg.co === 'kmb' ? '九巴' : '城巴') + '</small></div>' +
+    '<div class="etas">' + right + '</div></div>';
+}
+
+var results = {};
+function render() {
+  var a = '', b = '', i;
+  for (i = 0; i < ROUTES.length; i++) {
+    var html = results[i] || etaHTML(ROUTES[i], []);
+    if (ROUTES[i].stop === 'A') a += html; else b += html;
+  }
+  document.getElementById('stopA').innerHTML = a;
+  document.getElementById('stopB').innerHTML = b;
+  var now = new Date();
+  document.getElementById('updated').innerHTML = '更新 ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+}
+
+function loadRoute(i) {
+  var cfg = ROUTES[i];
+  getJSON(cfg.url, function(err, json) {
+    if (!err && json && json.data) {
+      var etas = [], j;
+      for (j = 0; j < json.data.length; j++) {
+        if (json.data[j].dir === cfg.dir && json.data[j].eta) etas.push(json.data[j].eta);
+      }
+      etas.sort();
+      results[i] = etaHTML(cfg, etas);
+    }
+    render();
+  });
+}
+
+function loadBuses() { for (var i = 0; i < ROUTES.length; i++) loadRoute(i); }
+
+// ---- Weather: short verdict + going-out tips ----
+var wx = { temp: null, desc: '', warnings: [], outlook: '' };
+
+function has(text, words) {
+  for (var i = 0; i < words.length; i++) if (text.indexOf(words[i]) >= 0) return true;
+  return false;
+}
+
+
+function wxIcon() {
+  var text = wx.desc + ' ' + wx.warnings.join(' ');
+  var svg = function(inner) {
+    return '<svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-6px;margin-right:6px">' + inner + '</svg>';
+  };
+  if (has(text, ['暴雨','雷暴','大雨','有雨','驟雨','微雨','雨'])) {
+    return svg('<path d="M14 30 a8 8 0 1 1 2-15.7 A10 10 0 0 1 35 18 a7 7 0 0 1-1 12 Z"/><path d="M17 36 l-2 5 M25 36 l-2 5 M33 36 l-2 5"/>');
+  }
+  if (has(text, ['強風','烈風','颱風','季候風'])) {
+    return svg('<path d="M6 18 h22 a6 6 0 1 0-6-6"/><path d="M4 26 h30 a6 6 0 1 1-6 6"/><path d="M8 34 h14"/>');
+  }
+  if (has(text, ['天晴','晴朗','陽光'])) {
+    return svg('<circle cx="24" cy="24" r="8"/><path d="M24 6v5 M24 37v5 M6 24h5 M37 24h5 M11 11l3.5 3.5 M33.5 33.5 L37 37 M37 11l-3.5 3.5 M14.5 33.5 L11 37"/>');
+  }
+  return svg('<path d="M14 36 a8 8 0 1 1 2-15.7 A10 10 0 0 1 35 24 a7 7 0 0 1-1 12 Z"/>');
+}
+
+function renderWeather() {
+  var text = wx.desc + ' ' + wx.warnings.join(' ');
+  var tips = [], verdict = '';
+
+  // Umbrella?
+  if (has(text, ['暴雨','雷暴','大雨','雨勢'])) tips.push({ t:'<b>帶遮</b>，有雨', warn:true });
+  else if (has(text, ['有雨','驟雨','微雨','雨'])) tips.push({ t:'<b>帶定遮</b>', warn:true });
+  else tips.push({ t:'唔使帶遮', warn:false });
+
+  // Cold?
+  var coldWarn = has(text, ['寒冷','嚴寒']);
+  if (coldWarn || (wx.temp !== null && wx.temp <= 14)) tips.push({ t:'<b>著厚外套</b>，好凍', warn:true });
+  else if (wx.temp !== null && wx.temp <= 18) tips.push({ t:'<b>帶外套</b>，清涼', warn:false });
+  else if (wx.temp !== null && wx.temp >= 30) tips.push({ t:'<b>好熱</b>，飲多啲水', warn:true });
+  else if (wx.temp !== null) tips.push({ t:'溫度適中', warn:false });
+
+  // Wind / other warnings
+  if (has(text, ['強風','烈風','颱風','八號','三號'])) tips.push({ t:'<b>大風</b>，小心', warn:true });
+  else if (has(text, ['清勁','偏北風','偏東風'])) tips.push({ t:'有啲風', warn:false });
+
+  // Short verdict: first sentence of forecast, capped
+  var first = wx.desc.split('。')[0];
+  if (first.length > 22) first = first.substring(0, 22) + '…';
+  verdict = first;
+  if (wx.warnings.length) {
+    var w = wx.warnings[0].split('，')[0].split('。')[0];
+    verdict = w + (first ? ' · ' + first : '');
+    if (verdict.length > 34) verdict = verdict.substring(0, 34) + '…';
+  }
+  if (verdict) document.getElementById('verdict').innerHTML = verdict;
+  var wi = document.getElementById('wxicon'); if (wi) wi.innerHTML = wxIcon();
+
+  var html = '';
+  for (var i = 0; i < tips.length; i++) {
+    html += '<div class="tip' + (tips[i].warn ? ' warn' : '') + '">' + tips[i].t + '</div>';
+  }
+  document.getElementById('tips').innerHTML = html;
+
+  if (wx.outlook) {
+    var o = wx.outlook;
+    if (o.length > 90) o = o.substring(0, 90) + '…';
+    document.getElementById('outlook').innerHTML = '<b>展望</b>　' + o;
+  }
+}
+
+function loadWeather() {
+  getJSON('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=flw&lang=tc', function(err, d) {
+    if (!err && d) {
+      wx.desc = d.forecastDesc || '';
+      wx.outlook = d.outlook || '';
+      renderWeather();
+    }
+  });
+  getJSON('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc', function(err, d) {
+    if (!err && d) {
+      var i;
+      if (d.temperature && d.temperature.data) {
+        for (i = 0; i < d.temperature.data.length; i++) {
+          if (d.temperature.data[i].place === '屯門') wx.temp = d.temperature.data[i].value;
+        }
+      }
+      if (wx.temp !== null) document.getElementById('temp').innerHTML = '<span id="wxicon">' + wxIcon() + '</span>' + wx.temp + '<small>°C 深井</small>';
+      wx.warnings = d.warningMessage || [];
+      renderWeather();
+    }
+  });
+}
+
+
+var themeMode = 'auto';
+try { themeMode = localStorage.getItem('themeMode') || 'auto'; } catch (e) {}
+var sunTimes = null;
+function loadSun() {
+  var now = new Date();
+  var url = 'https://data.weather.gov.hk/weatherAPI/opendata/opendata.php?dataType=SRS&rformat=json&year=' +
+    now.getFullYear() + '&month=' + (now.getMonth() + 1);
+  getJSON(url, function(err, d) {
+    if (!err && d && d.data) {
+      for (var i = 0; i < d.data.length; i++) {
+        if (parseInt(d.data[i][0].split('-')[2], 10) === now.getDate()) {
+          sunTimes = { rise: d.data[i][1], set: d.data[i][3] };
+        }
+      }
+      applyTheme();
+    }
+  });
+}
+function applyTheme() {
+  var night;
+  if (themeMode === 'light') night = false;
+  else if (themeMode === 'dark') night = true;
+  else {
+    var now = new Date();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var rise = 7 * 60, set = 19 * 60;
+    if (sunTimes) {
+      rise = parseInt(sunTimes.rise.split(':')[0], 10) * 60 + parseInt(sunTimes.rise.split(':')[1], 10);
+      set = parseInt(sunTimes.set.split(':')[0], 10) * 60 + parseInt(sunTimes.set.split(':')[1], 10);
+    }
+    night = (mins < rise || mins >= set);
+  }
+  document.body.className = night ? 'night' : '';
+  var label = themeMode === 'auto' ? '主題：自動' : (themeMode === 'light' ? '主題：淺色' : '主題：深色');
+  document.getElementById('themebtn').firstChild.nodeValue = label;
+}
+function cycleTheme() {
+  themeMode = themeMode === 'auto' ? 'light' : (themeMode === 'light' ? 'dark' : 'auto');
+  try { localStorage.setItem('themeMode', themeMode); } catch (e) {}
+  applyTheme();
+}
+applyTheme();
+loadSun();
+setInterval(applyTheme, 60000);
+setInterval(loadSun, 21600000);
+
+tickClock(); loadBuses(); loadWeather(); render();
+setInterval(tickClock, 10000);
+setInterval(loadBuses, 30000);
+setInterval(loadWeather, 600000);
+
+// ---- Driving traffic (Transport Department TDAS) ----
+var DESTS = [
+  { id:'tuenmun', dist:13577, rids:[93654,93655,93672,276427,93774,93597,93722,93638,96921,96618,96888,96622,165371,279263,279262,279261,279260,97332,96627,97333,165372,96624,95299,96943,97120,96555,279253,279254,97121,96633,97117,96635,279249,279250,95350,96658,95333,96982,97002,94204,97036,94154,115996,94155,99319,94045,94646,97088,97089,121516,121515,94439,94580,95324,96680,95323,94889,94896,94887,95206,96960,94884,94886,94209] },
+  { id:'tsuenwan', dist:7193, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96579,109124,92963,92962,279444,279503,92957,93385,93386,93335,93070,93330,93331,93332,93333,297076,93329,92989,92988,93254,165481,165489,165490,165487,165491,165488,165489,165481] },
+  { id:'tsingyi', dist:8801, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96577,96587,96595,58277,285587,58631,59551,60010,59646,58714,59557,58162,97221,93430,96591,126635] },
+  { id:'shatin', dist:15815, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,93112,111902,111904,111905,111733,279665,111748,57723,279667,279666,57382,56775,261303,296289,164146,164147,58741,59916,59654,58541,60107,59017,279708,59479,59911,60108,62005,285286,282927,283186,283088,283166] },
+  { id:'laichikok', dist:12531, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96577,96587,96596,163662,163665,163667,163672,59660,57187,296690,296692,296694,296693,7495,8807,8149,7710,8680,8045,8019,9014,9646,8989,115788,9023] },
+  { id:'mongkok', dist:16355, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,93850,96616,97293,96617,109129,96605,93465,8722,8814,7743,8730,8709,8383,9753,8421,8109,7805,8469,8792,9934,8456,8681,8669,7704,7702,8996,7366,9362,7408,8983,9346,9381,9385,9012,106350,106695,106340,110022,106325,107068,107063,107077,106834,106833,106839,107155,105977,106007,106017,106016,105861,105879,105891,106996,106992,106044,106024,106018,106059,106069,277263,106068,106040,107025,107028,107026,106067,106051,107465,107877,107456,106722] },
+  { id:'tst', dist:16583, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,93850,96616,97293,96617,109129,96605,93465,8722,8814,8720,148429,148421,148423,148422,148414,140080,139115,140082,112029,112053,112055,112112,112058,112113,108981,106825,105401,106148,106149,105400,107162,105610,106938,261602,261601,105612,105597,106930,105602,106923,109993,116115,106916,164669,164670,271383,107097,106944] }
+,
+  { id:'wongtaisin', dist:18280, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,93850,96616,97293,96617,109129,96605,93465,8722,8814,7743,8730,8709,8383,9753,8421,8109,7805,8469,8792,9934,9757,9752,8744,9024,8668,7983,164626,164624,9643,9673,8010,279704,107131,279703,107128,106670,107140,106859,107147,106857,107144,107130,260835,260839,260864,107788,107786,107792,108009,108012,103772,103793,285287,285288,103822] }
+];
+function loadTraffic() {
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'https://resource.data.one.gov.hk/td/traffic-detectors/irnAvgSpeed-all.xml', true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState !== 4 || xhr.status !== 200) return;
+    var speeds = {}, m;
+    var re = /<segment_id>(\d+)<\/segment_id><speed>([\d.]+)<\/speed><valid>Y<\/valid>/g;
+    while ((m = re.exec(xhr.responseText)) !== null) speeds[m[1]] = parseFloat(m[2]);
+    var byId = {}, i, j;
+    for (i = 0; i < DESTS.length; i++) byId[DESTS[i].id] = DESTS[i];
+    function segVals(ids) {
+      var vals = [];
+      for (var k = 0; k < ids.length; k++) if (speeds[ids[k]]) vals.push(speeds[ids[k]]);
+      return vals;
+    }
+    function diff(a, b) {
+      var inB = {}, out = [];
+      for (var k = 0; k < b.length; k++) inB[b[k]] = 1;
+      for (var k2 = 0; k2 < a.length; k2++) if (!inB[a[k2]]) out.push(a[k2]);
+      return out.length >= 3 ? out : a;
+    }
+    function colourOf(vals) {
+      if (!vals.length) return null;
+      vals.sort(function(a, b) { return a - b; });
+      var q1 = vals[Math.floor(vals.length / 4)];
+      return q1 >= 40 ? '#1db954' : (q1 >= 25 ? '#f5a623' : '#e53935');
+    }
+    function tail(ids, n) { return ids.slice(Math.max(0, ids.length - n)); }
+    function tailValid(ids, n) {
+      // Last n segments that actually have detector data, nearest destination
+      var out = [];
+      for (var k = ids.length - 1; k >= 0 && out.length < n; k--) {
+        if (speeds[ids[k]]) out.push(ids[k]);
+      }
+      return out.length ? out : ids;
+    }
+    // Segment colouring: each drawn line only uses its own stretch of road.
+    // Sha Tin / Lai Chi Kok routes share the Tsuen Wan corridor, so the
+    // set-difference is that stretch. Mong Kok / Wong Tai Sin / TST routes
+    // take different corridors from early on, so a set-difference would
+    // colour almost the whole journey; use the final approach segments
+    // (roughly the last 4-5 km into Mong Kok / Wong Tai Sin, last ~2-3 km
+    // into TST) so congestion near Sham Tseng does not colour those lines.
+    var LINES = [
+      ['tuenmun', byId.tuenmun.rids],
+      ['tsuenwan', byId.tsuenwan.rids],
+      ['tsingyi', byId.tsingyi.rids],
+      ['shatin', diff(byId.shatin.rids, byId.tsuenwan.rids)],
+      ['laichikok', diff(byId.laichikok.rids, byId.tsuenwan.rids)],
+      ['mongkok', tailValid(byId.mongkok.rids, 15)],
+      ['wongtaisin', tailValid(byId.wongtaisin.rids, 15)],
+      ['tst', tailValid(byId.tst.rids, 15)]
+    ];
+    for (i = 0; i < LINES.length; i++) {
+      var c = colourOf(segVals(LINES[i][1]));
+      var ln = document.getElementById('ln-' + LINES[i][0]);
+      if (ln && c) ln.setAttribute('stroke', c);
+    }
+    for (i = 0; i < DESTS.length; i++) {
+      var d = DESTS[i], vals = segVals(d.rids);
+      if (!vals.length) continue;
+      vals.sort(function(a, b) { return a - b; });
+      var med = vals[Math.floor(vals.length / 2)];
+      var mins = Math.round(d.dist / 1000 / med * 60 * 1.3);
+      var tm = document.getElementById('tm-' + d.id);
+      if (tm) {
+        tm.firstChild.nodeValue = '約 ' + mins + ' 分鐘';
+        var c2 = colourOf(vals.slice());
+        if (c2) tm.setAttribute('fill', c2);
+      }
+    }
+  };
+  xhr.send();
+}
+loadTraffic();
+setInterval(loadTraffic, 180000);
+
+</script>
+</body>
+</html>
