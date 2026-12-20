@@ -83,9 +83,10 @@
   body.night #themebtn { background:#1a2129; color:#f2f5f7; border-color:#f2f5f7; }
   body.night #tmap .placenames { fill:#f2f5f7; }
   body.night #tmap .placenames circle { fill:#101418; stroke:#f2f5f7; }
+  #app { width:1024px; height:768px; -webkit-transform-origin:0 0; transform-origin:0 0; }
 </style>
 </head>
-<body>
+<body><div id="app">
 
 <button id="themebtn" onclick="cycleTheme()">主題：自動</button>
 <div id="top">
@@ -471,6 +472,18 @@ function loadTraffic() {
 loadTraffic();
 setInterval(loadTraffic, 180000);
 
+
+function fitScreen() {
+  var app = document.getElementById('app');
+  var w = window.innerWidth || document.documentElement.clientWidth;
+  var h = window.innerHeight || document.documentElement.clientHeight;
+  var scale = Math.min(w / 1024, h / 768);
+  app.style.webkitTransform = 'scale(' + scale + ')';
+  app.style.transform = 'scale(' + scale + ')';
+  app.style.marginLeft = Math.max(0, (w - 1024 * scale) / 2) + 'px';
+}
+window.onresize = fitScreen;
+fitScreen();
 </script>
-</body>
+</div></body>
 </html>
