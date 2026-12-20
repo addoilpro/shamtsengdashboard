@@ -422,6 +422,14 @@ function loadTraffic() {
       return q1 >= 40 ? '#1db954' : (q1 >= 25 ? '#f5a623' : '#e53935');
     }
     function tail(ids, n) { return ids.slice(Math.max(0, ids.length - n)); }
+    function tailValid(ids, n) {
+      // Last n segments that actually have detector data, nearest destination
+      var out = [];
+      for (var k = ids.length - 1; k >= 0 && out.length < n; k--) {
+        if (speeds[ids[k]]) out.push(ids[k]);
+      }
+      return out.length ? out : ids;
+    }
     // Segment colouring: each drawn line only uses its own stretch of road.
     // Sha Tin / Lai Chi Kok routes share the Tsuen Wan corridor, so the
     // set-difference is that stretch. Mong Kok / Wong Tai Sin / TST routes
@@ -435,9 +443,9 @@ function loadTraffic() {
       ['tsingyi', byId.tsingyi.rids],
       ['shatin', diff(byId.shatin.rids, byId.tsuenwan.rids)],
       ['laichikok', diff(byId.laichikok.rids, byId.tsuenwan.rids)],
-      ['mongkok', tail(byId.mongkok.rids, 20)],
-      ['wongtaisin', tail(byId.wongtaisin.rids, 18)],
-      ['tst', tail(byId.tst.rids, 12)]
+      ['mongkok', tailValid(byId.mongkok.rids, 15)],
+      ['wongtaisin', tailValid(byId.wongtaisin.rids, 15)],
+      ['tst', tailValid(byId.tst.rids, 15)]
     ];
     for (i = 0; i < LINES.length; i++) {
       var c = colourOf(segVals(LINES[i][1]));
@@ -461,7 +469,7 @@ function loadTraffic() {
   xhr.send();
 }
 loadTraffic();
-setInterval(loadTraffic, 300000);
+setInterval(loadTraffic, 180000);
 
 </script>
 </body>
