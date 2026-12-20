@@ -9,38 +9,38 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-box-sizing:border-box; }
   html, body { height:100%; overflow:hidden; }
-  body { background:#fdfdf7; color:#141414; font-family:"Noteworthy","Chalkboard SE","PingFang HK","PingFang TC",sans-serif; padding:10px 16px; }
-  #top { display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; border-bottom:3px solid #141414; padding-bottom:10px; }
-  #clock { font-size:48px; font-weight:700; line-height:1; letter-spacing:2px; }
+  body { background:#fdfdf7; color:#141414; font-family:"Noteworthy","Chalkboard SE","PingFang HK","PingFang TC",sans-serif; padding:6px 16px; }
+  #top { display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; border-bottom:3px solid #141414; padding-bottom:6px; }
+  #clock { font-size:44px; font-weight:700; line-height:1; letter-spacing:2px; }
   #date { font-size:20px; color:#444; margin-top:5px; }
   #weather { text-align:right; padding-top:26px; }
-  #temp { font-size:44px; font-weight:700; line-height:1; }
+  #temp { font-size:40px; font-weight:700; line-height:1; }
   #temp small { font-size:20px; color:#555; }
   #verdict { font-size:20px; font-weight:700; margin-top:6px; }
-  #tips { display:-webkit-flex; display:flex; margin-top:9px; }
-  .tip { -webkit-flex:1; flex:1; background:#fff; border:2.5px solid #141414; border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:7px 12px; margin-right:10px; font-size:20px; text-align:center; }
+  #tips { display:-webkit-flex; display:flex; margin-top:7px; }
+  .tip { -webkit-flex:1; flex:1; background:#fff; border:2.5px solid #141414; border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:5px 12px; margin-right:10px; font-size:20px; text-align:center; }
   .tip:last-child { margin-right:0; }
   .tip b { text-decoration:underline; }
   .tip.warn { background:#141414; color:#fdfdf7; }
-  #cols { display:-webkit-flex; display:flex; margin-top:10px; }
+  #cols { display:-webkit-flex; display:flex; margin-top:7px; }
   .col { -webkit-flex:1; flex:1; min-width:0; }
   .col.left { margin-right:14px; }
   .stop h2 { font-size:22px; font-weight:700; margin-bottom:6px; }
   .stop h2 .doodle { vertical-align:-4px; margin-right:6px; }
-  .route { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; background:#fff; border:2.5px solid #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:4px 12px; margin-bottom:5px; }
+  .route { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; background:#fff; border:2.5px solid #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:3px 12px; margin-bottom:4px; }
   .badge { font-size:28px; font-weight:700; width:94px; -webkit-flex-shrink:0; flex-shrink:0; }
   .dest { font-size:20px; white-space:nowrap; overflow:hidden; -webkit-flex:1; flex:1; min-width:0; line-height:1.25; }
   .dest small { display:block; font-size:14px; color:#666; }
   .etas { text-align:right; white-space:nowrap; -webkit-flex-shrink:0; flex-shrink:0; }
   .eta1 { font-size:30px; font-weight:700; line-height:1.05; }
-  .eta1.soon { background:#141414; color:#fdfdf7; border-radius:12px; padding:0 10px; }
+  .eta1.soon { background:#141414; color:#fdfdf7; border-radius:12px; padding:0 10px; display:inline-block; min-width:168px; text-align:center; }
   .eta1 small { font-size:18px; font-weight:400; color:#666; }
   .eta1.soon small { color:#fdfdf7; }
   .eta23 { font-size:15px; color:#666; margin-top:2px; }
   .none { font-size:20px; color:#888; }
   #outlook { border:2.5px dashed #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:12px 16px; margin-top:4px; font-size:17px; line-height:1.5; }
   #outlook b { font-weight:700; }
-  #foot { margin-top:10px; font-size:13px; color:#888; display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; }
+  #foot { margin-top:5px; font-size:13px; color:#888; display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; }
 
   /* Night theme: dark background, white ink */
   body.night { background:#101418; color:#f2f5f7; }
@@ -73,7 +73,7 @@
   #sceneimg { height:118px; max-width:100%; }
   body.night #sceneimg { -webkit-filter:invert(1); filter:invert(1); }
 
-  #traffic { margin-top:8px; border:2.5px solid #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:4px 10px 2px; background:#fff; }
+  #traffic { margin-top:6px; border:2.5px solid #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:4px 10px 2px; background:#fff; }
   body.night #traffic { background:#1a2129; border-color:#f2f5f7; }
   #traffic h3 { font-size:16px; font-weight:700; }
   #traffic h3 small { font-weight:400; color:#666; font-size:13px; }
@@ -93,7 +93,7 @@
     <div id="date"></div>
   </div>
   <div id="weather">
-    <div id="temp">--<small>°C 屯門</small></div>
+    <div id="temp"><span id="wxicon"></span>--<small>°C 深井</small></div>
     <div id="verdict">載入天氣中…</div>
   </div>
 </div>
@@ -113,7 +113,7 @@
 </div>
 
 <div id="traffic"><h3>揸車去邊度塞唔塞 <small>運輸署實時行車時間 · 綠暢順 黃緩慢 紅擠塞</small></h3>
-<svg id="tmap" width="100%" height="104" viewBox="0 0 980 118" preserveAspectRatio="xMidYMid meet">
+<svg id="tmap" width="100%" height="96" viewBox="0 0 980 118" preserveAspectRatio="xMidYMid meet">
   <path d="M0 96 Q180 78 330 92 Q520 108 700 94 Q860 82 980 96 L980 118 L0 118 Z" fill="#bfe3f2" stroke="none"/>
   <text x="430" y="112" font-size="13" fill="#5b87a0">海</text>
   <g stroke-linecap="round" fill="none">
@@ -123,6 +123,7 @@
     <path id="ln-shatin" d="M512 40 Q610 16 694 20" stroke="#bbb" stroke-width="7"/>
     <path id="ln-laichikok" d="M512 40 Q580 44 632 48" stroke="#bbb" stroke-width="7"/>
     <path id="ln-mongkok" d="M632 48 Q692 50 748 52" stroke="#bbb" stroke-width="7"/>
+    <path id="ln-wongtaisin" d="M752 52 Q820 40 884 34" stroke="#bbb" stroke-width="7"/>
     <path id="ln-tst" d="M748 58 Q768 78 782 90" stroke="#bbb" stroke-width="7"/>
   </g>
   <g class="placenames" font-size="17" font-weight="700" fill="#141414" text-anchor="middle">
@@ -134,6 +135,7 @@
     <circle cx="636" cy="48" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="636" y="32">荔枝角</text><text id="tm-laichikok" x="636" y="72" font-size="15" fill="#555">-- 分鐘</text>
     <circle cx="752" cy="52" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="752" y="36">旺角</text><text id="tm-mongkok" x="820" y="58" font-size="15" fill="#555">-- 分鐘</text>
     <circle cx="784" cy="92" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="842" y="88">尖沙咀</text><text id="tm-tst" x="842" y="108" font-size="15" fill="#555">-- 分鐘</text>
+  <circle cx="888" cy="34" r="6" fill="#fff" stroke="#141414" stroke-width="2.5"/><text x="888" y="18">黃大仙</text><text id="tm-wongtaisin" x="888" y="58" font-size="15" fill="#555">-- 分鐘</text>
   </g>
 </svg></div>
 <div id="foot">
@@ -241,6 +243,24 @@ function has(text, words) {
   return false;
 }
 
+
+function wxIcon() {
+  var text = wx.desc + ' ' + wx.warnings.join(' ');
+  var svg = function(inner) {
+    return '<svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-6px;margin-right:6px">' + inner + '</svg>';
+  };
+  if (has(text, ['暴雨','雷暴','大雨','有雨','驟雨','微雨','雨'])) {
+    return svg('<path d="M14 30 a8 8 0 1 1 2-15.7 A10 10 0 0 1 35 18 a7 7 0 0 1-1 12 Z"/><path d="M17 36 l-2 5 M25 36 l-2 5 M33 36 l-2 5"/>');
+  }
+  if (has(text, ['強風','烈風','颱風','季候風'])) {
+    return svg('<path d="M6 18 h22 a6 6 0 1 0-6-6"/><path d="M4 26 h30 a6 6 0 1 1-6 6"/><path d="M8 34 h14"/>');
+  }
+  if (has(text, ['天晴','晴朗','陽光'])) {
+    return svg('<circle cx="24" cy="24" r="8"/><path d="M24 6v5 M24 37v5 M6 24h5 M37 24h5 M11 11l3.5 3.5 M33.5 33.5 L37 37 M37 11l-3.5 3.5 M14.5 33.5 L11 37"/>');
+  }
+  return svg('<path d="M14 36 a8 8 0 1 1 2-15.7 A10 10 0 0 1 35 24 a7 7 0 0 1-1 12 Z"/>');
+}
+
 function renderWeather() {
   var text = wx.desc + ' ' + wx.warnings.join(' ');
   var tips = [], verdict = '';
@@ -271,6 +291,7 @@ function renderWeather() {
     if (verdict.length > 34) verdict = verdict.substring(0, 34) + '…';
   }
   if (verdict) document.getElementById('verdict').innerHTML = verdict;
+  var wi = document.getElementById('wxicon'); if (wi) wi.innerHTML = wxIcon();
 
   var html = '';
   for (var i = 0; i < tips.length; i++) {
@@ -301,7 +322,7 @@ function loadWeather() {
           if (d.temperature.data[i].place === '屯門') wx.temp = d.temperature.data[i].value;
         }
       }
-      if (wx.temp !== null) document.getElementById('temp').innerHTML = wx.temp + '<small>°C 屯門</small>';
+      if (wx.temp !== null) document.getElementById('temp').innerHTML = '<span id="wxicon">' + wxIcon() + '</span>' + wx.temp + '<small>°C 深井</small>';
       wx.warnings = d.warningMessage || [];
       renderWeather();
     }
@@ -363,12 +384,14 @@ setInterval(loadWeather, 600000);
 // ---- Driving traffic (Transport Department TDAS) ----
 var DESTS = [
   { id:'tuenmun', dist:13577, rids:[93654,93655,93672,276427,93774,93597,93722,93638,96921,96618,96888,96622,165371,279263,279262,279261,279260,97332,96627,97333,165372,96624,95299,96943,97120,96555,279253,279254,97121,96633,97117,96635,279249,279250,95350,96658,95333,96982,97002,94204,97036,94154,115996,94155,99319,94045,94646,97088,97089,121516,121515,94439,94580,95324,96680,95323,94889,94896,94887,95206,96960,94884,94886,94209] },
-  { id:'tsuenwan', dist:6784, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96579,109124,92963,92962,279444,93239,92954,96847,93308,266666,93309] },
-  { id:'tsingyi', dist:8820, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96577,96587,96595,58277,285587,58631,59551,60010,59646,58714,59557,58162,97221,93430,96591,126635] },
-  { id:'shatin', dist:18179, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,93112,93086,97224,270844,111733,279665,111748,57723,279667,279666,57382,56775,261303,296288,58272,58741,59916,59654,58541,60107,59017,279708,59479,59911,60108,60639,62848,60494,60985,61936,62300,62002,60630,60480,60535,62587,62358,62009,61788,62260,61181,61178,62584,60534,60875,63614,62701,63027,64356,64357,60640,63799,60775,62235,62863,62864,62865,60644] },
-  { id:'laichikok', dist:12546, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96577,96587,96596,163662,163665,163667,163672,59660,57187,9452,8731,9719,296699,7441,7495,8807,8149,7710,8680,8045,8019,9014,9646,8989,115788,9023] },
-  { id:'mongkok', dist:15785, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96577,96587,96596,163662,163665,163667,163672,59660,57187,9452,8731,9719,296699,7441,7495,8807,8149,7710,8680,8045,9319,8320,9642,9662,7407,279748,106833,106839,107155,105977,106007,106017,106016,105861,105879,105891,105878,106725,277565,106726,105866,105886,105836,106985,105852,107104,107103,105822,107450,107311,105756] },
-  { id:'tst', dist:17694, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,93850,96616,97293,96617,109129,96605,93465,8722,8814,7743,8730,8709,8383,9753,8421,8109,7805,8469,8792,9934,8456,8681,8669,7711,110009,110004,110005,110012,110013,108980,112113,108981,106825,105401,106148,106149,105400,107162,105610,106938,261600,106936,260947,275143,260942,106918,261069,261004,261007,261006,260882,261011,261012,261010,105322,105393,105422,105423,106870,105417,105320,106869,105443,105444,105445,105446,104732,104733,104734,104735,104292,104290,104291,104229,104231,104295,104296,104235,104220,104271,104272,104273,104274,104192,104268,104270,104199,104215] }
+  { id:'tsuenwan', dist:7193, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96579,109124,92963,92962,279444,279503,92957,93385,93386,93335,93070,93330,93331,93332,93333,297076,93329,92989,92988,93254,165481,165489,165490,165487,165491,165488,165489,165481] },
+  { id:'tsingyi', dist:8801, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96577,96587,96595,58277,285587,58631,59551,60010,59646,58714,59557,58162,97221,93430,96591,126635] },
+  { id:'shatin', dist:15815, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,93112,111902,111904,111905,111733,279665,111748,57723,279667,279666,57382,56775,261303,296289,164146,164147,58741,59916,59654,58541,60107,59017,279708,59479,59911,60108,62005,285286,282927,283186,283088,283166] },
+  { id:'laichikok', dist:12531, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,96880,96612,93803,93804,96606,96816,279265,279264,109126,109125,279283,93425,96580,96577,96587,96596,163662,163665,163667,163672,59660,57187,296690,296692,296694,296693,7495,8807,8149,7710,8680,8045,8019,9014,9646,8989,115788,9023] },
+  { id:'mongkok', dist:16355, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,93850,96616,97293,96617,109129,96605,93465,8722,8814,7743,8730,8709,8383,9753,8421,8109,7805,8469,8792,9934,8456,8681,8669,7704,7702,8996,7366,9362,7408,8983,9346,9381,9385,9012,106350,106695,106340,110022,106325,107068,107063,107077,106834,106833,106839,107155,105977,106007,106017,106016,105861,105879,105891,106996,106992,106044,106024,106018,106059,106069,277263,106068,106040,107025,107028,107026,106067,106051,107465,107877,107456,106722] },
+  { id:'tst', dist:16583, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,93850,96616,97293,96617,109129,96605,93465,8722,8814,8720,148429,148421,148423,148422,148414,140080,139115,140082,112029,112053,112055,112112,112058,112113,108981,106825,105401,106148,106149,105400,107162,105610,106938,261602,261601,105612,105597,106930,105602,106923,109993,116115,106916,164669,164670,271383,107097,106944] }
+,
+  { id:'wongtaisin', dist:18280, rids:[93654,93655,93672,276427,93774,93597,97338,93800,96916,96912,93850,96616,97293,96617,109129,96605,93465,8722,8814,7743,8730,8709,8383,9753,8421,8109,7805,8469,8792,9934,9757,9752,8744,9024,8668,7983,164626,164624,9643,9673,8010,279704,107131,279703,107128,106670,107140,106859,107147,106857,107144,107130,260835,260839,260864,107788,107786,107792,108009,108012,103772,103793,285287,285288,103822] }
 ];
 function loadTraffic() {
   var xhr = new XMLHttpRequest();
