@@ -4,9 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="深井出門">
+<meta name="application-name" content="深井出門">
+<meta name="theme-color" id="themeColorMeta" content="#FAF8F2">
 <meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2238%22%20fill%3D%22%23FAF8F2%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%22172%22%20height%3D%22172%22%20rx%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23181816%22%20stroke-width%3D%227%22/%3E%3Cpath%20d%3D%22M38%20102%20L96%2048%20L154%20102%20M54%2092%20L54%20146%20L138%20146%20L138%2092%20M84%20146%20L84%20114%20L110%20114%20L110%20146%20M120%2062%20L120%2046%20L134%2046%20L134%2075%22%20fill%3D%22none%22%20stroke%3D%22%23181816%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2238%22%20fill%3D%22%23FAF8F2%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%22172%22%20height%3D%22172%22%20rx%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23181816%22%20stroke-width%3D%227%22/%3E%3Cpath%20d%3D%22M38%20102%20L96%2048%20L154%20102%20M54%2092%20L54%20146%20L138%20146%20L138%2092%20M84%20146%20L84%20114%20L110%20114%20L110%20146%20M120%2062%20L120%2046%20L134%2046%20L134%2075%22%20fill%3D%22none%22%20stroke%3D%22%23181816%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="manifest" id="appManifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%E6%B7%B1%E4%BA%95%E5%87%BA%E9%96%80%E5%8F%A3%20Dashboard%22%2C%22short_name%22%3A%22%E6%B7%B1%E4%BA%95%E5%87%BA%E9%96%80%22%2C%22display%22%3A%22fullscreen%22%2C%22display_override%22%3A%5B%22fullscreen%22%2C%22standalone%22%5D%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%23FAF8F2%22%2C%22theme_color%22%3A%22%23FAF8F2%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252238%2522%2520fill%253D%2522%2523FAF8F2%2522/%253E%253Crect%2520x%253D%252210%2522%2520y%253D%252210%2522%2520width%253D%2522172%2522%2520height%253D%2522172%2522%2520rx%253D%252230%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523181816%2522%2520stroke-width%253D%25227%2522/%253E%253Cpath%2520d%253D%2522M38%2520102%2520L96%252048%2520L154%2520102%2520M54%252092%2520L54%2520146%2520L138%2520146%2520L138%252092%2520M84%2520146%2520L84%2520114%2520L110%2520114%2520L110%2520146%2520M120%252062%2520L120%252046%2520L134%252046%2520L134%252075%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523181816%2522%2520stroke-width%253D%252210%2522%2520stroke-linecap%253D%2522round%2522%2520stroke-linejoin%253D%2522round%2522/%253E%253C/svg%253E%22%2C%22sizes%22%3A%22192x192%20512x512%20any%22%2C%22type%22%3A%22image/svg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
 <title>深井出門口 Dashboard</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Patrick+Hand&display=swap">
 <style>
@@ -1137,6 +1143,10 @@
     } else {
       document.body.className = '';
     }
+    var tcMeta = document.getElementById('themeColorMeta');
+    if (tcMeta) {
+      tcMeta.setAttribute('content', useDark ? '#121211' : '#FAF8F2');
+    }
 
     if (!wxState.hasRhr) {
       var iconBox = document.getElementById('wxIconBox');
@@ -1822,11 +1832,92 @@
     });
   }
 
+  var wakeLockSentinel = null;
+  var ICON_DATA_URI = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2238%22%20fill%3D%22%23FAF8F2%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%22172%22%20height%3D%22172%22%20rx%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23181816%22%20stroke-width%3D%227%22/%3E%3Cpath%20d%3D%22M38%20102%20L96%2048%20L154%20102%20M54%2092%20L54%20146%20L138%20146%20L138%2092%20M84%20146%20L84%20114%20L110%20114%20L110%20146%20M120%2062%20L120%2046%20L134%2046%20L134%2075%22%20fill%3D%22none%22%20stroke%3D%22%23181816%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E';
+
+  function setupDynamicManifest() {
+    try {
+      var loc = window.location;
+      if (!loc || (loc.protocol !== 'https:' && loc.protocol !== 'http:')) {
+        return;
+      }
+      var cleanUrl = String(loc.href).split('#')[0].split('?')[0];
+      var scopeUrl = cleanUrl.replace(/[^\/]*$/, '');
+      var mf = {
+        name: '深井出門口 Dashboard',
+        short_name: '深井出門',
+        start_url: cleanUrl,
+        scope: scopeUrl,
+        display: 'fullscreen',
+        display_override: ['fullscreen', 'standalone'],
+        orientation: 'landscape',
+        background_color: '#FAF8F2',
+        theme_color: '#FAF8F2',
+        icons: [
+          {
+            src: ICON_DATA_URI,
+            sizes: '192x192 512x512 any',
+            type: 'image/svg+xml',
+            purpose: 'any'
+          }
+        ]
+      };
+      var linkEl = document.getElementById('appManifest');
+      if (linkEl) {
+        linkEl.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(mf)));
+      }
+    } catch (e) {}
+  }
+
+  function requestScreenWakeLock() {
+    try {
+      if (wakeLockSentinel && !wakeLockSentinel.released) {
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+        var req = navigator.wakeLock.request('screen');
+        if (req && typeof req.then === 'function') {
+          req.then(function (sentinel) {
+            wakeLockSentinel = sentinel;
+            if (sentinel && typeof sentinel.addEventListener === 'function') {
+              sentinel.addEventListener('release', function () {
+                wakeLockSentinel = null;
+              });
+            }
+          }, function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
+  function setupWakeLockListeners() {
+    requestScreenWakeLock();
+    try {
+      if (document && typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') {
+            requestScreenWakeLock();
+          }
+        }, false);
+        document.addEventListener('touchstart', requestScreenWakeLock, false);
+        document.addEventListener('click', requestScreenWakeLock, false);
+      }
+    } catch (e) {}
+    /* Periodic gentle re-check every 2 mins in case Android released wake lock quietly */
+    setInterval(function () {
+      if (!document.hidden) {
+        requestScreenWakeLock();
+      }
+    }, 120000);
+  }
+
   function init() {
+    setupDynamicManifest();
     fitBoard();
     loadSavedTheme();
     tickClock();
     applyTheme();
+    setupWakeLockListeners();
 
     var btn = document.getElementById('themeBtn');
     if (btn) {
