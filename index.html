@@ -867,16 +867,16 @@
   }
   #guidePane {
     display: none;
-    padding: 16px 24px 0 24px;
+    padding: 12px 24px 0 24px;
     overflow: hidden;
   }
   .guide-warn {
     display: none;
-    padding: 6px 12px;
-    margin-bottom: 10px;
-    font-size: 14.5px;
+    padding: 5px 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
     font-weight: 700;
-    line-height: 21px;
+    line-height: 20px;
     background-color: #181816;
     color: #FAF8F2;
     border-radius: 7px 5px 8px 6px;
@@ -886,20 +886,20 @@
     color: #121211;
   }
   .guide-bar {
-    height: 38px;
-    margin-bottom: 12px;
+    height: 36px;
+    margin-bottom: 10px;
     overflow: hidden;
   }
   .guide-tab-btn {
     display: inline-block;
-    height: 36px;
-    line-height: 32px;
+    height: 34px;
+    line-height: 30px;
     padding: 0 14px;
     margin-right: 8px;
     background-color: transparent;
     color: inherit;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     border: 2px solid #181816;
     border-radius: 8px 6px 9px 7px;
@@ -923,8 +923,8 @@
   }
   .guide-back-right {
     float: right;
-    height: 36px;
-    line-height: 32px;
+    height: 34px;
+    line-height: 30px;
     padding: 0 14px;
   }
   .guide-steps-wrap {
@@ -933,8 +933,8 @@
   .guide-card {
     float: left;
     width: 348px;
-    height: 256px;
-    padding: 16px 18px;
+    height: 206px;
+    padding: 12px 16px;
     background-color: #FFFFFF;
     color: #181816;
     border: 2px solid #181816;
@@ -949,13 +949,13 @@
     border-color: #F4F1EA;
   }
   .guide-illu-row {
-    height: 62px;
+    height: 52px;
     overflow: hidden;
   }
   .guide-svg {
     float: left;
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     stroke: #181816;
     fill: none;
     stroke-width: 2.3;
@@ -975,9 +975,9 @@
   .guide-step-pill {
     display: inline-block;
     margin-left: 12px;
-    margin-top: 16px;
+    margin-top: 12px;
     padding: 2px 10px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     border: 1.8px solid #181816;
     border-radius: 6px;
@@ -986,23 +986,39 @@
     border-color: #F4F1EA;
   }
   .guide-card-title {
-    margin-top: 12px;
-    font-size: 20px;
+    margin-top: 8px;
+    font-size: 19px;
     font-weight: 700;
-    line-height: 27px;
+    line-height: 25px;
   }
   .guide-card-desc {
-    margin-top: 7px;
-    font-size: 15.5px;
-    line-height: 23px;
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 21.5px;
     opacity: 0.9;
   }
   .guide-tip {
-    margin-top: 12px;
-    font-size: 14px;
-    line-height: 20px;
+    margin-top: 8px;
+    font-size: 13.5px;
+    line-height: 19px;
     text-align: center;
-    opacity: 0.8;
+    opacity: 0.82;
+  }
+  .guide-safety-box {
+    margin-top: 7px;
+    padding: 7px 12px;
+    border: 1.5px dashed rgba(24, 24, 22, 0.34);
+    border-radius: 8px 6px 9px 7px;
+    font-size: 12.8px;
+    line-height: 18px;
+    opacity: 0.88;
+  }
+  body.dark .guide-safety-box {
+    border-color: rgba(244, 241, 234, 0.34);
+  }
+  .safety-disc {
+    margin-top: 2px;
+    opacity: 0.86;
   }
   #coffeePane {
     display: none;
@@ -1610,6 +1626,10 @@
             </div>
           </div>
           <div id="guideTipLine" class="guide-tip">小貼士：舊 iPad 如想長開唔熄芒，可去「設定 → 螢幕顯示與亮度 → 自動鎖定」設為「永不」</div>
+          <div id="guideSafetyBox" class="guide-safety-box">
+            <div><strong>舊機用電安全：</strong>長開請調低螢幕亮度（30%–50%）、夜間熄芒（熄芒自動暫停更新，00:00–06:00 亦會自動減慢更新），並配時間掣插座定時充電，避免老化電池長插滿電發脹。</div>
+            <div class="safety-disc"><strong>免責聲明：</strong>本頁僅整合政府及巴士公開數據作參考，班次或路況或有延誤；請自行留意裝置電池及用電安全。</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1622,6 +1642,9 @@
   /* Pure ES5 + XMLHttpRequest for iOS 12 Safari */
   var THEME_KEY = 'hk_exit_dash_theme_v1';
   var STOP_KEY = 'hk_exit_dash_stop_v1';
+  var DEV_ID_KEY = 'hk_exit_dash_did_v1';
+  var SRC_KEY = 'hk_exit_dash_src_v1';
+  var STATS_URL = 'https://script.google.com/macros/s/AKfycbw5U4xmpOZniWdJpthT8QR5tOyE20PEGBT8Aezscneku4qGF_P0pv9vdtMvxI-8OH8U/exec';
   var themeMode = 'auto'; /* 'auto' | 'light' | 'dark' */
   var sunriseMin = 420;   /* Fallback 07:00 */
   var sunsetMin = 1140;   /* Fallback 19:00 */
@@ -1810,8 +1833,202 @@
     applyTheme();
   }
 
+  var lastBusFetchMs = 0;
+  var lastTrafficFetchMs = 0;
+  var lastWeatherFetchMs = 0;
+  var lastSrsFetchMs = 0;
+  var lastClockTickMs = 0;
+  var lastStatPingMs = 0;
+  var anonDeviceId = '';
+  var cachedTrafficSrc = '';
+
+  function getAnonDeviceId() {
+    if (anonDeviceId) { return anonDeviceId; }
+    try {
+      var saved = window.localStorage.getItem(DEV_ID_KEY);
+      if (saved && /^d_[0-9a-f]{8,16}$/.test(saved)) {
+        anonDeviceId = saved;
+        return anonDeviceId;
+      }
+    } catch (e) {}
+    var hex = '';
+    var chars = '0123456789abcdef';
+    var i;
+    for (i = 0; i < 10; i++) {
+      hex += chars.charAt(Math.floor(Math.random() * 16));
+    }
+    anonDeviceId = 'd_' + hex;
+    try {
+      window.localStorage.setItem(DEV_ID_KEY, anonDeviceId);
+    } catch (e2) {}
+    return anonDeviceId;
+  }
+
+  function detectTrafficSource() {
+    if (cachedTrafficSrc) { return cachedTrafficSrc; }
+    var found = '';
+    try {
+      var q = (window.location && window.location.search) ? String(window.location.search) : '';
+      if (q && q.charAt(0) === '?') {
+        var parts = q.substring(1).split('&');
+        var i;
+        for (i = 0; i < parts.length; i++) {
+          var eq = parts[i].indexOf('=');
+          var k = decodeURIComponent(eq > 0 ? parts[i].substring(0, eq) : parts[i]).replace(/^\s+|\s+$/g, '').toLowerCase();
+          var v = eq > 0 ? decodeURIComponent(parts[i].substring(eq + 1)).replace(/^\s+|\s+$/g, '').toLowerCase() : '';
+          if (k === 'src' || k === 'utm_source' || k === 'from') {
+            if (v === 'wa' || v === 'whatsapp') { found = 'wa'; break; }
+            if (v === 'fb' || v === 'facebook') { found = 'fb'; break; }
+          }
+          if (k === 'fbclid') { found = 'fb'; }
+        }
+      }
+      if (!found && document.referrer) {
+        var ref = String(document.referrer).toLowerCase();
+        if (ref.indexOf('facebook.com') !== -1 || ref.indexOf('fb.com') !== -1) {
+          found = 'fb';
+        } else if (ref.indexOf('whatsapp.com') !== -1) {
+          found = 'wa';
+        }
+      }
+      if (!found && window.navigator && window.navigator.userAgent) {
+        var uaStr = String(window.navigator.userAgent);
+        if (/WhatsApp/i.test(uaStr)) { found = 'wa'; }
+        else if (/FBAN|FBAV/i.test(uaStr)) { found = 'fb'; }
+      }
+      if (found) {
+        try { window.localStorage.setItem(SRC_KEY, found); } catch (e3) {}
+      } else {
+        try {
+          var savedSrc = window.localStorage.getItem(SRC_KEY);
+          if (savedSrc === 'wa' || savedSrc === 'fb') { found = savedSrc; }
+        } catch (e4) {}
+      }
+    } catch (e5) {}
+    cachedTrafficSrc = found || 'direct';
+    return cachedTrafficSrc;
+  }
+
+  function detectPlatformLabel() {
+    try {
+      var ua = (window.navigator && window.navigator.userAgent) ? String(window.navigator.userAgent) : '';
+      var plat = (window.navigator && window.navigator.platform) ? String(window.navigator.platform) : '';
+      var maxTP = (window.navigator && typeof window.navigator.maxTouchPoints === 'number') ? window.navigator.maxTouchPoints : 0;
+      if (/iPad/i.test(ua) || (plat === 'MacIntel' && maxTP > 1)) { return 'iPad'; }
+      if (/iPhone|iPod/i.test(ua)) { return 'iPhone'; }
+      if (/Android/i.test(ua)) { return 'Android'; }
+    } catch (e) {}
+    return '電腦/其他';
+  }
+
+  function sendStatPing(evType) {
+    try {
+      if (!STATS_URL) { return; }
+      var loc = window.location;
+      if (!loc || (loc.protocol !== 'https:' && loc.protocol !== 'http:') || !loc.hostname) {
+        return;
+      }
+      var host = String(loc.hostname).toLowerCase();
+      if (/googleusercontent\.com$|gstatic\.com$|google\.com$/.test(host)) {
+        return;
+      }
+      var nowMs = new Date().getTime();
+      if (evType === 'open' || evType === 'hb') {
+        lastStatPingMs = nowMs;
+      }
+      var pair = STOP_PAIRS[currentPairIdx] || STOP_PAIRS[0];
+      var url = STATS_URL +
+        '?d=' + encodeURIComponent(getAnonDeviceId()) +
+        '&st=' + encodeURIComponent(pair ? pair.id : '1') +
+        '&m=' + (isRunningStandalone() ? '1' : '0') +
+        '&pl=' + encodeURIComponent(detectPlatformLabel()) +
+        '&src=' + encodeURIComponent(detectTrafficSource()) +
+        '&ev=' + encodeURIComponent(evType) +
+        '&_t=' + nowMs;
+      var sxhr = new XMLHttpRequest();
+      sxhr.open('GET', url, true);
+      try { sxhr.timeout = 15000; } catch (te) {}
+      sxhr.onerror = function () {};
+      sxhr.ontimeout = function () {};
+      sxhr.send(null);
+    } catch (e) {}
+  }
+
+  function isPageHidden() {
+    try {
+      if (typeof document.hidden === 'boolean') {
+        return document.hidden;
+      }
+      if (typeof document.webkitHidden === 'boolean') {
+        return document.webkitHidden;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  /* Late-night power-saving window: 00:00 to 05:59 local time */
+  function isLateNightNow() {
+    var hr = new Date().getHours();
+    return (hr >= 0 && hr < 6);
+  }
+
+  function getBusIntervalMs() {
+    return isLateNightNow() ? 300000 : 30000; /* 00:00-06:00: 5 min, Day: 30 sec */
+  }
+
+  function getTrafficIntervalMs() {
+    return isLateNightNow() ? 900000 : 180000; /* 00:00-06:00: 15 min, Day: 3 min */
+  }
+
+  function getWeatherIntervalMs() {
+    return isLateNightNow() ? 1800000 : 600000; /* 00:00-06:00: 30 min, Day: 10 min */
+  }
+
+  function checkScheduledFetches() {
+    if (isPageHidden()) { return; }
+    var nowMs = new Date().getTime();
+    if (nowMs - lastBusFetchMs >= getBusIntervalMs()) {
+      fetchAllBuses();
+    }
+    if (nowMs - lastTrafficFetchMs >= getTrafficIntervalMs()) {
+      fetchTraffic();
+    }
+    if (nowMs - lastWeatherFetchMs >= getWeatherIntervalMs()) {
+      fetchWeather();
+    }
+    if (nowMs - lastSrsFetchMs >= 21600000) {
+      fetchSunriseSunset();
+    }
+    if (lastStatPingMs > 0 && (nowMs - lastStatPingMs >= 3600000)) {
+      sendStatPing('hb');
+    }
+  }
+
+  function resumeStaleData(nowMs) {
+    if (isPageHidden()) { return; }
+    if (nowMs - lastBusFetchMs >= 15000) {
+      fetchAllBuses();
+    }
+    if (nowMs - lastTrafficFetchMs >= 120000) {
+      fetchTraffic();
+    }
+    if (nowMs - lastWeatherFetchMs >= 300000) {
+      fetchWeather();
+    }
+    if (nowMs - lastSrsFetchMs >= 10800000) {
+      fetchSunriseSunset();
+    }
+    if (lastStatPingMs > 0 && (nowMs - lastStatPingMs >= 3600000)) {
+      sendStatPing('hb');
+    }
+  }
+
   function tickClock() {
     var now = new Date();
+    var nowMs = now.getTime();
+    var prevTick = lastClockTickMs;
+    lastClockTickMs = nowMs;
+
     var hm = document.getElementById('clockHM');
     var sc = document.getElementById('clockSec');
     var md = document.getElementById('dateMD');
@@ -1822,6 +2039,16 @@
     if (wk) { wk.textContent = WEEKDAYS[now.getDay()]; }
     if (now.getSeconds() === 0) {
       applyTheme();
+      /* Immediately resume full daytime cadence at 06:00:00 sharp */
+      if (now.getHours() === 6 && now.getMinutes() === 0) {
+        checkScheduledFetches();
+      }
+    }
+    /* Detect device wake from iOS 12 WebClip timer suspension even if visibilitychange didn't fire */
+    if (prevTick > 0 && (nowMs - prevTick > 20000) && !isPageHidden()) {
+      applyTheme();
+      refreshRenderedBusCountdown();
+      resumeStaleData(nowMs);
     }
   }
 
@@ -2083,6 +2310,7 @@
   }
 
   function fetchWeather() {
+    lastWeatherFetchMs = new Date().getTime();
     xhrGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc', function (txt) {
       try {
         var d = JSON.parse(txt);
@@ -2181,6 +2409,7 @@
   }
 
   function fetchSunriseSunset() {
+    lastSrsFetchMs = new Date().getTime();
     var now = new Date();
     var yyyy = now.getFullYear();
     var mm = now.getMonth() + 1;
@@ -2477,6 +2706,7 @@
       syncUrlStopParam(pair);
       setupDynamicManifest();
       fetchAllBuses();
+      sendStatPing('stop');
     }
   }
 
@@ -2682,6 +2912,7 @@
   }
 
   function fetchAllBuses() {
+    lastBusFetchMs = new Date().getTime();
     var gen = busReqGen;
     var i;
     for (i = 0; i < BUS_CONFIGS.length; i++) {
@@ -2825,6 +3056,7 @@
   }
 
   function fetchTraffic() {
+    lastTrafficFetchMs = new Date().getTime();
     xhrGet('https://resource.data.one.gov.hk/td/traffic-detectors/irnAvgSpeed-all.xml', function (txt, xmlDoc) {
       var parsed = parseTdXml(txt, xmlDoc);
       if (parsed) {
@@ -2898,22 +3130,33 @@
     } catch (e) {}
   }
 
+  function handlePageWake() {
+    if (isPageHidden()) { return; }
+    var nowMs = new Date().getTime();
+    tickClock();
+    applyTheme();
+    refreshRenderedBusCountdown();
+    requestScreenWakeLock();
+    resumeStaleData(nowMs);
+  }
+
   function setupWakeLockListeners() {
     requestScreenWakeLock();
     try {
       if (document && typeof document.addEventListener === 'function') {
-        document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'visible') {
-            requestScreenWakeLock();
-          }
-        }, false);
+        document.addEventListener('visibilitychange', handlePageWake, false);
+        document.addEventListener('webkitvisibilitychange', handlePageWake, false);
         document.addEventListener('touchstart', requestScreenWakeLock, false);
         document.addEventListener('click', requestScreenWakeLock, false);
       }
+      if (window && typeof window.addEventListener === 'function') {
+        window.addEventListener('pageshow', handlePageWake, false);
+        window.addEventListener('focus', handlePageWake, false);
+      }
     } catch (e) {}
-    /* Periodic gentle re-check every 2 mins in case Android released wake lock quietly */
+    /* Periodic gentle re-check every 2 mins while screen is active */
     setInterval(function () {
-      if (!document.hidden) {
+      if (!isPageHidden()) {
         requestScreenWakeLock();
       }
     }, 120000);
@@ -2930,6 +3173,7 @@
   }
 
   function init() {
+    detectTrafficSource();
     var initStopIdx = loadInitialStopIndex();
     applyStopPair(initStopIdx, false);
     setupDynamicManifest();
@@ -2995,13 +3239,20 @@
     fetchWeather();
     fetchAllBuses();
     fetchTraffic();
+    lastStatPingMs = new Date().getTime();
+    setTimeout(function () {
+      if (!isPageHidden()) {
+        sendStatPing('open');
+      }
+    }, 1500);
 
-    setInterval(tickClock, 1000);
-    setInterval(refreshRenderedBusCountdown, 15000);
-    setInterval(fetchAllBuses, 30000);
-    setInterval(fetchTraffic, 180000);
-    setInterval(fetchWeather, 600000);
-    setInterval(fetchSunriseSunset, 21600000);
+    setInterval(function () { if (!isPageHidden()) { tickClock(); } }, 1000);
+    setInterval(function () {
+      if (!isPageHidden()) {
+        refreshRenderedBusCountdown();
+        checkScheduledFetches();
+      }
+    }, 15000);
   }
 
   window.onload = init;
