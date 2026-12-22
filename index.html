@@ -126,26 +126,19 @@
   }
   #clockHM {
     display: inline-block;
-    font-size: 56px;
-    line-height: 68px;
+    font-size: 60px;
+    line-height: 70px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     vertical-align: top;
   }
   #clockSec {
-    display: inline-block;
-    font-size: 21px;
-    line-height: 28px;
-    font-weight: 700;
-    margin-left: 3px;
-    margin-top: 30px;
-    opacity: 0.72;
-    vertical-align: top;
+    display: none;
   }
   .date-stack {
     display: inline-block;
-    margin-left: 12px;
-    margin-top: 11px;
+    margin-left: 16px;
+    margin-top: 12px;
     vertical-align: top;
   }
   #dateMD {
@@ -1289,7 +1282,7 @@
     <svg class="frame-svg" viewBox="0 0 984 96" width="984" height="96" aria-hidden="true"><path class="frame-fill" d="M 10.0,4.0 Q 50.2,3.1 90.3,3.2 Q 130.5,5.0 170.7,5.1 Q 210.8,5.2 251.0,4.4 Q 291.2,3.6 331.3,3.3 Q 371.5,3.7 411.7,4.5 Q 451.8,5.3 492.0,5.2 Q 532.2,4.1 572.3,3.2 Q 612.5,3.6 652.7,4.7 Q 692.8,4.8 733.0,3.9 Q 773.2,4.3 813.3,4.4 Q 853.5,2.6 893.7,3.2 Q 933.8,2.5 974.0,4.0 Q 980.4,3.6 980.0,10.0 Q 980.1,29.0 979.2,48.0 Q 979.9,67.0 980.0,86.0 Q 980.4,92.4 974.0,92.0 Q 933.8,92.3 893.7,93.0 Q 853.5,92.0 813.3,93.0 Q 773.2,93.7 733.0,92.5 Q 692.8,90.6 652.7,90.9 Q 612.5,91.8 572.3,91.6 Q 532.2,91.1 492.0,93.0 Q 451.8,92.8 411.7,91.0 Q 371.5,93.0 331.3,92.7 Q 291.2,92.0 251.0,92.8 Q 210.8,93.2 170.7,91.2 Q 130.5,91.4 90.3,92.6 Q 50.2,92.7 10.0,92.0 Q 3.6,92.4 4.0,86.0 Q 4.8,67.0 4.9,48.0 Q 4.4,29.0 4.0,10.0 Q 3.6,3.6 10.0,4.0 Z" /><path class="frame-stroke" d="M 10.0,4.0 Q 50.2,3.1 90.3,3.2 Q 130.5,5.0 170.7,5.1 Q 210.8,5.2 251.0,4.4 Q 291.2,3.6 331.3,3.3 Q 371.5,3.7 411.7,4.5 Q 451.8,5.3 492.0,5.2 Q 532.2,4.1 572.3,3.2 Q 612.5,3.6 652.7,4.7 Q 692.8,4.8 733.0,3.9 Q 773.2,4.3 813.3,4.4 Q 853.5,2.6 893.7,3.2 Q 933.8,2.5 974.0,4.0 Q 980.4,3.6 980.0,10.0 Q 980.1,29.0 979.2,48.0 Q 979.9,67.0 980.0,86.0 Q 980.4,92.4 974.0,92.0 Q 933.8,92.3 893.7,93.0 Q 853.5,92.0 813.3,93.0 Q 773.2,93.7 733.0,92.5 Q 692.8,90.6 652.7,90.9 Q 612.5,91.8 572.3,91.6 Q 532.2,91.1 492.0,93.0 Q 451.8,92.8 411.7,91.0 Q 371.5,93.0 331.3,92.7 Q 291.2,92.0 251.0,92.8 Q 210.8,93.2 170.7,91.2 Q 130.5,91.4 90.3,92.6 Q 50.2,92.7 10.0,92.0 Q 3.6,92.4 4.0,86.0 Q 4.8,67.0 4.9,48.0 Q 4.4,29.0 4.0,10.0 Q 3.6,3.6 10.0,4.0 Z" /><path class="frame-sketch" d="M 18.0,6.1 Q 57.5,5.7 97.0,5.7 Q 136.5,6.1 176.0,6.4 Q 215.5,6.3 255.0,6.2 Q 294.5,6.8 334.0,6.8 Q 373.5,6.2 413.0,6.4 Q 452.5,6.1 492.0,5.9 Q 531.5,5.1 571.0,5.7 Q 610.5,6.4 650.0,5.5 Q 689.5,5.6 729.0,5.8 Q 768.5,5.6 808.0,6.0 Q 847.5,6.9 887.0,6.4 Q 926.5,6.2 966.0,6.1 M 978.0,18.0 Q 977.7,33.0 978.8,48.0 Q 978.3,63.0 978.0,78.0" /></svg>
     <div class="panel-inner">
       <div class="clock-wrap">
-        <span id="clockHM">00:00</span><span id="clockSec">00</span>
+        <span id="clockHM">00:00</span><span id="clockSec"></span>
         <div class="date-stack">
           <div id="dateMD">1月1日</div>
           <div id="dateWk">星期一</div>
@@ -1707,6 +1700,7 @@
   var currentPairIdx = 0;
   var BUS_CONFIGS = [];
   var busCache = {};
+  var busDomCache = {};
   var busReqGen = 0;
 
   /* Verified Weather State (retains last successful fetch) */
@@ -1844,25 +1838,29 @@
     var btn = document.getElementById('themeBtn');
     var night = isNightNow();
 
+    var nextBtnTxt = '';
     if (themeMode === 'dark') {
       useDark = true;
-      if (btn) { btn.textContent = '☾ 深色'; }
+      nextBtnTxt = '☾ 深色';
     } else if (themeMode === 'light') {
       useDark = false;
-      if (btn) { btn.textContent = '☀ 淺色'; }
+      nextBtnTxt = '☀ 淺色';
     } else {
       useDark = night;
-      if (btn) { btn.textContent = useDark ? '◐ 自動(夜)' : '◐ 自動(日)'; }
+      nextBtnTxt = useDark ? '◐ 自動(夜)' : '◐ 自動(日)';
+    }
+    if (btn && btn.textContent !== nextBtnTxt) {
+      btn.textContent = nextBtnTxt;
     }
 
-    if (useDark) {
-      document.body.className = 'dark';
-    } else {
-      document.body.className = '';
+    var nextBodyCls = useDark ? 'dark' : '';
+    if (document.body.className !== nextBodyCls) {
+      document.body.className = nextBodyCls;
     }
     var tcMeta = document.getElementById('themeColorMeta');
-    if (tcMeta) {
-      tcMeta.setAttribute('content', useDark ? '#121211' : '#FAF8F2');
+    var nextTc = useDark ? '#121211' : '#FAF8F2';
+    if (tcMeta && tcMeta.getAttribute && tcMeta.getAttribute('content') !== nextTc) {
+      tcMeta.setAttribute('content', nextTc);
     }
 
     if (!wxState.hasRhr) {
@@ -2074,33 +2072,60 @@
     }
   }
 
+  var heartbeatTimer = null;
+  var lastWakeLockCheckMs = 0;
+
   function tickClock() {
+    var now = new Date();
+    var hm = document.getElementById('clockHM');
+    var md = document.getElementById('dateMD');
+    var wk = document.getElementById('dateWk');
+    var nextHM = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    var nextMD = (now.getMonth() + 1) + '月' + now.getDate() + '日';
+    var nextWk = WEEKDAYS[now.getDay()];
+    if (hm && hm.textContent !== nextHM) { hm.textContent = nextHM; }
+    if (md && md.textContent !== nextMD) { md.textContent = nextMD; }
+    if (wk && wk.textContent !== nextWk) { wk.textContent = nextWk; }
+  }
+
+  function scheduleNextHeartbeat() {
+    if (heartbeatTimer !== null) {
+      clearTimeout(heartbeatTimer);
+      heartbeatTimer = null;
+    }
+    if (isPageHidden()) { return; }
+    var nowMs = new Date().getTime();
+    /* Daytime aligns to :00 and :30 (30s); Late-night 00:00-06:00 aligns strictly to :00 (60s) */
+    var stepMs = isLateNightNow() ? 60000 : 30000;
+    var delay = stepMs - (nowMs % stepMs) + 40;
+    if (delay < 200) { delay += stepMs; }
+    heartbeatTimer = setTimeout(onHeartbeatTick, delay);
+  }
+
+  function onHeartbeatTick() {
+    heartbeatTimer = null;
+    if (isPageHidden()) { return; }
     var now = new Date();
     var nowMs = now.getTime();
     var prevTick = lastClockTickMs;
     lastClockTickMs = nowMs;
 
-    var hm = document.getElementById('clockHM');
-    var sc = document.getElementById('clockSec');
-    var md = document.getElementById('dateMD');
-    var wk = document.getElementById('dateWk');
-    if (hm) { hm.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()); }
-    if (sc) { sc.textContent = pad2(now.getSeconds()); }
-    if (md) { md.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日'; }
-    if (wk) { wk.textContent = WEEKDAYS[now.getDay()]; }
-    if (now.getSeconds() === 0) {
-      applyTheme();
-      /* Immediately resume full daytime cadence at 06:00:00 sharp */
-      if (now.getHours() === 6 && now.getMinutes() === 0) {
-        checkScheduledFetches();
-      }
-    }
-    /* Detect device wake from iOS 12 WebClip timer suspension even if visibilitychange didn't fire */
-    if (prevTick > 0 && (nowMs - prevTick > 20000) && !isPageHidden()) {
-      applyTheme();
-      refreshRenderedBusCountdown();
+    tickClock();
+    applyTheme();
+    refreshRenderedBusCountdown();
+
+    /* Detect iOS 12 WebClip wake from device sleep (>90s gap) even if visibilitychange didn't fire */
+    if (prevTick > 0 && (nowMs - prevTick > 90000)) {
       resumeStaleData(nowMs);
+    } else {
+      checkScheduledFetches();
     }
+
+    if (nowMs - lastWakeLockCheckMs >= 120000) {
+      lastWakeLockCheckMs = nowMs;
+      requestScreenWakeLock();
+    }
+    scheduleNextHeartbeat();
   }
 
   function xhrGet(url, cbOk, cbErr) {
@@ -2495,8 +2520,10 @@
 
     if (destEl) {
       var dLabel = dynDest || cfg.label;
-      destEl.textContent = '往 ' + dLabel;
-      destEl.className = dLabel.length >= 7 ? 'b-dest long-dest' : 'b-dest';
+      var nextDestTxt = '往 ' + dLabel;
+      var nextDestCls = dLabel.length >= 7 ? 'b-dest long-dest' : 'b-dest';
+      if (destEl.textContent !== nextDestTxt) { destEl.textContent = nextDestTxt; }
+      if (destEl.className !== nextDestCls) { destEl.className = nextDestCls; }
     }
 
     var nowMs = new Date().getTime();
@@ -2510,27 +2537,30 @@
       }
     }
 
+    var html;
     if (upcoming.length === 0) {
-      etaEl.innerHTML = '<span class="eta-none">暫無班次</span>';
-      return;
-    }
+      html = '<span class="eta-none">暫無班次</span>';
+    } else {
+      var first = upcoming[0];
+      var hasMore = upcoming.length > 1;
+      var boxCls = 'eta-first' + (first.mins <= 5 ? ' urgent' : '') + (hasMore ? '' : ' single-eta');
+      var firstTxt = first.mins <= 0 ? '即將' : (first.mins + ' 分');
+      html = '<span class="' + boxCls + '">' + firstTxt + '</span>';
 
-    var first = upcoming[0];
-    var hasMore = upcoming.length > 1;
-    var boxCls = 'eta-first' + (first.mins <= 5 ? ' urgent' : '') + (hasMore ? '' : ' single-eta');
-    var firstTxt = first.mins <= 0 ? '即將' : (first.mins + ' 分');
-    var html = '<span class="' + boxCls + '">' + firstTxt + '</span>';
-
-    if (hasMore) {
-      var restParts = [];
-      for (i = 1; i < upcoming.length && i < 3; i++) {
-        var u = upcoming[i];
-        var mTxt = u.mins <= 0 ? '即將' : (u.mins + '分');
-        restParts.push(mTxt + '(' + fmtHM(new Date(u.ms)) + ')');
+      if (hasMore) {
+        var restParts = [];
+        for (i = 1; i < upcoming.length && i < 3; i++) {
+          var u = upcoming[i];
+          var mTxt = u.mins <= 0 ? '即將' : (u.mins + '分');
+          restParts.push(mTxt + '(' + fmtHM(new Date(u.ms)) + ')');
+        }
+        html += '<span class="eta-rest">' + restParts.join(' · ') + '</span>';
       }
-      html += '<span class="eta-rest">' + restParts.join(' · ') + '</span>';
     }
-    etaEl.innerHTML = html;
+    if (busDomCache[cfg.idx] !== html) {
+      busDomCache[cfg.idx] = html;
+      etaEl.innerHTML = html;
+    }
   }
 
   function refreshRenderedBusCountdown() {
@@ -2643,6 +2673,7 @@
     var pair = STOP_PAIRS[pairIdx];
     busReqGen++;
     busCache = {};
+    busDomCache = {};
 
     var leftBuses = [];
     var rightBuses = [];
@@ -3213,36 +3244,39 @@
     } catch (e) {}
   }
 
-  function handlePageWake() {
-    if (isPageHidden()) { return; }
+  function handleVisibilityOrWake() {
+    if (isPageHidden()) {
+      if (heartbeatTimer !== null) {
+        clearTimeout(heartbeatTimer);
+        heartbeatTimer = null;
+      }
+      return;
+    }
     var nowMs = new Date().getTime();
+    lastClockTickMs = nowMs;
     tickClock();
     applyTheme();
     refreshRenderedBusCountdown();
     requestScreenWakeLock();
     resumeStaleData(nowMs);
+    scheduleNextHeartbeat();
   }
 
   function setupWakeLockListeners() {
+    lastWakeLockCheckMs = new Date().getTime();
     requestScreenWakeLock();
     try {
       if (document && typeof document.addEventListener === 'function') {
-        document.addEventListener('visibilitychange', handlePageWake, false);
-        document.addEventListener('webkitvisibilitychange', handlePageWake, false);
+        document.addEventListener('visibilitychange', handleVisibilityOrWake, false);
+        document.addEventListener('webkitvisibilitychange', handleVisibilityOrWake, false);
         document.addEventListener('touchstart', requestScreenWakeLock, false);
         document.addEventListener('click', requestScreenWakeLock, false);
       }
       if (window && typeof window.addEventListener === 'function') {
-        window.addEventListener('pageshow', handlePageWake, false);
-        window.addEventListener('focus', handlePageWake, false);
+        window.addEventListener('pageshow', handleVisibilityOrWake, false);
+        window.addEventListener('focus', handleVisibilityOrWake, false);
       }
     } catch (e) {}
-    /* Periodic gentle re-check every 2 mins while screen is active */
-    setInterval(function () {
-      if (!isPageHidden()) {
-        requestScreenWakeLock();
-      }
-    }, 120000);
   }
 
   function wireStopOptionButton(btnId, idx) {
@@ -3329,13 +3363,8 @@
       }
     }, 1500);
 
-    setInterval(function () { if (!isPageHidden()) { tickClock(); } }, 1000);
-    setInterval(function () {
-      if (!isPageHidden()) {
-        refreshRenderedBusCountdown();
-        checkScheduledFetches();
-      }
-    }, 15000);
+    lastClockTickMs = new Date().getTime();
+    scheduleNextHeartbeat();
   }
 
   window.onload = init;
