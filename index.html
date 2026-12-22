@@ -927,21 +927,62 @@
     line-height: 30px;
     padding: 0 14px;
   }
+  .guide-main-row {
+    overflow: hidden;
+  }
+  .guide-qr-box {
+    float: left;
+    width: 214px;
+    height: 210px;
+    margin-right: 12px;
+    padding: 9px 10px 7px 10px;
+    text-align: center;
+    background-color: #FFFFFF;
+    color: #181816;
+    border: 2px solid #181816;
+    border-radius: 10px 8px 11px 9px;
+  }
+  body.dark .guide-qr-box {
+    border-color: #F4F1EA;
+  }
+  #siteQrSvg {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+  }
+  .guide-qr-title {
+    margin-top: 4px;
+    font-size: 13.8px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #181816;
+  }
+  .guide-qr-sub {
+    font-size: 12px;
+    line-height: 16px;
+    color: #57554F;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .guide-steps-wrap {
+    float: left;
+    width: 486px;
     overflow: hidden;
   }
   .guide-card {
     float: left;
-    width: 348px;
-    height: 206px;
-    padding: 12px 16px;
+    width: 237px;
+    height: 210px;
+    padding: 12px 14px;
     background-color: #FFFFFF;
     color: #181816;
     border: 2px solid #181816;
     border-radius: 10px 8px 11px 9px;
   }
   .guide-card.col-l {
-    margin-right: 16px;
+    margin-right: 12px;
   }
   body.dark .guide-card {
     background-color: #21211E;
@@ -949,13 +990,13 @@
     border-color: #F4F1EA;
   }
   .guide-illu-row {
-    height: 52px;
+    height: 46px;
     overflow: hidden;
   }
   .guide-svg {
     float: left;
-    width: 50px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
     stroke: #181816;
     fill: none;
     stroke-width: 2.3;
@@ -974,10 +1015,10 @@
   }
   .guide-step-pill {
     display: inline-block;
-    margin-left: 12px;
-    margin-top: 12px;
-    padding: 2px 10px;
-    font-size: 13.5px;
+    margin-left: 10px;
+    margin-top: 10px;
+    padding: 2px 9px;
+    font-size: 13px;
     font-weight: 700;
     border: 1.8px solid #181816;
     border-radius: 6px;
@@ -987,14 +1028,14 @@
   }
   .guide-card-title {
     margin-top: 8px;
-    font-size: 19px;
+    font-size: 17.5px;
     font-weight: 700;
-    line-height: 25px;
+    line-height: 23px;
   }
   .guide-card-desc {
     margin-top: 5px;
-    font-size: 15px;
-    line-height: 21.5px;
+    font-size: 14px;
+    line-height: 20px;
     opacity: 0.9;
   }
   .guide-tip {
@@ -1572,57 +1613,67 @@
             <button id="guideTabIos" type="button" class="guide-tab-btn active">iPad / iPhone (Safari)</button><button id="guideTabAnd" type="button" class="guide-tab-btn">Android (Chrome)</button>
             <button id="guideBackBtn" type="button" class="payme-back-btn guide-back-right">← 返回站點</button>
           </div>
-          <div id="guideIosSteps" class="guide-steps-wrap">
-            <div class="guide-card col-l">
-              <div class="guide-illu-row">
-                <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
-                  <path d="M 19,23 L 14,23 C 11,23 10,25 10,28 L 10,48 C 10,51 12,53 15,53 L 45,53 C 48,53 50,51 50,48 L 50,28 C 50,25 49,23 46,23 L 41,23" />
-                  <path d="M 30,38 L 30,8 M 21,17 L 30,8 L 39,17" />
-                </svg>
-                <span class="guide-step-pill">第 1 步</span>
-              </div>
-              <div class="guide-card-title">撳 Safari「分享」圖示</div>
-              <div class="guide-card-desc">用 Safari 開啟此頁（可先揀好你屋苑站點），撳頂部（iPad）或底部（iPhone）工具列嘅方框向上箭咀掣。</div>
+          <div class="guide-main-row">
+            <div class="guide-qr-box">
+              <svg id="siteQrSvg" viewBox="0 0 39 39" width="150" height="150" shape-rendering="crispEdges" aria-label="本頁網址 QR Code">
+                <rect width="39" height="39" fill="#FFFFFF" />
+                <path id="siteQrPath" d="M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM31,3h1v1h-1zM32,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM3,4h1v1h-1zM9,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM19,4h1v1h-1zM29,4h1v1h-1zM35,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM16,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM27,5h1v1h-1zM29,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM33,5h1v1h-1zM35,5h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM33,6h1v1h-1zM35,6h1v1h-1zM3,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM22,7h1v1h-1zM26,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM32,7h1v1h-1zM33,7h1v1h-1zM35,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM11,8h1v1h-1zM13,8h1v1h-1zM18,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM29,8h1v1h-1zM35,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM32,9h1v1h-1zM33,9h1v1h-1zM34,9h1v1h-1zM35,9h1v1h-1zM11,10h1v1h-1zM13,10h1v1h-1zM18,10h1v1h-1zM21,10h1v1h-1zM24,10h1v1h-1zM27,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM19,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM33,12h1v1h-1zM34,12h1v1h-1zM35,12h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM31,13h1v1h-1zM33,13h1v1h-1zM34,13h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM24,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM33,14h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM15,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM34,15h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM21,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM33,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM12,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM28,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM32,17h1v1h-1zM34,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM11,18h1v1h-1zM15,18h1v1h-1zM19,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM29,18h1v1h-1zM32,18h1v1h-1zM33,18h1v1h-1zM3,19h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM35,19h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM34,20h1v1h-1zM35,20h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM23,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM33,21h1v1h-1zM34,21h1v1h-1zM6,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM34,22h1v1h-1zM4,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM16,23h1v1h-1zM19,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM31,23h1v1h-1zM32,23h1v1h-1zM34,23h1v1h-1zM35,23h1v1h-1zM3,24h1v1h-1zM8,24h1v1h-1zM12,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM29,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM35,24h1v1h-1zM3,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM12,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM27,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM34,25h1v1h-1zM3,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM21,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM32,26h1v1h-1zM33,26h1v1h-1zM35,26h1v1h-1zM3,27h1v1h-1zM7,27h1v1h-1zM8,27h1v1h-1zM9,27h1v1h-1zM12,27h1v1h-1zM15,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM34,27h1v1h-1zM11,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM27,28h1v1h-1zM31,28h1v1h-1zM33,28h1v1h-1zM35,28h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM5,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM8,29h1v1h-1zM9,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM15,29h1v1h-1zM18,29h1v1h-1zM19,29h1v1h-1zM21,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM31,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM11,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM22,30h1v1h-1zM23,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM31,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM3,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM7,31h1v1h-1zM9,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM16,31h1v1h-1zM17,31h1v1h-1zM21,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM25,31h1v1h-1zM27,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1zM32,31h1v1h-1zM3,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM9,32h1v1h-1zM11,32h1v1h-1zM13,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM25,32h1v1h-1zM27,32h1v1h-1zM28,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM35,32h1v1h-1zM3,33h1v1h-1zM5,33h1v1h-1zM6,33h1v1h-1zM7,33h1v1h-1zM9,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM17,33h1v1h-1zM20,33h1v1h-1zM23,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM27,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM3,34h1v1h-1zM9,34h1v1h-1zM14,34h1v1h-1zM17,34h1v1h-1zM19,34h1v1h-1zM21,34h1v1h-1zM22,34h1v1h-1zM24,34h1v1h-1zM25,34h1v1h-1zM29,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM3,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM7,35h1v1h-1zM8,35h1v1h-1zM9,35h1v1h-1zM11,35h1v1h-1zM12,35h1v1h-1zM15,35h1v1h-1zM17,35h1v1h-1zM20,35h1v1h-1zM26,35h1v1h-1zM27,35h1v1h-1zM30,35h1v1h-1zM34,35h1v1h-1z" fill="#181816" />
+              </svg>
+              <div class="guide-qr-title">舊平板相機一掃即開</div>
+              <div id="siteQrSub" class="guide-qr-sub">免打字直入 · 碧堤海韻</div>
             </div>
-            <div class="guide-card">
-              <div class="guide-illu-row">
-                <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
-                  <rect x="10" y="10" width="40" height="40" rx="10" />
-                  <path d="M 30,20 L 30,40 M 20,30 L 40,30" />
-                </svg>
-                <span class="guide-step-pill">第 2 步</span>
+            <div id="guideIosSteps" class="guide-steps-wrap">
+              <div class="guide-card col-l">
+                <div class="guide-illu-row">
+                  <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                    <path d="M 19,23 L 14,23 C 11,23 10,25 10,28 L 10,48 C 10,51 12,53 15,53 L 45,53 C 48,53 50,51 50,48 L 50,28 C 50,25 49,23 46,23 L 41,23" />
+                    <path d="M 30,38 L 30,8 M 21,17 L 30,8 L 39,17" />
+                  </svg>
+                  <span class="guide-step-pill">第 1 步</span>
+                </div>
+                <div class="guide-card-title">撳 Safari「分享」圖示</div>
+                <div class="guide-card-desc">用舊 iPad 相機掃左邊 QR 開頁後，喺 Safari 頂部或底部撳方框向上箭咀掣。</div>
               </div>
-              <div class="guide-card-title">揀「加至主畫面」</div>
-              <div class="guide-card-desc">喺選單向下拉揀「加至主畫面」再撳「新增」，之後由主畫面新圖示打開就會自動全屏隱藏網址列！</div>
+              <div class="guide-card">
+                <div class="guide-illu-row">
+                  <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                    <rect x="10" y="10" width="40" height="40" rx="10" />
+                    <path d="M 30,20 L 30,40 M 20,30 L 40,30" />
+                  </svg>
+                  <span class="guide-step-pill">第 2 步</span>
+                </div>
+                <div class="guide-card-title">揀「加至主畫面」</div>
+                <div class="guide-card-desc">選單向下拉揀「加至主畫面」再撳「新增」，由新圖示打開即全屏隱藏網址列！</div>
+              </div>
             </div>
-          </div>
-          <div id="guideAndroidSteps" class="guide-steps-wrap" style="display:none">
-            <div class="guide-card col-l">
-              <div class="guide-illu-row">
-                <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
-                  <rect x="8" y="10" width="44" height="40" rx="7" />
-                  <path d="M 8,22 L 52,22" />
-                  <circle class="guide-svg-fill" cx="44" cy="30" r="2.3" />
-                  <circle class="guide-svg-fill" cx="44" cy="37" r="2.3" />
-                  <circle class="guide-svg-fill" cx="44" cy="44" r="2.3" />
-                </svg>
-                <span class="guide-step-pill">第 1 步</span>
+            <div id="guideAndroidSteps" class="guide-steps-wrap" style="display:none">
+              <div class="guide-card col-l">
+                <div class="guide-illu-row">
+                  <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                    <rect x="8" y="10" width="44" height="40" rx="7" />
+                    <path d="M 8,22 L 52,22" />
+                    <circle class="guide-svg-fill" cx="44" cy="30" r="2.3" />
+                    <circle class="guide-svg-fill" cx="44" cy="37" r="2.3" />
+                    <circle class="guide-svg-fill" cx="44" cy="44" r="2.3" />
+                  </svg>
+                  <span class="guide-step-pill">第 1 步</span>
+                </div>
+                <div class="guide-card-title">撳 Chrome 右上角「⋮」</div>
+                <div class="guide-card-desc">掃左邊 QR 用 Chrome 開啟此頁後，撳網址列右上角嘅三點選單圖示。</div>
               </div>
-              <div class="guide-card-title">撳 Chrome 右上角「⋮」</div>
-              <div class="guide-card-desc">用 Chrome 開啟此頁（建議先喺選單揀好你屋苑站點），再撳網址列右上角嘅三點選單圖示。</div>
-            </div>
-            <div class="guide-card">
-              <div class="guide-illu-row">
-                <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
-                  <rect x="14" y="8" width="32" height="44" rx="6" />
-                  <path d="M 14,43 L 46,43" />
-                  <rect x="23" y="18" width="14" height="14" rx="3" />
-                  <path d="M 30,21 L 30,29 M 26,25 L 34,25" />
-                </svg>
-                <span class="guide-step-pill">第 2 步</span>
+              <div class="guide-card">
+                <div class="guide-illu-row">
+                  <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                    <rect x="14" y="8" width="32" height="44" rx="6" />
+                    <path d="M 14,43 L 46,43" />
+                    <rect x="23" y="18" width="14" height="14" rx="3" />
+                    <path d="M 30,21 L 30,29 M 26,25 L 34,25" />
+                  </svg>
+                  <span class="guide-step-pill">第 2 步</span>
+                </div>
+                <div class="guide-card-title">揀「加到主畫面」</div>
+                <div class="guide-card-desc">點選「加到主畫面」（或安裝應用程式），由桌面新圖示打開即全屏兼防熄芒！</div>
               </div>
-              <div class="guide-card-title">揀「加到主畫面」</div>
-              <div class="guide-card-desc">點選「加到主畫面」（或「安裝應用程式」）確認，由桌面新圖示打開即享全屏橫向兼自動防螢幕休眠！</div>
             </div>
           </div>
           <div id="guideTipLine" class="guide-tip">小貼士：舊 iPad 如想長開唔熄芒，可去「設定 → 螢幕顯示與亮度 → 自動鎖定」設為「永不」</div>
@@ -2712,6 +2763,37 @@
 
   var modalMode = 'list'; /* 'list' | 'coffee' | 'guide' */
   var guidePlatform = 'ios'; /* 'ios' | 'android' */
+  var SITE_QRS = {"1":{"n":39,"h":"000000000000000000000000000000fe34fd3f81044f004102ebd032ba05d61f59740baed512e8105434c4103faaaaafe00050924000be0fcabe016ae13e6f031ec6b82c066b142a7003bc839dd00718f7ac700293831d4018444eb300ba5853d881da58f66f01cce72a6c008c07f3f80467480dd8108867e4d02a917823c05cce96e3408e4b62f9000129711503f9a68eac041718fc780baa63afc01755fb59b02eb892ec0041095b1700feca41910000000000000000000000000000000"},"2":{"n":39,"h":"000000000000000000000000000000fe74fd3f81048f004102ead032ba05d55f59740badd512e8105534c4103faaaaafe00054924000be1fcabe016ae13e6f011f47b82c0428152a7003fe839dd00f9cf7ac7002f5831d4018004eb3009b5853d880dad8f66f02fdf72a6c02cc07f3f80cad480dd8128b27e4d026f37823c044ca96e3408f5b62f9000129711503f9268eac041418fc780baa83afc01755fb59b02ebe92ec0041015b1700feca41910000000000000000000000000000000"},"3":{"n":39,"h":"000000000000000000000000000000fe34fd3f81040f004102ebd032ba05d65f59740bacd512e8105634c4103faaaaafe0005c924000be0fcabe007ae13e6f022e47b82c040a142a7006fa039dd00b9af7ac700ab5831d4018444eb300bb4853d881ca58f66f00edf72a6c02ed37f3f809a3a80dd81c3f67e4d02ad57823c04c0296e340af4b62f90001a9711503f9a68eac041418fc780bae43afc01752fb59b02ebc92ec0041015b1700feca41910000000000000000000000000000000"},"4":{"n":39,"h":"000000000000000000000000000000fe34fd3f8104cf004102ead032ba05d71f59740baed512e8105634c4103faaaaafe0005c924000be0fcabe016a613e6f021ec6382c044b152a700a72839dd00d8cf7ac700eb7831d4018884eb3009a4853d881cad8f66f01ed7f2a6c04ad07f3f80ce7880dd81abf27e4d02ab17823c05c4296e340af4b62f90001a9711503f8268eac041538fc780baaa3afc01757fb59b02ebc92ec00410d5b1700feca41910000000000000000000000000000000"},"5":{"n":39,"h":"000000000000000000000000000000fe74fd3f81044f004102ebd032ba05d41f59740bafd512e8105534c4103faaaaafe00054924000be1fcabe007a613e6f012fc6382c0469142a700f76039dd0098af7ac7006f7831d4018cc4eb300ba5853d880da58f66f03fd7f2a6c048c37f3f809e9680dd8140b67e4d026977823c0548a96e3408f5b62f9000129711503f8a68eac041538fc780bae63afc01750fb59b02ebe92ec00410d5b1700feca41910000000000000000000000000000000"},"6":{"n":39,"h":"000000000000000000000000000000fe34fd3f81048f004102ead032ba05d75f59740bacd512e8105434c4103faaaaafe00050924000be0fcabe007a613e6f032e47382c062a152a700f34039dd0010ef7ac700691831d4018884eb3009b5853d881dad8f66f00cc6f2a6c06cc37f3f80123680dd8160827e4d02af57823c04c8e96e3408e4b62f9000129711503f8268eac041638fc780bae83afc01750fb59b02eb892ec0041055b1700feca41910000000000000000000000000000000"},"7":{"n":39,"h":"000000000000000000000000000000fe74fd3f81040f004102ebd032ba05d45f59740badd512e8105734c4103faaaaafe00058924000be1fcabe016a613e6f001f47382c0608142a700a30839dd00508f7ac700ed1831d4018cc4eb300bb4853d880ca58f66f02dc6f2a6c06ed07f3f8042d880dd818bc67e4d026d37823c0444696e340ae5b62f90001a9711503f8a68eac041638fc780baa43afc01757fb59b02eba92ec0041055b1700feca41910000000000000000000000000000000"}};
+
+  function renderSiteQrForCurrentStop() {
+    var pair = STOP_PAIRS[currentPairIdx] || STOP_PAIRS[0];
+    if (!pair) { return; }
+    var qData = SITE_QRS[pair.id] || SITE_QRS['1'];
+    var svgEl = document.getElementById('siteQrSvg');
+    var pathEl = document.getElementById('siteQrPath');
+    var subEl = document.getElementById('siteQrSub');
+    if (subEl) {
+      subEl.textContent = '免打字直入 · ' + pair.name;
+    }
+    if (!qData || !pathEl) { return; }
+    var n = qData.n;
+    var h = qData.h;
+    if (svgEl) {
+      svgEl.setAttribute('viewBox', '0 0 ' + n + ' ' + n);
+    }
+    var parts = [];
+    var r, c, bitIdx, nib;
+    for (r = 0; r < n; r++) {
+      for (c = 0; c < n; c++) {
+        bitIdx = r * n + c;
+        nib = parseInt(h.charAt(bitIdx >> 2), 16);
+        if ((nib >> (3 - (bitIdx & 3))) & 1) {
+          parts.push('M' + c + ',' + r + 'h1v1h-1z');
+        }
+      }
+    }
+    pathEl.setAttribute('d', parts.join(''));
+  }
 
   function isRunningStandalone() {
     try {
@@ -2774,6 +2856,7 @@
   }
 
   function prepareGuidePane() {
+    renderSiteQrForCurrentStop();
     var env = detectClientEnv();
     setGuidePlatform(env.isAndroid ? 'android' : 'ios');
     var warnEl = document.getElementById('guideInAppWarn');
