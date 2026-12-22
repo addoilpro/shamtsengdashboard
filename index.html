@@ -813,16 +813,17 @@
     float: right;
     white-space: nowrap;
   }
+  .modal-guide-btn,
   .modal-coffee-btn,
   .modal-close-btn {
     display: inline-block;
     height: 34px;
     line-height: 30px;
-    padding: 0 13px;
+    padding: 0 12px;
     background-color: transparent;
     color: inherit;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     border: 2px solid #181816;
     cursor: pointer;
@@ -830,30 +831,178 @@
     -webkit-appearance: none;
     appearance: none;
   }
+  .modal-guide-btn {
+    margin-right: 8px;
+    border-radius: 7px 9px 6px 8px;
+  }
   .modal-coffee-btn {
     margin-right: 8px;
     border-radius: 8px 6px 9px 7px;
   }
   .modal-close-btn {
-    font-size: 15.5px;
-    padding: 0 14px;
+    font-size: 15px;
+    padding: 0 13px;
     border-radius: 6px 8px 5px 7px;
   }
+  .modal-guide-btn.active,
+  .modal-guide-btn:active,
   .modal-coffee-btn.active,
   .modal-coffee-btn:active,
   .modal-close-btn:active {
     background-color: #181816;
     color: #FAF8F2;
   }
+  body.dark .modal-guide-btn,
   body.dark .modal-coffee-btn,
   body.dark .modal-close-btn {
     border-color: #F4F1EA;
   }
+  body.dark .modal-guide-btn.active,
+  body.dark .modal-guide-btn:active,
   body.dark .modal-coffee-btn.active,
   body.dark .modal-coffee-btn:active,
   body.dark .modal-close-btn:active {
     background-color: #F4F1EA;
     color: #121211;
+  }
+  #guidePane {
+    display: none;
+    padding: 16px 24px 0 24px;
+    overflow: hidden;
+  }
+  .guide-warn {
+    display: none;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 21px;
+    background-color: #181816;
+    color: #FAF8F2;
+    border-radius: 7px 5px 8px 6px;
+  }
+  body.dark .guide-warn {
+    background-color: #F4F1EA;
+    color: #121211;
+  }
+  .guide-bar {
+    height: 38px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .guide-tab-btn {
+    display: inline-block;
+    height: 36px;
+    line-height: 32px;
+    padding: 0 14px;
+    margin-right: 8px;
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: 2px solid #181816;
+    border-radius: 8px 6px 9px 7px;
+    cursor: pointer;
+    vertical-align: middle;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .guide-tab-btn.active,
+  .guide-tab-btn:active {
+    background-color: #181816;
+    color: #FAF8F2;
+  }
+  body.dark .guide-tab-btn {
+    border-color: #F4F1EA;
+  }
+  body.dark .guide-tab-btn.active,
+  body.dark .guide-tab-btn:active {
+    background-color: #F4F1EA;
+    color: #121211;
+  }
+  .guide-back-right {
+    float: right;
+    height: 36px;
+    line-height: 32px;
+    padding: 0 14px;
+  }
+  .guide-steps-wrap {
+    overflow: hidden;
+  }
+  .guide-card {
+    float: left;
+    width: 348px;
+    height: 256px;
+    padding: 16px 18px;
+    background-color: #FFFFFF;
+    color: #181816;
+    border: 2px solid #181816;
+    border-radius: 10px 8px 11px 9px;
+  }
+  .guide-card.col-l {
+    margin-right: 16px;
+  }
+  body.dark .guide-card {
+    background-color: #21211E;
+    color: #F4F1EA;
+    border-color: #F4F1EA;
+  }
+  .guide-illu-row {
+    height: 62px;
+    overflow: hidden;
+  }
+  .guide-svg {
+    float: left;
+    width: 60px;
+    height: 60px;
+    stroke: #181816;
+    fill: none;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  body.dark .guide-svg {
+    stroke: #F4F1EA;
+  }
+  .guide-svg-fill {
+    fill: #181816;
+    stroke: none;
+  }
+  body.dark .guide-svg-fill {
+    fill: #F4F1EA;
+  }
+  .guide-step-pill {
+    display: inline-block;
+    margin-left: 12px;
+    margin-top: 16px;
+    padding: 2px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1.8px solid #181816;
+    border-radius: 6px;
+  }
+  body.dark .guide-step-pill {
+    border-color: #F4F1EA;
+  }
+  .guide-card-title {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 27px;
+  }
+  .guide-card-desc {
+    margin-top: 7px;
+    font-size: 15.5px;
+    line-height: 23px;
+    opacity: 0.9;
+  }
+  .guide-tip {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+    opacity: 0.8;
   }
   #coffeePane {
     display: none;
@@ -1348,7 +1497,7 @@
           <span class="modal-title" id="stopModalTitle">選擇巴士站點</span>
           <span id="stopUrlHint" class="modal-sub" style="display:none"></span>
           <div class="modal-hdr-actions">
-            <button id="coffeeBtn" type="button" class="modal-coffee-btn">☕ 覺得好用可以請我飲杯咖啡</button><button id="stopModalClose" type="button" class="modal-close-btn">✕ 關閉</button>
+            <button id="guideBtn" type="button" class="modal-guide-btn">📱 全屏教學</button><button id="coffeeBtn" type="button" class="modal-coffee-btn">☕ 覺得好用可以請我飲杯咖啡</button><button id="stopModalClose" type="button" class="modal-close-btn">✕ 關閉</button>
           </div>
         </div>
         <div id="stopListView">
@@ -1400,6 +1549,67 @@
               <a id="paymeOpenLink" class="payme-open-btn" href="https://payme.hsbc/shamtseng" target="_blank" rel="noopener noreferrer">開啟 PayMe 連結 ↗</a><button id="coffeeBackBtn" type="button" class="payme-back-btn">← 返回站點</button>
             </div>
           </div>
+        </div>
+        <div id="guidePane">
+          <div id="guideInAppWarn" class="guide-warn"></div>
+          <div class="guide-bar">
+            <button id="guideTabIos" type="button" class="guide-tab-btn active">iPad / iPhone (Safari)</button><button id="guideTabAnd" type="button" class="guide-tab-btn">Android (Chrome)</button>
+            <button id="guideBackBtn" type="button" class="payme-back-btn guide-back-right">← 返回站點</button>
+          </div>
+          <div id="guideIosSteps" class="guide-steps-wrap">
+            <div class="guide-card col-l">
+              <div class="guide-illu-row">
+                <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                  <path d="M 19,23 L 14,23 C 11,23 10,25 10,28 L 10,48 C 10,51 12,53 15,53 L 45,53 C 48,53 50,51 50,48 L 50,28 C 50,25 49,23 46,23 L 41,23" />
+                  <path d="M 30,38 L 30,8 M 21,17 L 30,8 L 39,17" />
+                </svg>
+                <span class="guide-step-pill">第 1 步</span>
+              </div>
+              <div class="guide-card-title">撳 Safari「分享」圖示</div>
+              <div class="guide-card-desc">用 Safari 開啟此頁（可先揀好你屋苑站點），撳頂部（iPad）或底部（iPhone）工具列嘅方框向上箭咀掣。</div>
+            </div>
+            <div class="guide-card">
+              <div class="guide-illu-row">
+                <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                  <rect x="10" y="10" width="40" height="40" rx="10" />
+                  <path d="M 30,20 L 30,40 M 20,30 L 40,30" />
+                </svg>
+                <span class="guide-step-pill">第 2 步</span>
+              </div>
+              <div class="guide-card-title">揀「加至主畫面」</div>
+              <div class="guide-card-desc">喺選單向下拉揀「加至主畫面」再撳「新增」，之後由主畫面新圖示打開就會自動全屏隱藏網址列！</div>
+            </div>
+          </div>
+          <div id="guideAndroidSteps" class="guide-steps-wrap" style="display:none">
+            <div class="guide-card col-l">
+              <div class="guide-illu-row">
+                <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                  <rect x="8" y="10" width="44" height="40" rx="7" />
+                  <path d="M 8,22 L 52,22" />
+                  <circle class="guide-svg-fill" cx="44" cy="30" r="2.3" />
+                  <circle class="guide-svg-fill" cx="44" cy="37" r="2.3" />
+                  <circle class="guide-svg-fill" cx="44" cy="44" r="2.3" />
+                </svg>
+                <span class="guide-step-pill">第 1 步</span>
+              </div>
+              <div class="guide-card-title">撳 Chrome 右上角「⋮」</div>
+              <div class="guide-card-desc">用 Chrome 開啟此頁（建議先喺選單揀好你屋苑站點），再撳網址列右上角嘅三點選單圖示。</div>
+            </div>
+            <div class="guide-card">
+              <div class="guide-illu-row">
+                <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                  <rect x="14" y="8" width="32" height="44" rx="6" />
+                  <path d="M 14,43 L 46,43" />
+                  <rect x="23" y="18" width="14" height="14" rx="3" />
+                  <path d="M 30,21 L 30,29 M 26,25 L 34,25" />
+                </svg>
+                <span class="guide-step-pill">第 2 步</span>
+              </div>
+              <div class="guide-card-title">揀「加到主畫面」</div>
+              <div class="guide-card-desc">點選「加到主畫面」（或「安裝應用程式」）確認，由桌面新圖示打開即享全屏橫向兼自動防螢幕休眠！</div>
+            </div>
+          </div>
+          <div id="guideTipLine" class="guide-tip">小貼士：舊 iPad 如想長開唔熄芒，可去「設定 → 螢幕顯示與亮度 → 自動鎖定」設為「永不」</div>
         </div>
       </div>
     </div>
@@ -2270,41 +2480,144 @@
     }
   }
 
-  var isCoffeeOpen = false;
+  var modalMode = 'list'; /* 'list' | 'coffee' | 'guide' */
+  var guidePlatform = 'ios'; /* 'ios' | 'android' */
 
-  function setCoffeeView(showCoffee) {
-    isCoffeeOpen = !!showCoffee;
+  function isRunningStandalone() {
+    try {
+      if (window.navigator && window.navigator.standalone === true) {
+        return true;
+      }
+      if (window.matchMedia) {
+        if (window.matchMedia('(display-mode: fullscreen)').matches) { return true; }
+        if (window.matchMedia('(display-mode: standalone)').matches) { return true; }
+        if (window.matchMedia('(display-mode: minimal-ui)').matches) { return true; }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function updateGuideBtnVisibility() {
+    var gBtn = document.getElementById('guideBtn');
+    if (!gBtn) { return; }
+    gBtn.style.display = isRunningStandalone() ? 'none' : 'inline-block';
+  }
+
+  function detectClientEnv() {
+    var ua = '';
+    var plat = '';
+    var maxTP = 0;
+    try {
+      ua = (window.navigator && window.navigator.userAgent) ? String(window.navigator.userAgent) : '';
+      plat = (window.navigator && window.navigator.platform) ? String(window.navigator.platform) : '';
+      maxTP = (window.navigator && typeof window.navigator.maxTouchPoints === 'number') ? window.navigator.maxTouchPoints : 0;
+    } catch (e) {}
+    var isIOS = /iPad|iPhone|iPod/i.test(ua) || (plat === 'MacIntel' && maxTP > 1);
+    var isAndroid = /Android/i.test(ua);
+    var isInApp = /WhatsApp|FBAN|FBAV|Instagram|MicroMessenger|Line\/|Telegram/i.test(ua) || (isAndroid && /;\s*wv\)/i.test(ua));
+    var isIosAltBrowser = isIOS && /CriOS|FxiOS|EdgiOS/i.test(ua);
+    return {
+      isIOS: isIOS,
+      isAndroid: isAndroid,
+      isInApp: isInApp,
+      isIosAltBrowser: isIosAltBrowser
+    };
+  }
+
+  function setGuidePlatform(plat) {
+    guidePlatform = (plat === 'android') ? 'android' : 'ios';
+    var iosSteps = document.getElementById('guideIosSteps');
+    var andSteps = document.getElementById('guideAndroidSteps');
+    var tabIos = document.getElementById('guideTabIos');
+    var tabAnd = document.getElementById('guideTabAnd');
+    var tipEl = document.getElementById('guideTipLine');
+
+    if (iosSteps) { iosSteps.style.display = guidePlatform === 'ios' ? 'block' : 'none'; }
+    if (andSteps) { andSteps.style.display = guidePlatform === 'android' ? 'block' : 'none'; }
+    if (tabIos) { tabIos.className = guidePlatform === 'ios' ? 'guide-tab-btn active' : 'guide-tab-btn'; }
+    if (tabAnd) { tabAnd.className = guidePlatform === 'android' ? 'guide-tab-btn active' : 'guide-tab-btn'; }
+    if (tipEl) {
+      tipEl.textContent = guidePlatform === 'android'
+        ? '小貼士：先揀好屋苑站點再加到主畫面，由桌面新圖示打開即享全屏橫向兼自動防熄芒'
+        : '小貼士：舊 iPad 如想長開唔熄芒，可去「設定 → 螢幕顯示與亮度 → 自動鎖定」設為「永不」';
+    }
+  }
+
+  function prepareGuidePane() {
+    var env = detectClientEnv();
+    setGuidePlatform(env.isAndroid ? 'android' : 'ios');
+    var warnEl = document.getElementById('guideInAppWarn');
+    if (!warnEl) { return; }
+    if (env.isInApp) {
+      warnEl.textContent = env.isAndroid
+        ? '提示：你正使用 App 內置瀏覽器（如 WhatsApp），請先撳右上角「⋮」揀「喺 Chrome 開啟」再加到主畫面'
+        : '提示：你正使用 App 內置瀏覽器（如 WhatsApp），請先由右下／右上角揀「喺 Safari 開啟」再加至主畫面';
+      warnEl.style.display = 'block';
+    } else if (env.isIosAltBrowser) {
+      warnEl.textContent = '提示：iPad / iPhone 建議改用系統內置 Safari 開啟此網頁，全屏加至主畫面效果最穩定';
+      warnEl.style.display = 'block';
+    } else {
+      warnEl.textContent = '';
+      warnEl.style.display = 'none';
+    }
+  }
+
+  function setModalView(nextMode) {
+    modalMode = nextMode;
     var listEl = document.getElementById('stopListView');
     var cofEl = document.getElementById('coffeePane');
+    var gdeEl = document.getElementById('guidePane');
     var cofBtn = document.getElementById('coffeeBtn');
+    var gdeBtn = document.getElementById('guideBtn');
     var titleEl = document.getElementById('stopModalTitle');
-    if (listEl) { listEl.style.display = isCoffeeOpen ? 'none' : 'block'; }
-    if (cofEl) { cofEl.style.display = isCoffeeOpen ? 'block' : 'none'; }
+
+    if (listEl) { listEl.style.display = (modalMode === 'list') ? 'block' : 'none'; }
+    if (cofEl) { cofEl.style.display = (modalMode === 'coffee') ? 'block' : 'none'; }
+    if (gdeEl) { gdeEl.style.display = (modalMode === 'guide') ? 'block' : 'none'; }
     if (cofBtn) {
-      cofBtn.className = isCoffeeOpen ? 'modal-coffee-btn active' : 'modal-coffee-btn';
+      cofBtn.className = (modalMode === 'coffee') ? 'modal-coffee-btn active' : 'modal-coffee-btn';
+    }
+    if (gdeBtn) {
+      gdeBtn.className = (modalMode === 'guide') ? 'modal-guide-btn active' : 'modal-guide-btn';
     }
     if (titleEl) {
-      titleEl.textContent = isCoffeeOpen ? '請飲杯咖啡' : '選擇巴士站點';
+      if (modalMode === 'coffee') {
+        titleEl.textContent = '請飲杯咖啡';
+      } else if (modalMode === 'guide') {
+        titleEl.textContent = '加到主畫面全屏教學';
+      } else {
+        titleEl.textContent = '選擇巴士站點';
+      }
     }
   }
 
   function toggleCoffeeView() {
-    setCoffeeView(!isCoffeeOpen);
+    setModalView(modalMode === 'coffee' ? 'list' : 'coffee');
+  }
+
+  function toggleGuideView() {
+    if (modalMode === 'guide') {
+      setModalView('list');
+    } else {
+      prepareGuidePane();
+      setModalView('guide');
+    }
   }
 
   function showStopListView() {
-    setCoffeeView(false);
+    setModalView('list');
   }
 
   function openStopModal() {
-    setCoffeeView(false);
+    updateGuideBtnVisibility();
+    setModalView('list');
     updateModalSelectionUI();
     var modal = document.getElementById('stopModal');
     if (modal) { modal.style.display = 'block'; }
   }
 
   function closeStopModal() {
-    setCoffeeView(false);
+    setModalView('list');
     var modal = document.getElementById('stopModal');
     if (modal) { modal.style.display = 'none'; }
   }
@@ -2633,6 +2946,29 @@
     var sBtn = document.getElementById('stopBtn');
     if (sBtn) {
       sBtn.onclick = openStopModal;
+    }
+    updateGuideBtnVisibility();
+    try {
+      if (window.addEventListener) {
+        window.addEventListener('appinstalled', updateGuideBtnVisibility, false);
+      }
+    } catch (e) {}
+
+    var gdeBtn = document.getElementById('guideBtn');
+    if (gdeBtn) {
+      gdeBtn.onclick = toggleGuideView;
+    }
+    var gdeBack = document.getElementById('guideBackBtn');
+    if (gdeBack) {
+      gdeBack.onclick = showStopListView;
+    }
+    var tabIos = document.getElementById('guideTabIos');
+    if (tabIos) {
+      tabIos.onclick = function () { setGuidePlatform('ios'); };
+    }
+    var tabAnd = document.getElementById('guideTabAnd');
+    if (tabAnd) {
+      tabAnd.onclick = function () { setGuidePlatform('android'); };
     }
     var cofBtn = document.getElementById('coffeeBtn');
     if (cofBtn) {
