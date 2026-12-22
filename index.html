@@ -517,6 +517,7 @@
     position: relative;
     padding-left: 52px;
     margin-bottom: 7px;
+    min-height: 27px;
     max-height: 68px;
     overflow: hidden;
   }
@@ -792,7 +793,7 @@
     border-bottom-color: rgba(244, 241, 234, 0.28);
   }
   .modal-title {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     vertical-align: middle;
   }
@@ -806,13 +807,14 @@
     float: right;
     white-space: nowrap;
   }
+  .modal-lang-btn,
   .modal-guide-btn,
   .modal-coffee-btn,
   .modal-close-btn {
     display: inline-block;
     height: 34px;
     line-height: 30px;
-    padding: 0 12px;
+    padding: 0 11px;
     background-color: transparent;
     color: inherit;
     font-family: inherit;
@@ -824,19 +826,26 @@
     -webkit-appearance: none;
     appearance: none;
   }
+  .modal-lang-btn {
+    min-width: 52px;
+    text-align: center;
+    margin-right: 6px;
+    border-radius: 8px 6px 9px 7px;
+  }
   .modal-guide-btn {
-    margin-right: 8px;
+    margin-right: 6px;
     border-radius: 7px 9px 6px 8px;
   }
   .modal-coffee-btn {
-    margin-right: 8px;
+    margin-right: 6px;
     border-radius: 8px 6px 9px 7px;
   }
   .modal-close-btn {
     font-size: 15px;
-    padding: 0 13px;
+    padding: 0 12px;
     border-radius: 6px 8px 5px 7px;
   }
+  .modal-lang-btn:active,
   .modal-guide-btn.active,
   .modal-guide-btn:active,
   .modal-coffee-btn.active,
@@ -845,11 +854,13 @@
     background-color: #181816;
     color: #FAF8F2;
   }
+  body.dark .modal-lang-btn,
   body.dark .modal-guide-btn,
   body.dark .modal-coffee-btn,
   body.dark .modal-close-btn {
     border-color: #F4F1EA;
   }
+  body.dark .modal-lang-btn:active,
   body.dark .modal-guide-btn.active,
   body.dark .modal-guide-btn:active,
   body.dark .modal-coffee-btn.active,
@@ -1272,6 +1283,132 @@
     text-align: center;
     opacity: 0.74;
   }
+
+  /* English Mode Layout Refinements (1024x768 strict zero-overflow fit) */
+  body.lang-en .clock-wrap {
+    width: 274px;
+  }
+  body.lang-en .top-divider {
+    left: 292px;
+  }
+  body.lang-en .wx-wrap {
+    left: 304px;
+    width: 480px;
+  }
+  body.lang-en #wxTemp {
+    font-size: 31px;
+    margin-right: 6px;
+  }
+  body.lang-en #wxDistrict {
+    font-size: 17.5px;
+    margin-right: 5px;
+  }
+  body.lang-en #wxStationInfo {
+    font-size: 13.2px;
+  }
+  body.lang-en #wxWarnBadge {
+    font-size: 11.8px;
+    padding: 1px 6px;
+    margin-left: 5px;
+  }
+  body.lang-en .adv-label {
+    font-size: 14.5px;
+  }
+  body.lang-en .adv-pill {
+    font-size: 13.8px;
+    padding: 0 8px;
+    margin-right: 5px;
+  }
+  body.lang-en .stop-title {
+    font-size: 19.5px;
+  }
+  body.lang-en .dir-badge {
+    font-size: 12.2px;
+    padding: 1px 7px;
+    margin-left: 6px;
+  }
+  body.lang-en .b-dest {
+    font-size: 18.5px;
+  }
+  body.lang-en .b-dest.long-dest {
+    font-size: 15.6px;
+  }
+  body.lang-en #busLeft .b-route {
+    width: 78px;
+  }
+  body.lang-en #busLeft .b-dest {
+    left: 80px;
+    width: 230px;
+  }
+  body.lang-en #busLeft .b-eta-wrap {
+    width: 156px;
+  }
+  body.lang-en #busRight .b-route {
+    width: 68px;
+  }
+  body.lang-en #busRight .b-dest {
+    left: 70px;
+    width: 216px;
+  }
+  body.lang-en #busRight .b-eta-wrap {
+    width: 152px;
+  }
+  body.lang-en #busLeft .bus-list.rows-4 .b-route {
+    width: 68px;
+  }
+  body.lang-en #busLeft .bus-list.rows-4 .b-dest {
+    left: 70px;
+    width: 248px;
+    font-size: 20.5px;
+  }
+  body.lang-en #busLeft .bus-list.rows-4 .b-dest.long-dest {
+    font-size: 14.8px;
+  }
+  body.lang-en #busLeft .bus-list.rows-4 .b-eta-wrap {
+    width: 150px;
+  }
+  body.lang-en .eta-first {
+    font-size: 25px;
+  }
+  body.lang-en .bus-list.rows-4 .eta-first {
+    font-size: 26.5px;
+  }
+  body.lang-en .wxb-row {
+    padding-left: 66px;
+  }
+  body.lang-en .wxb-tag {
+    width: 58px;
+    font-size: 13px;
+  }
+  body.lang-en .wxb-txt {
+    font-size: 15.5px;
+    line-height: 21.5px;
+    max-height: 65px;
+  }
+  body.lang-en .dest-name {
+    font-size: 14.8px;
+  }
+  body.lang-en .dest-min {
+    font-size: 13.5px;
+  }
+  body.lang-en .opt-name {
+    font-size: 18px;
+  }
+  body.lang-en .opt-stops {
+    font-size: 12.2px;
+  }
+  body.lang-en .guide-card-title {
+    font-size: 16px;
+    line-height: 21px;
+  }
+  body.lang-en .guide-card-desc {
+    font-size: 13.2px;
+    line-height: 18.5px;
+  }
+  body.lang-en .guide-safety-box {
+    font-size: 12.2px;
+    line-height: 17px;
+  }
 </style>
 </head>
 <body>
@@ -1300,7 +1437,7 @@
           <span id="wxWarnBadge"></span>
         </div>
         <div class="wx-advice-line">
-          <span class="adv-label">出門：</span>
+          <span id="advTitleLbl" class="adv-label">出門：</span>
           <span id="advUmb" class="adv-pill">連線天文台中</span>
           <span id="advCoat" class="adv-pill">請稍候</span>
           <span id="advWind" class="adv-pill">實時更新</span>
@@ -1369,10 +1506,10 @@
         </div>
         <div id="wxBriefBox" class="wxb-box">
           <div class="wxb-row">
-            <span class="wxb-tag">即時</span><span id="wxBriefNow" class="wxb-txt">連線天文台載入即時天氣資訊…</span>
+            <span id="wxbTagNow" class="wxb-tag">即時</span><span id="wxBriefNow" class="wxb-txt">連線天文台載入即時天氣資訊…</span>
           </div>
           <div class="wxb-row last-wxb">
-            <span class="wxb-tag">展望</span><span id="wxBriefOut" class="wxb-txt">連線天文台載入未來數日展望…</span>
+            <span id="wxbTagOut" class="wxb-tag">展望</span><span id="wxBriefOut" class="wxb-txt">連線天文台載入未來數日展望…</span>
           </div>
           <div id="wxBriefMeta" class="wxb-foot">天文台連線中…</div>
         </div>
@@ -1386,14 +1523,14 @@
     <div class="panel-inner">
       <svg id="mapSvg" viewBox="0 0 984 192" width="984" height="192">
         <!-- Map Header & Legend -->
-        <text x="18" y="23" class="map-title">實時交通情況（由深井出發）</text>
+        <text x="18" y="23" id="mapTitleTxt" class="map-title">實時交通情況（由深井出發）</text>
 
-        <circle cx="644" cy="18" r="4.5" class="lg-ok" />
-        <text x="654" y="23" class="map-sub">暢順</text>
-        <circle cx="698" cy="18" r="4.5" class="lg-slow" />
-        <text x="708" y="23" class="map-sub">緩慢</text>
-        <circle cx="752" cy="18" r="4.5" class="lg-jam" />
-        <text x="762" y="23" class="map-sub">擠塞</text>
+        <circle id="lgOkDot" cx="644" cy="18" r="4.5" class="lg-ok" />
+        <text id="lgOkTxt" x="654" y="23" class="map-sub">暢順</text>
+        <circle id="lgSlowDot" cx="698" cy="18" r="4.5" class="lg-slow" />
+        <text id="lgSlowTxt" x="708" y="23" class="map-sub">緩慢</text>
+        <circle id="lgJamDot" cx="752" cy="18" r="4.5" class="lg-jam" />
+        <text id="lgJamTxt" x="762" y="23" class="map-sub">擠塞</text>
         <text x="964" y="23" id="tdUpdTxt" class="map-sub" text-anchor="end">車速連線中…</text>
 
         <line x1="16" y1="31" x2="968" y2="31" class="map-hdr-line" />
@@ -1403,7 +1540,7 @@
           <path d="M 956,57 L 956,41 M 952,46 L 956,40 L 960,46" />
           <path d="M 150,150 Q 157,146 164,150 Q 171,154 178,150 M 192,164 Q 199,160 206,164 Q 213,168 220,164" />
         </g>
-        <text x="956" y="70" class="map-sub" text-anchor="middle">北</text>
+        <text x="956" y="70" id="mapNorthTxt" class="map-sub" text-anchor="middle">北</text>
 
         <!-- Road Casings -->
         <g>
@@ -1474,63 +1611,63 @@
         <g transform="translate(206, 98)">
           <path class="home-icon" d="M -12,2 L 0,-10 L 12,2 M -8,0 L -8,10 L 8,10 L 8,0 M -2,10 L -2,4 L 3,4 L 3,10 M 5,-7 L 5,-11 L 8,-11 L 8,-5" />
         </g>
-        <text x="206" y="127" class="dest-name lbl-halo">深井</text>
-        <text x="206" y="127" class="dest-name">深井</text>
+        <text id="homeHaloTxt" x="206" y="127" class="dest-name lbl-halo">深井</text>
+        <text id="homeNameTxt" x="206" y="127" class="dest-name">深井</text>
 
         <!-- 8 Destination Nodes + Haloed Name & Full-Journey Minutes -->
         <!-- 1. 屯門 (112, 60) -->
         <circle id="dot-屯門" cx="112" cy="60" r="5.5" class="dest-dot" />
-        <text x="54" y="58" class="dest-name lbl-halo">屯門</text>
-        <text x="54" y="58" class="dest-name">屯門</text>
+        <text id="dnameh-屯門" x="54" y="58" class="dest-name lbl-halo">屯門</text>
+        <text id="dname-屯門" x="54" y="58" class="dest-name">屯門</text>
         <text id="minh-屯門" x="54" y="75" class="dest-min lbl-halo">載入中</text>
         <text id="min-屯門" x="54" y="75" class="dest-min">載入中</text>
 
         <!-- 2. 荃灣 (468, 82) -->
         <circle id="dot-荃灣" cx="468" cy="82" r="5.5" class="dest-dot" />
-        <text x="456" y="51" class="dest-name lbl-halo">荃灣</text>
-        <text x="456" y="51" class="dest-name">荃灣</text>
+        <text id="dnameh-荃灣" x="456" y="51" class="dest-name lbl-halo">荃灣</text>
+        <text id="dname-荃灣" x="456" y="51" class="dest-name">荃灣</text>
         <text id="minh-荃灣" x="456" y="68" class="dest-min lbl-halo">載入中</text>
         <text id="min-荃灣" x="456" y="68" class="dest-min">載入中</text>
 
         <!-- 3. 沙田 (824, 56) -->
         <circle id="dot-沙田" cx="824" cy="56" r="5.5" class="dest-dot" />
-        <text x="892" y="54" class="dest-name lbl-halo">沙田</text>
-        <text x="892" y="54" class="dest-name">沙田</text>
+        <text id="dnameh-沙田" x="892" y="54" class="dest-name lbl-halo">沙田</text>
+        <text id="dname-沙田" x="892" y="54" class="dest-name">沙田</text>
         <text id="minh-沙田" x="892" y="71" class="dest-min lbl-halo">載入中</text>
         <text id="min-沙田" x="892" y="71" class="dest-min">載入中</text>
 
         <!-- 4. 青衣 (386, 114) -->
         <circle id="dot-青衣" cx="386" cy="114" r="5.5" class="dest-dot" />
-        <text x="442" y="118" class="dest-name lbl-halo">青衣</text>
-        <text x="442" y="118" class="dest-name">青衣</text>
+        <text id="dnameh-青衣" x="442" y="118" class="dest-name lbl-halo">青衣</text>
+        <text id="dname-青衣" x="442" y="118" class="dest-name">青衣</text>
         <text id="minh-青衣" x="442" y="135" class="dest-min lbl-halo">載入中</text>
         <text id="min-青衣" x="442" y="135" class="dest-min">載入中</text>
 
         <!-- 5. 黃大仙 (860, 100) -->
         <circle id="dot-黃大仙" cx="860" cy="100" r="5.5" class="dest-dot" />
-        <text x="924" y="98" class="dest-name lbl-halo">黃大仙</text>
-        <text x="924" y="98" class="dest-name">黃大仙</text>
+        <text id="dnameh-黃大仙" x="924" y="98" class="dest-name lbl-halo">黃大仙</text>
+        <text id="dname-黃大仙" x="924" y="98" class="dest-name">黃大仙</text>
         <text id="minh-黃大仙" x="924" y="115" class="dest-min lbl-halo">載入中</text>
         <text id="min-黃大仙" x="924" y="115" class="dest-min">載入中</text>
 
         <!-- 6. 荔枝角 (644, 118) -->
         <circle id="dot-荔枝角" cx="644" cy="118" r="5.5" class="dest-dot" />
-        <text x="564" y="136" class="dest-name lbl-halo">荔枝角</text>
-        <text x="564" y="136" class="dest-name">荔枝角</text>
+        <text id="dnameh-荔枝角" x="564" y="136" class="dest-name lbl-halo">荔枝角</text>
+        <text id="dname-荔枝角" x="564" y="136" class="dest-name">荔枝角</text>
         <text id="minh-荔枝角" x="564" y="153" class="dest-min lbl-halo">載入中</text>
         <text id="min-荔枝角" x="564" y="153" class="dest-min">載入中</text>
 
         <!-- 7. 旺角 (770, 136) -->
         <circle id="dot-旺角" cx="770" cy="136" r="5.5" class="dest-dot" />
-        <text x="834" y="135" class="dest-name lbl-halo">旺角</text>
-        <text x="834" y="135" class="dest-name">旺角</text>
+        <text id="dnameh-旺角" x="834" y="135" class="dest-name lbl-halo">旺角</text>
+        <text id="dname-旺角" x="834" y="135" class="dest-name">旺角</text>
         <text id="minh-旺角" x="834" y="152" class="dest-min lbl-halo">載入中</text>
         <text id="min-旺角" x="834" y="152" class="dest-min">載入中</text>
 
         <!-- 8. 尖沙咀 (628, 168) -->
         <circle id="dot-尖沙咀" cx="628" cy="165" r="5.5" class="dest-dot" />
-        <text x="696" y="156" class="dest-name lbl-halo">尖沙咀</text>
-        <text x="696" y="156" class="dest-name">尖沙咀</text>
+        <text id="dnameh-尖沙咀" x="696" y="156" class="dest-name lbl-halo">尖沙咀</text>
+        <text id="dname-尖沙咀" x="696" y="156" class="dest-name">尖沙咀</text>
         <text id="minh-尖沙咀" x="696" y="172" class="dest-min lbl-halo">載入中</text>
         <text id="min-尖沙咀" x="696" y="172" class="dest-min">載入中</text>
       </svg>
@@ -1547,41 +1684,41 @@
           <span class="modal-title" id="stopModalTitle">選擇巴士站點</span>
           <span id="stopUrlHint" class="modal-sub" style="display:none"></span>
           <div class="modal-hdr-actions">
-            <button id="guideBtn" type="button" class="modal-guide-btn">📱 全屏教學</button><button id="coffeeBtn" type="button" class="modal-coffee-btn">☕ 覺得好用可以請我飲杯咖啡</button><button id="stopModalClose" type="button" class="modal-close-btn">✕ 關閉</button>
+            <button id="langBtn" type="button" class="modal-lang-btn">EN</button><button id="guideBtn" type="button" class="modal-guide-btn">📱 全屏教學</button><button id="coffeeBtn" type="button" class="modal-coffee-btn">☕ 覺得好用可以請我飲杯咖啡</button><button id="stopModalClose" type="button" class="modal-close-btn">✕ 關閉</button>
           </div>
         </div>
         <div id="stopListView">
         <div class="modal-grid">
           <button id="stopOpt1" type="button" class="stop-opt-btn col-l active">
-            <span class="opt-top"><span class="opt-num">1</span><span class="opt-name">碧堤海韻</span><span class="opt-tag" id="stopTag1">✓ 目前站點</span></span>
-            <span class="opt-stops">海韻花園站 ⇄ 碧堤半島站（52X·234A/B·952·A38·53）</span>
+            <span class="opt-top"><span class="opt-num">1</span><span class="opt-name" id="optName1">碧堤海韻</span><span class="opt-tag" id="stopTag1">✓ 目前站點</span></span>
+            <span class="opt-stops" id="optStops1">海韻花園站 ⇄ 碧堤半島站（52X·234A/B·952·A38·53）</span>
           </button>
           <button id="stopOpt2" type="button" class="stop-opt-btn">
-            <span class="opt-top"><span class="opt-num">2</span><span class="opt-name">麗都</span><span class="opt-tag" id="stopTag2"></span></span>
-            <span class="opt-stops">深井村站（雙向 · 52X·234A/B·952·A38·53）</span>
+            <span class="opt-top"><span class="opt-num">2</span><span class="opt-name" id="optName2">麗都</span><span class="opt-tag" id="stopTag2"></span></span>
+            <span class="opt-stops" id="optStops2">深井村站（雙向 · 52X·234A/B·952·A38·53）</span>
           </button>
           <button id="stopOpt3" type="button" class="stop-opt-btn col-l">
-            <span class="opt-top"><span class="opt-num">3</span><span class="opt-name">浪一二</span><span class="opt-tag" id="stopTag3"></span></span>
-            <span class="opt-stops">馬灣碼頭站（雙向 · 52X·234A/B·952·A38·53）</span>
+            <span class="opt-top"><span class="opt-num">3</span><span class="opt-name" id="optName3">浪一二</span><span class="opt-tag" id="stopTag3"></span></span>
+            <span class="opt-stops" id="optStops3">馬灣碼頭站（雙向 · 52X·234A/B·952·A38·53）</span>
           </button>
           <button id="stopOpt4" type="button" class="stop-opt-btn">
-            <span class="opt-top"><span class="opt-num">4</span><span class="opt-name">浪三</span><span class="opt-tag" id="stopTag4"></span></span>
-            <span class="opt-stops">浪翠園第三期站（雙向 · 52X·234A/B·952·A38·53）</span>
+            <span class="opt-top"><span class="opt-num">4</span><span class="opt-name" id="optName4">浪三</span><span class="opt-tag" id="stopTag4"></span></span>
+            <span class="opt-stops" id="optStops4">浪翠園第三期站（雙向 · 52X·234A/B·952·A38·53）</span>
           </button>
           <button id="stopOpt5" type="button" class="stop-opt-btn col-l">
-            <span class="opt-top"><span class="opt-num">5</span><span class="opt-name">浪四</span><span class="opt-tag" id="stopTag5"></span></span>
-            <span class="opt-stops">浪翠園第四期站（雙向 · 52X·952·A38·53）</span>
+            <span class="opt-top"><span class="opt-num">5</span><span class="opt-name" id="optName5">浪四</span><span class="opt-tag" id="stopTag5"></span></span>
+            <span class="opt-stops" id="optStops5">浪翠園第四期站（雙向 · 52X·952·A38·53）</span>
           </button>
           <button id="stopOpt6" type="button" class="stop-opt-btn">
-            <span class="opt-top"><span class="opt-num">6</span><span class="opt-name">青龍頭</span><span class="opt-tag" id="stopTag6"></span></span>
-            <span class="opt-stops">青龍頭村站（雙向 · 52X·952·A38·53）</span>
+            <span class="opt-top"><span class="opt-num">6</span><span class="opt-name" id="optName6">青龍頭</span><span class="opt-tag" id="stopTag6"></span></span>
+            <span class="opt-stops" id="optStops6">青龍頭村站（雙向 · 52X·952·A38·53）</span>
           </button>
           <button id="stopOpt7" type="button" class="stop-opt-btn col-full">
-            <span class="opt-top"><span class="opt-num">7</span><span class="opt-name">豪景花園</span><span class="opt-tag" id="stopTag7"></span></span>
-            <span class="opt-stops">豪景花園站（52X·952·53 + 青龍頭村站 A38）⇄ 豪景花園商場站（52X·952·53）</span>
+            <span class="opt-top"><span class="opt-num">7</span><span class="opt-name" id="optName7">豪景花園</span><span class="opt-tag" id="stopTag7"></span></span>
+            <span class="opt-stops" id="optStops7">豪景花園站（52X·952·53 + 青龍頭村站 A38）⇄ 豪景花園商場站（52X·952·53）</span>
           </button>
         </div>
-        <div class="modal-foot">點選後會自動記住站點</div>
+        <div id="stopModalFoot" class="modal-foot">點選後會自動記住站點</div>
         </div>
         <div id="coffeePane">
           <div class="coffee-qr-card">
@@ -1589,11 +1726,11 @@
             <div class="coffee-qr-cap">PayMe QR · payme.hsbc/shamtseng</div>
           </div>
           <div class="coffee-info">
-            <div class="coffee-heading">多謝街坊支持 ☕</div>
-            <div class="coffee-desc">如果呢個深井出門口 Dashboard 幫到你日常睇車同交通，歡迎隨心請我飲杯咖啡！</div>
+            <div id="coffeeHeading" class="coffee-heading">多謝街坊支持 ☕</div>
+            <div id="coffeeDesc" class="coffee-desc">如果呢個深井出門口 Dashboard 幫到你日常睇車同交通，歡迎隨心請我飲杯咖啡！</div>
             <div class="coffee-tips">
-              <div>· 平板／掛牆 iPad：用手機掃描左邊 PayMe QR Code</div>
-              <div>· 手機瀏覽：直接撳下面粒掣開啟 PayMe 連結</div>
+              <div id="coffeeTip1">· 平板／掛牆 iPad：用手機掃描左邊 PayMe QR Code</div>
+              <div id="coffeeTip2">· 手機瀏覽：直接撳下面粒掣開啟 PayMe 連結</div>
             </div>
             <div>
               <a id="paymeOpenLink" class="payme-open-btn" href="https://payme.hsbc/shamtseng" target="_blank" rel="noopener noreferrer">開啟 PayMe 連結 ↗</a><button id="coffeeBackBtn" type="button" class="payme-back-btn">← 返回站點</button>
@@ -1612,7 +1749,7 @@
                 <rect width="39" height="39" fill="#FFFFFF" />
                 <path id="siteQrPath" d="M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM31,3h1v1h-1zM32,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM3,4h1v1h-1zM9,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM19,4h1v1h-1zM29,4h1v1h-1zM35,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM16,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM27,5h1v1h-1zM29,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM33,5h1v1h-1zM35,5h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM33,6h1v1h-1zM35,6h1v1h-1zM3,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM22,7h1v1h-1zM26,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM32,7h1v1h-1zM33,7h1v1h-1zM35,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM11,8h1v1h-1zM13,8h1v1h-1zM18,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM29,8h1v1h-1zM35,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM32,9h1v1h-1zM33,9h1v1h-1zM34,9h1v1h-1zM35,9h1v1h-1zM11,10h1v1h-1zM13,10h1v1h-1zM18,10h1v1h-1zM21,10h1v1h-1zM24,10h1v1h-1zM27,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM19,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM33,12h1v1h-1zM34,12h1v1h-1zM35,12h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM31,13h1v1h-1zM33,13h1v1h-1zM34,13h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM24,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM33,14h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM15,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM34,15h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM21,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM33,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM12,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM28,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM32,17h1v1h-1zM34,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM11,18h1v1h-1zM15,18h1v1h-1zM19,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM29,18h1v1h-1zM32,18h1v1h-1zM33,18h1v1h-1zM3,19h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM35,19h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM34,20h1v1h-1zM35,20h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM23,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM33,21h1v1h-1zM34,21h1v1h-1zM6,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM34,22h1v1h-1zM4,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM16,23h1v1h-1zM19,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM31,23h1v1h-1zM32,23h1v1h-1zM34,23h1v1h-1zM35,23h1v1h-1zM3,24h1v1h-1zM8,24h1v1h-1zM12,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM29,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM35,24h1v1h-1zM3,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM12,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM27,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM34,25h1v1h-1zM3,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM21,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM32,26h1v1h-1zM33,26h1v1h-1zM35,26h1v1h-1zM3,27h1v1h-1zM7,27h1v1h-1zM8,27h1v1h-1zM9,27h1v1h-1zM12,27h1v1h-1zM15,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM34,27h1v1h-1zM11,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM27,28h1v1h-1zM31,28h1v1h-1zM33,28h1v1h-1zM35,28h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM5,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM8,29h1v1h-1zM9,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM15,29h1v1h-1zM18,29h1v1h-1zM19,29h1v1h-1zM21,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM31,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM11,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM22,30h1v1h-1zM23,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM31,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM3,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM7,31h1v1h-1zM9,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM16,31h1v1h-1zM17,31h1v1h-1zM21,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM25,31h1v1h-1zM27,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1zM32,31h1v1h-1zM3,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM9,32h1v1h-1zM11,32h1v1h-1zM13,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM25,32h1v1h-1zM27,32h1v1h-1zM28,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM35,32h1v1h-1zM3,33h1v1h-1zM5,33h1v1h-1zM6,33h1v1h-1zM7,33h1v1h-1zM9,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM17,33h1v1h-1zM20,33h1v1h-1zM23,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM27,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM3,34h1v1h-1zM9,34h1v1h-1zM14,34h1v1h-1zM17,34h1v1h-1zM19,34h1v1h-1zM21,34h1v1h-1zM22,34h1v1h-1zM24,34h1v1h-1zM25,34h1v1h-1zM29,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM3,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM7,35h1v1h-1zM8,35h1v1h-1zM9,35h1v1h-1zM11,35h1v1h-1zM12,35h1v1h-1zM15,35h1v1h-1zM17,35h1v1h-1zM20,35h1v1h-1zM26,35h1v1h-1zM27,35h1v1h-1zM30,35h1v1h-1zM34,35h1v1h-1z" fill="#181816" />
               </svg>
-              <div class="guide-qr-title">舊平板相機一掃即開</div>
+              <div id="guideQrTitle" class="guide-qr-title">舊平板相機一掃即開</div>
               <div id="siteQrSub" class="guide-qr-sub">免打字直入 · 碧堤海韻</div>
             </div>
             <div id="guideIosSteps" class="guide-steps-wrap">
@@ -1622,10 +1759,10 @@
                     <path d="M 19,23 L 14,23 C 11,23 10,25 10,28 L 10,48 C 10,51 12,53 15,53 L 45,53 C 48,53 50,51 50,48 L 50,28 C 50,25 49,23 46,23 L 41,23" />
                     <path d="M 30,38 L 30,8 M 21,17 L 30,8 L 39,17" />
                   </svg>
-                  <span class="guide-step-pill">第 1 步</span>
+                  <span id="iosS1Pill" class="guide-step-pill">第 1 步</span>
                 </div>
-                <div class="guide-card-title">撳 Safari「分享」圖示</div>
-                <div class="guide-card-desc">用舊 iPad 相機掃左邊 QR 開頁後，喺 Safari 頂部或底部撳方框向上箭咀掣。</div>
+                <div id="iosS1Title" class="guide-card-title">撳 Safari「分享」圖示</div>
+                <div id="iosS1Desc" class="guide-card-desc">用舊 iPad 相機掃左邊 QR 開頁後，喺 Safari 頂部或底部撳方框向上箭咀掣。</div>
               </div>
               <div class="guide-card">
                 <div class="guide-illu-row">
@@ -1633,10 +1770,10 @@
                     <rect x="10" y="10" width="40" height="40" rx="10" />
                     <path d="M 30,20 L 30,40 M 20,30 L 40,30" />
                   </svg>
-                  <span class="guide-step-pill">第 2 步</span>
+                  <span id="iosS2Pill" class="guide-step-pill">第 2 步</span>
                 </div>
-                <div class="guide-card-title">揀「加至主畫面」</div>
-                <div class="guide-card-desc">選單向下拉揀「加至主畫面」再撳「新增」，由新圖示打開即全屏隱藏網址列！</div>
+                <div id="iosS2Title" class="guide-card-title">揀「加至主畫面」</div>
+                <div id="iosS2Desc" class="guide-card-desc">選單向下拉揀「加至主畫面」再撳「新增」，由新圖示打開即全屏隱藏網址列！</div>
               </div>
             </div>
             <div id="guideAndroidSteps" class="guide-steps-wrap" style="display:none">
@@ -1649,10 +1786,10 @@
                     <circle class="guide-svg-fill" cx="44" cy="37" r="2.3" />
                     <circle class="guide-svg-fill" cx="44" cy="44" r="2.3" />
                   </svg>
-                  <span class="guide-step-pill">第 1 步</span>
+                  <span id="andS1Pill" class="guide-step-pill">第 1 步</span>
                 </div>
-                <div class="guide-card-title">撳 Chrome 右上角「⋮」</div>
-                <div class="guide-card-desc">掃左邊 QR 用 Chrome 開啟此頁後，撳網址列右上角嘅三點選單圖示。</div>
+                <div id="andS1Title" class="guide-card-title">撳 Chrome 右上角「⋮」</div>
+                <div id="andS1Desc" class="guide-card-desc">掃左邊 QR 用 Chrome 開啟此頁後，撳網址列右上角嘅三點選單圖示。</div>
               </div>
               <div class="guide-card">
                 <div class="guide-illu-row">
@@ -1662,10 +1799,10 @@
                     <rect x="23" y="18" width="14" height="14" rx="3" />
                     <path d="M 30,21 L 30,29 M 26,25 L 34,25" />
                   </svg>
-                  <span class="guide-step-pill">第 2 步</span>
+                  <span id="andS2Pill" class="guide-step-pill">第 2 步</span>
                 </div>
-                <div class="guide-card-title">揀「加到主畫面」</div>
-                <div class="guide-card-desc">點選「加到主畫面」（或安裝應用程式），由桌面新圖示打開即全屏兼防熄芒！</div>
+                <div id="andS2Title" class="guide-card-title">揀「加到主畫面」</div>
+                <div id="andS2Desc" class="guide-card-desc">點選「加到主畫面」（或安裝應用程式），由桌面新圖示打開即全屏兼防熄芒！</div>
               </div>
             </div>
           </div>
@@ -1686,14 +1823,94 @@
   /* Pure ES5 + XMLHttpRequest for iOS 12 Safari */
   var THEME_KEY = 'hk_exit_dash_theme_v1';
   var STOP_KEY = 'hk_exit_dash_stop_v1';
+  var LANG_KEY = 'hk_exit_dash_lang_v1';
   var DEV_ID_KEY = 'hk_exit_dash_did_v1';
   var SRC_KEY = 'hk_exit_dash_src_v1';
   var STATS_URL = 'https://script.google.com/macros/s/AKfycbw5U4xmpOZniWdJpthT8QR5tOyE20PEGBT8Aezscneku4qGF_P0pv9vdtMvxI-8OH8U/exec';
   var themeMode = 'auto'; /* 'auto' | 'light' | 'dark' */
+  var curLang = 'zh';     /* 'zh' | 'en' */
   var sunriseMin = 420;   /* Fallback 07:00 */
   var sunsetMin = 1140;   /* Fallback 19:00 */
 
   var WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  var WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var PAIR_I18N = {
+    '1': {
+      nameEn: 'Bellagio / Rhine Garden',
+      leftTitleEn: 'Rhine Garden',
+      rightTitleEn: 'Bellagio',
+      stopsZh: '海韻花園站 ⇄ 碧堤半島站（52X·234A/B·952·A38·53）',
+      stopsEn: 'Rhine Garden ⇄ Bellagio (52X·234A/B·952·A38·53)'
+    },
+    '2': {
+      nameEn: 'Lido Garden',
+      leftTitleEn: 'Sham Tseng Village',
+      rightTitleEn: 'Sham Tseng Village',
+      stopsZh: '深井村站（雙向 · 52X·234A/B·952·A38·53）',
+      stopsEn: 'Sham Tseng Village (⇄ 52X·234A/B·952·A38·53)'
+    },
+    '3': {
+      nameEn: 'Sea Crest Villa Ph 1 & 2',
+      leftTitleEn: 'Ma Wan Pier',
+      rightTitleEn: 'Ma Wan Pier',
+      stopsZh: '馬灣碼頭站（雙向 · 52X·234A/B·952·A38·53）',
+      stopsEn: 'Ma Wan Pier (⇄ 52X·234A/B·952·A38·53)'
+    },
+    '4': {
+      nameEn: 'Sea Crest Villa Ph 3',
+      leftTitleEn: 'Sea Crest Villa Ph 3',
+      rightTitleEn: 'Sea Crest Villa Ph 3',
+      stopsZh: '浪翠園第三期站（雙向 · 52X·234A/B·952·A38·53）',
+      stopsEn: 'Sea Crest Villa Ph 3 (⇄ 52X·234A/B·952·A38·53)'
+    },
+    '5': {
+      nameEn: 'Sea Crest Villa Ph 4',
+      leftTitleEn: 'Sea Crest Villa Ph 4',
+      rightTitleEn: 'Sea Crest Villa Ph 4',
+      stopsZh: '浪翠園第四期站（雙向 · 52X·952·A38·53）',
+      stopsEn: 'Sea Crest Villa Ph 4 (⇄ 52X·952·A38·53)'
+    },
+    '6': {
+      nameEn: 'Tsing Lung Tau',
+      leftTitleEn: 'Tsing Lung Tau Tsuen',
+      rightTitleEn: 'Tsing Lung Tau Tsuen',
+      stopsZh: '青龍頭村站（雙向 · 52X·952·A38·53）',
+      stopsEn: 'Tsing Lung Tau Tsuen (⇄ 52X·952·A38·53)'
+    },
+    '7': {
+      nameEn: 'Hong Kong Garden',
+      leftTitleEn: 'Hong Kong Garden',
+      rightTitleEn: 'HK Garden Mall',
+      stopsZh: '豪景花園站（52X·952·53 + 青龍頭村站 A38）⇄ 豪景花園商場站（52X·952·53）',
+      stopsEn: 'Hong Kong Garden (52X·952·53 + Tsing Lung Tau Tsuen St. A38) ⇄ HK Garden Mall (52X·952·53)'
+    }
+  };
+
+  var BUS_DEST_EN = {
+    '旺角': 'Mong Kok',
+    '荃灣西': 'Tsuen Wan West',
+    '銅鑼灣': 'Causeway Bay',
+    '金鐘': 'Admiralty',
+    '機場': 'Airport',
+    '機場 (青龍頭村站)': 'Airport (Tsing Lung Tau Tsuen St.)',
+    '荃灣': 'Tsuen Wan',
+    '屯門市中心': 'Tuen Mun Central',
+    '屯門置樂': 'Tuen Mun Chi Lok',
+    '元朗': 'Yuen Long'
+  };
+
+  var MAP_DEST_EN = {
+    '屯門': { en: 'Tuen Mun', xZh: '54', xEn: '54' },
+    '荃灣': { en: 'Tsuen Wan', xZh: '456', xEn: '456' },
+    '沙田': { en: 'Sha Tin', xZh: '892', xEn: '892' },
+    '青衣': { en: 'Tsing Yi', xZh: '442', xEn: '442' },
+    '黃大仙': { en: 'Wong Tai Sin', xZh: '924', xEn: '920' },
+    '荔枝角': { en: 'Lai Chi Kok', xZh: '564', xEn: '564' },
+    '旺角': { en: 'Mong Kok', xZh: '834', xEn: '834' },
+    '尖沙咀': { en: 'Tsim Sha Tsui', xZh: '696', xEn: '702' }
+  };
 
   /* 7 Verified Sham Tseng & Tsing Lung Tau Bus Stop Pairs */
   var STOP_PAIRS = [{"id":"1","slug":"bellagio","name":"碧堤海韻","leftTitle":"海韻花園站","leftDir":"往九龍／港島／機場","rightTitle":"碧堤半島站","rightDir":"往屯門","buses":[{"col":"L","op":"KMB","route":"52X","stop":"ED9E5ACF98190E5C","dir":"O","seq":27,"label":"旺角","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/52X/1"},{"col":"L","op":"KMB","route":"234A","stop":"ED9E5ACF98190E5C","dir":"O","seq":6,"label":"荃灣西","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/234A/1"},{"col":"L","op":"KMB","route":"234B","stop":"ED9E5ACF98190E5C","dir":"I","seq":6,"label":"荃灣西","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/234B/1"},{"col":"L","op":"CTB","route":"952","stop":"002618","dir":"O","seq":25,"label":"銅鑼灣","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002618/952"},{"col":"L","op":"LWB","route":"A38","stop":"1684F750FEB1342E","dir":"O","seq":22,"label":"機場","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/1684F750FEB1342E/A38/1"},{"col":"L","op":"KMB","route":"53","stop":"ED9E5ACF98190E5C","dir":"O","seq":58,"label":"荃灣","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/53/1"},{"col":"R","op":"KMB","route":"52X","stop":"B47C12A965D7B481","dir":"I","seq":14,"label":"屯門市中心","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/B47C12A965D7B481/52X/1"},{"col":"R","op":"CTB","route":"952","stop":"002619","dir":"I","seq":14,"label":"屯門置樂","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002619/952"},{"col":"R","op":"KMB","route":"53","stop":"B47C12A965D7B481","dir":"I","seq":15,"label":"元朗","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/B47C12A965D7B481/53/1"}]},{"id":"2","slug":"lido","name":"麗都","leftTitle":"深井村站","leftDir":"往九龍／港島／機場","rightTitle":"深井村站","rightDir":"往屯門","buses":[{"col":"L","op":"KMB","route":"52X","stop":"EEC0C32452B6ABA3","dir":"O","seq":26,"label":"旺角","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/EEC0C32452B6ABA3/52X/1"},{"col":"L","op":"KMB","route":"234A","stop":"6B2A3162063E2B8D","dir":"O","seq":5,"label":"荃灣西","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/6B2A3162063E2B8D/234A/1"},{"col":"L","op":"KMB","route":"234B","stop":"83C4F756489484B5","dir":"I","seq":5,"label":"荃灣西","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/83C4F756489484B5/234B/1"},{"col":"L","op":"CTB","route":"952","stop":"002616","dir":"O","seq":24,"label":"銅鑼灣","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002616/952"},{"col":"L","op":"LWB","route":"A38","stop":"A68800ABF9DC075B","dir":"O","seq":21,"label":"機場","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/A68800ABF9DC075B/A38/1"},{"col":"L","op":"KMB","route":"53","stop":"83C4F756489484B5","dir":"O","seq":57,"label":"荃灣","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/83C4F756489484B5/53/1"},{"col":"R","op":"KMB","route":"52X","stop":"5564CE644A0D7DBE","dir":"I","seq":15,"label":"屯門市中心","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/5564CE644A0D7DBE/52X/1"},{"col":"R","op":"CTB","route":"952","stop":"002617","dir":"I","seq":15,"label":"屯門置樂","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002617/952"},{"col":"R","op":"KMB","route":"53","stop":"5564CE644A0D7DBE","dir":"I","seq":16,"label":"元朗","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/5564CE644A0D7DBE/53/1"}]},{"id":"3","slug":"scv12","name":"浪一二","leftTitle":"馬灣碼頭站","leftDir":"往九龍／港島／機場","rightTitle":"馬灣碼頭站","rightDir":"往屯門","buses":[{"col":"L","op":"KMB","route":"52X","stop":"8AFF8B43EC3E547F","dir":"O","seq":25,"label":"旺角","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/8AFF8B43EC3E547F/52X/1"},{"col":"L","op":"KMB","route":"234A","stop":"8AFF8B43EC3E547F","dir":"O","seq":4,"label":"荃灣西","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/8AFF8B43EC3E547F/234A/1"},{"col":"L","op":"KMB","route":"234B","stop":"8AFF8B43EC3E547F","dir":"I","seq":4,"label":"荃灣西","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/8AFF8B43EC3E547F/234B/1"},{"col":"L","op":"CTB","route":"952","stop":"002614","dir":"O","seq":23,"label":"銅鑼灣","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002614/952"},{"col":"L","op":"LWB","route":"A38","stop":"B70D89DFA52011DB","dir":"O","seq":20,"label":"機場","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/B70D89DFA52011DB/A38/1"},{"col":"L","op":"KMB","route":"53","stop":"8AFF8B43EC3E547F","dir":"O","seq":56,"label":"荃灣","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/8AFF8B43EC3E547F/53/1"},{"col":"R","op":"KMB","route":"52X","stop":"1E4E9FB5763C3436","dir":"I","seq":16,"label":"屯門市中心","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/1E4E9FB5763C3436/52X/1"},{"col":"R","op":"CTB","route":"952","stop":"002615","dir":"I","seq":16,"label":"屯門置樂","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002615/952"},{"col":"R","op":"KMB","route":"53","stop":"1E4E9FB5763C3436","dir":"I","seq":17,"label":"元朗","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/1E4E9FB5763C3436/53/1"}]},{"id":"4","slug":"scv3","name":"浪三","leftTitle":"浪翠園第三期站","leftDir":"往九龍／港島／機場","rightTitle":"浪翠園第三期站","rightDir":"往屯門","buses":[{"col":"L","op":"KMB","route":"52X","stop":"30DD3451F8D64883","dir":"O","seq":24,"label":"旺角","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/30DD3451F8D64883/52X/1"},{"col":"L","op":"KMB","route":"234A","stop":"F4FF1AAF9A7EB07A","dir":"O","seq":3,"label":"荃灣西","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/F4FF1AAF9A7EB07A/234A/1"},{"col":"L","op":"KMB","route":"234B","stop":"F4FF1AAF9A7EB07A","dir":"I","seq":3,"label":"荃灣西","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/F4FF1AAF9A7EB07A/234B/1"},{"col":"L","op":"CTB","route":"952","stop":"002613","dir":"O","seq":22,"label":"銅鑼灣","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002613/952"},{"col":"L","op":"LWB","route":"A38","stop":"2BBF7E74B792F4D9","dir":"O","seq":19,"label":"機場","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/2BBF7E74B792F4D9/A38/1"},{"col":"L","op":"KMB","route":"53","stop":"30DD3451F8D64883","dir":"O","seq":55,"label":"荃灣","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/30DD3451F8D64883/53/1"},{"col":"R","op":"KMB","route":"52X","stop":"B5BB97F8CB889AB7","dir":"I","seq":17,"label":"屯門市中心","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/B5BB97F8CB889AB7/52X/1"},{"col":"R","op":"CTB","route":"952","stop":"002695","dir":"I","seq":17,"label":"屯門置樂","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002695/952"},{"col":"R","op":"KMB","route":"53","stop":"B5BB97F8CB889AB7","dir":"I","seq":18,"label":"元朗","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/B5BB97F8CB889AB7/53/1"}]},{"id":"5","slug":"scv4","name":"浪四","leftTitle":"浪翠園第四期站","leftDir":"往九龍／港島／機場","rightTitle":"浪翠園第四期站","rightDir":"往屯門","buses":[{"col":"L","op":"KMB","route":"52X","stop":"C4E03BB27317AF35","dir":"O","seq":23,"label":"旺角","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/C4E03BB27317AF35/52X/1"},{"col":"L","op":"CTB","route":"952","stop":"002611","dir":"O","seq":21,"label":"銅鑼灣","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002611/952"},{"col":"L","op":"LWB","route":"A38","stop":"5D54365755195601","dir":"O","seq":18,"label":"機場","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/5D54365755195601/A38/1"},{"col":"L","op":"KMB","route":"53","stop":"C4E03BB27317AF35","dir":"O","seq":54,"label":"荃灣","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/C4E03BB27317AF35/53/1"},{"col":"R","op":"KMB","route":"52X","stop":"9E4653BA0F25F731","dir":"I","seq":18,"label":"屯門市中心","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/9E4653BA0F25F731/52X/1"},{"col":"R","op":"CTB","route":"952","stop":"002612","dir":"I","seq":18,"label":"屯門置樂","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002612/952"},{"col":"R","op":"KMB","route":"53","stop":"9E4653BA0F25F731","dir":"I","seq":19,"label":"元朗","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/9E4653BA0F25F731/53/1"}]},{"id":"6","slug":"tlt","name":"青龍頭","leftTitle":"青龍頭村站","leftDir":"往九龍／港島／機場","rightTitle":"青龍頭村站","rightDir":"往屯門","buses":[{"col":"L","op":"KMB","route":"52X","stop":"2DFE2D85D53C1114","dir":"O","seq":22,"label":"旺角","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/2DFE2D85D53C1114/52X/1"},{"col":"L","op":"CTB","route":"952","stop":"002675","dir":"O","seq":20,"label":"銅鑼灣","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002675/952"},{"col":"L","op":"LWB","route":"A38","stop":"040BF3E98E34C65C","dir":"O","seq":17,"label":"機場","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/040BF3E98E34C65C/A38/1"},{"col":"L","op":"KMB","route":"53","stop":"2DFE2D85D53C1114","dir":"O","seq":53,"label":"荃灣","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/2DFE2D85D53C1114/53/1"},{"col":"R","op":"KMB","route":"52X","stop":"6A93E2E9F1A3F421","dir":"I","seq":19,"label":"屯門市中心","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/6A93E2E9F1A3F421/52X/1"},{"col":"R","op":"CTB","route":"952","stop":"002610","dir":"I","seq":19,"label":"屯門置樂","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002610/952"},{"col":"R","op":"KMB","route":"53","stop":"6A93E2E9F1A3F421","dir":"I","seq":20,"label":"元朗","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/6A93E2E9F1A3F421/53/1"}]},{"id":"7","slug":"hkg","name":"豪景花園","leftTitle":"豪景花園站","leftDir":"往九龍／港島／機場","rightTitle":"豪景花園商場站","rightDir":"往屯門","buses":[{"col":"L","op":"KMB","route":"52X","stop":"1064E673770C38BC","dir":"O","seq":21,"label":"旺角","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/1064E673770C38BC/52X/1"},{"col":"L","op":"CTB","route":"952","stop":"002608","dir":"O","seq":19,"label":"銅鑼灣","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002608/952"},{"col":"L","op":"KMB","route":"53","stop":"1064E673770C38BC","dir":"O","seq":52,"label":"荃灣","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/1064E673770C38BC/53/1"},{"col":"L","op":"LWB","route":"A38","stop":"040BF3E98E34C65C","dir":"O","seq":17,"label":"機場 (青龍頭村站)","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/040BF3E98E34C65C/A38/1"},{"col":"R","op":"KMB","route":"52X","stop":"2E1127BAF33B34F7","dir":"I","seq":21,"label":"屯門市中心","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/2E1127BAF33B34F7/52X/1"},{"col":"R","op":"CTB","route":"952","stop":"003480","dir":"I","seq":21,"label":"屯門置樂","url":"https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/003480/952"},{"col":"R","op":"KMB","route":"53","stop":"2E1127BAF33B34F7","dir":"I","seq":22,"label":"元朗","url":"https://data.etabus.gov.hk/v1/transport/kmb/eta/2E1127BAF33B34F7/53/1"}]}];
@@ -1702,11 +1919,17 @@
   var busCache = {};
   var busDomCache = {};
   var busReqGen = 0;
+  var wxReqGen = 0;
+  var lastBusUpdLHM = '';
+  var lastBusUpdRHM = '';
+  var lastTdUpdHM = '';
 
   /* Verified Weather State (retains last successful fetch) */
   var wxState = {
     hasRhr: false,
     hasFlw: false,
+    rhrLang: 'zh',
+    flwLang: 'zh',
     temp: null,
     station: '',
     humidity: null,
@@ -1722,6 +1945,46 @@
     flwOutlook: '',
     flwGeneral: ''
   };
+
+  function isEn() {
+    return curLang === 'en';
+  }
+
+  function parseUrlLang() {
+    try {
+      var q = (window.location && window.location.search) ? String(window.location.search) : '';
+      if (!q || q.charAt(0) !== '?') { return ''; }
+      var parts = q.substring(1).split('&');
+      var i;
+      for (i = 0; i < parts.length; i++) {
+        var eq = parts[i].indexOf('=');
+        if (eq > 0) {
+          var k = decodeURIComponent(parts[i].substring(0, eq)).replace(/^\s+|\s+$/g, '').toLowerCase();
+          if (k === 'lang' || k === 'l') {
+            var v = decodeURIComponent(parts[i].substring(eq + 1)).replace(/^\s+|\s+$/g, '').toLowerCase();
+            if (v === 'en' || v === 'eng' || v === 'english') { return 'en'; }
+            if (v === 'zh' || v === 'tc' || v === 'ch' || v === 'zh-hk') { return 'zh'; }
+          }
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function loadInitialLang() {
+    var fromUrl = parseUrlLang();
+    if (fromUrl) {
+      curLang = fromUrl;
+      try { window.localStorage.setItem(LANG_KEY, curLang); } catch (e) {}
+      return;
+    }
+    try {
+      var saved = window.localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'zh') {
+        curLang = saved;
+      }
+    } catch (e2) {}
+  }
 
   /* Verified TD Traffic Speed Map Segment Lengths (km), Isolated Edges & Outbound Routes */
   var SEG_LEN = {"96618":0.349,"96888":0.959,"96622":0.188,"165371":0.581,"279263":0.524,"279262":0.512,"279261":0.602,"279260":0.647,"97332":0.373,"96627":0.019,"97333":0.058,"165372":0.246,"96624":0.109,"95299":0.203,"96943":0.418,"97120":0.659,"96555":0.011,"279253":0.188,"279254":0.422,"97121":0.611,"96633":0.075,"97117":0.58,"96635":0.01,"279249":0.195,"279250":0.532,"95350":0.774,"96658":0.1,"95333":0.153,"96982":0.528,"97002":0.056,"94204":0.172,"93654":0.13,"93655":0.011,"96912":0.552,"96880":0.927,"96612":0.131,"93803":0.282,"93804":0.048,"96606":0.785,"96816":0.483,"279265":0.403,"279264":0.447,"109126":0.011,"109125":0.678,"93112":0.392,"111902":0.184,"111904":0.139,"93086":0.091,"97224":0.157,"270844":0.135,"111733":0.476,"279665":0.329,"111748":0.705,"57723":0.511,"279667":0.498,"279666":0.336,"57382":0.205,"56775":0.07,"261303":0.081,"296288":0.072,"58272":0.041,"58741":0.321,"59916":2.641,"59654":0.528,"58541":0.241,"60107":0.314,"59017":0.063,"279708":0.485,"59479":0.61,"59911":0.255,"60108":0.325,"62005":0.107,"285286":0.094,"279283":0.064,"93425":0.157,"96580":0.378,"96577":0.628,"96587":0.512,"96596":0.441,"163662":0.169,"163668":0.121,"58736":0.234,"57180":0.016,"60111":0.194,"163674":0.016,"59660":0.157,"57187":0.319,"9452":0.287,"8731":0.023,"9719":0.184,"7441":0.143,"7495":0.574,"8807":0.914,"8149":0.125,"7710":0.273,"8680":0.383,"8045":0.169,"9319":0.238,"8320":0.198,"9642":0.032,"9662":0.15,"7407":0.737,"279748":0.715,"106833":0.495,"8791":0.184,"7833":0.195,"8468":0.164,"7507":0.656,"112082":0.117,"112089":0.012,"112090":0.255,"9643":0.342,"9673":0.057,"8010":0.24,"279704":0.425,"107131":0.49,"279703":0.27,"107128":0.381,"106670":0.116,"107140":0.092,"106859":0.02,"107147":0.345,"106857":0.008,"107144":0.142,"107130":0.273,"260835":0.386,"260839":0.218,"260859":0.079,"108073":0.028,"260863":0.047,"260862":0.131,"107788":0.575,"107786":0.152,"107792":0.032,"108009":0.225,"108012":0.216,"103772":0.306,"103793":0.188,"285287":0.08,"285288":0.277,"93850":0.672,"96616":0.115,"97293":0.121,"96617":0.385,"109129":0.074,"96605":1.111,"93465":0.076,"8722":0.862,"8814":0.242,"8720":0.224,"8389":0.178,"8383":0.318,"9753":0.288,"8421":0.097,"8109":1.63,"7805":0.432,"8469":0.925,"8792":0.909,"9934":0.872,"8456":0.562,"8681":0.532,"8669":0.037,"7711":0.403,"110009":0.022,"110004":0.124,"110005":0.009,"110012":0.339,"110013":0.019,"108980":0.267,"112113":0.151,"108981":0.05,"106825":0.882,"105401":0.02,"106148":0.055,"106149":0.02,"105400":0.282,"107162":0.509,"105610":0.079};
@@ -1837,23 +2100,27 @@
     var useDark = false;
     var btn = document.getElementById('themeBtn');
     var night = isNightNow();
+    var en = isEn();
 
     var nextBtnTxt = '';
     if (themeMode === 'dark') {
       useDark = true;
-      nextBtnTxt = '☾ 深色';
+      nextBtnTxt = en ? '☾ Dark' : '☾ 深色';
     } else if (themeMode === 'light') {
       useDark = false;
-      nextBtnTxt = '☀ 淺色';
+      nextBtnTxt = en ? '☀ Light' : '☀ 淺色';
     } else {
       useDark = night;
-      nextBtnTxt = useDark ? '◐ 自動(夜)' : '◐ 自動(日)';
+      nextBtnTxt = en ? (useDark ? '◐ Auto (N)' : '◐ Auto (D)') : (useDark ? '◐ 自動(夜)' : '◐ 自動(日)');
     }
     if (btn && btn.textContent !== nextBtnTxt) {
       btn.textContent = nextBtnTxt;
     }
 
-    var nextBodyCls = useDark ? 'dark' : '';
+    var clsArr = [];
+    if (useDark) { clsArr.push('dark'); }
+    if (en) { clsArr.push('lang-en'); }
+    var nextBodyCls = clsArr.join(' ');
     if (document.body.className !== nextBodyCls) {
       document.body.className = nextBodyCls;
     }
@@ -2081,8 +2348,10 @@
     var md = document.getElementById('dateMD');
     var wk = document.getElementById('dateWk');
     var nextHM = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
-    var nextMD = (now.getMonth() + 1) + '月' + now.getDate() + '日';
-    var nextWk = WEEKDAYS[now.getDay()];
+    var nextMD = isEn()
+      ? (now.getDate() + ' ' + MONTHS_EN[now.getMonth()])
+      : ((now.getMonth() + 1) + '月' + now.getDate() + '日');
+    var nextWk = isEn() ? WEEKDAYS_EN[now.getDay()] : WEEKDAYS[now.getDay()];
     if (hm && hm.textContent !== nextHM) { hm.textContent = nextHM; }
     if (md && md.textContent !== nextMD) { md.textContent = nextMD; }
     if (wk && wk.textContent !== nextWk) { wk.textContent = nextWk; }
@@ -2178,28 +2447,72 @@
   }
 
   function shortIconCaption(icons, rainMm) {
-    if (rainMm > 0) { return '有雨'; }
+    var en = isEn();
+    if (rainMm > 0) { return en ? 'Rain' : '有雨'; }
     var i;
     for (i = 0; i < icons.length; i++) {
       var c = icons[i];
-      if (c === 50) { return '天晴'; }
-      if (c === 51 || c === 52) { return '部分時間有陽光'; }
-      if (c === 53 || c === 54) { return '驟雨'; }
-      if (c === 60) { return '多雲'; }
-      if (c === 61) { return '密雲'; }
-      if (c === 62) { return '微雨'; }
-      if (c === 63) { return '有雨'; }
-      if (c === 64) { return '大雨'; }
-      if (c === 65) { return '雷暴'; }
-      if (c >= 70 && c <= 75 || c === 77) { return '天色良好'; }
-      if (c === 76) { return '大致多雲'; }
-      if (c === 80) { return '大風'; }
+      if (c === 50) { return en ? 'Sunny' : '天晴'; }
+      if (c === 51 || c === 52) { return en ? 'Partly Sunny' : '部分時間有陽光'; }
+      if (c === 53 || c === 54) { return en ? 'Showers' : '驟雨'; }
+      if (c === 60) { return en ? 'Cloudy' : '多雲'; }
+      if (c === 61) { return en ? 'Overcast' : '密雲'; }
+      if (c === 62) { return en ? 'Light Rain' : '微雨'; }
+      if (c === 63) { return en ? 'Rain' : '有雨'; }
+      if (c === 64) { return en ? 'Heavy Rain' : '大雨'; }
+      if (c === 65) { return en ? 'Thunderstorm' : '雷暴'; }
+      if (c >= 70 && c <= 75 || c === 77) { return en ? 'Fine' : '天色良好'; }
+      if (c === 76) { return en ? 'Mainly Cloudy' : '大致多雲'; }
+      if (c === 80) { return en ? 'Windy' : '大風'; }
     }
     return '';
   }
 
-  function compactWxBrief(raw, maxLen) {
+  function formatUvLevel(uvVal, rawDesc) {
+    if (uvVal === null || typeof uvVal !== 'number') { return ''; }
+    if (isEn()) {
+      if (uvVal <= 2) { return 'Low'; }
+      if (uvVal <= 5) { return 'Mod'; }
+      if (uvVal <= 7) { return 'High'; }
+      if (uvVal <= 10) { return 'V.High'; }
+      return 'Extreme';
+    }
+    if (rawDesc && wxState.rhrLang === 'zh') { return rawDesc; }
+    if (uvVal <= 2) { return '低'; }
+    if (uvVal <= 5) { return '中等'; }
+    if (uvVal <= 7) { return '高'; }
+    if (uvVal <= 10) { return '甚高'; }
+    return '極高';
+  }
+
+  function compactWxBrief(raw, maxLenZh, maxLenEn) {
     if (!raw) { return ''; }
+    if (isEn()) {
+      var lim = maxLenEn || 132;
+      var te = String(raw)
+        .replace(/\s+/g, ' ')
+        .replace(/^\s+|\s+$/g, '')
+        .replace(/\s*degrees Celsius/gi, '°C')
+        .replace(/(\d)\s+degrees/gi, '$1°C')
+        .replace(/\s+per cent/gi, '%');
+      if (te.length <= lim) { return te; }
+      var subE = te.substring(0, lim);
+      var bestE = -1;
+      var pE = ['. ', '; '];
+      var k;
+      for (k = 0; k < pE.length; k++) {
+        var idxE = subE.lastIndexOf(pE[k]);
+        if (idxE > bestE) { bestE = idxE; }
+      }
+      if (bestE >= 45) {
+        return subE.substring(0, bestE + 1);
+      }
+      var spIdx = subE.lastIndexOf(' ');
+      if (spIdx >= 40) {
+        return subE.substring(0, spIdx).replace(/[,;:\s]+$/, '') + '...';
+      }
+      return subE.substring(0, lim - 3) + '...';
+    }
     var t = String(raw)
       .replace(/\s+/g, '')
       .replace(/早上市區最低氣溫約/g, '早上最低約')
@@ -2211,8 +2524,8 @@
       .replace(/最低氣溫在/g, '最低約')
       .replace(/氣溫逐漸下降/g, '氣溫漸降')
       .replace(/週末期間/g, '週末');
-    if (t.length <= maxLen) { return t; }
-    var sub = t.substring(0, maxLen);
+    if (t.length <= maxLenZh) { return t; }
+    var sub = t.substring(0, maxLenZh);
     var best = -1;
     var puncs = ['。', '；', '，'];
     var i;
@@ -2223,50 +2536,83 @@
     if (best >= 22) {
       return sub.substring(0, best) + '。';
     }
-    return sub.substring(0, maxLen - 1) + '…';
+    return sub.substring(0, maxLenZh - 1) + '…';
   }
 
   function renderWeatherBrief(skyCap, shortW) {
     var metaEl = document.getElementById('wxBriefMeta');
     var nowEl = document.getElementById('wxBriefNow');
     var outEl = document.getElementById('wxBriefOut');
+    var en = isEn();
 
-    if (metaEl && (wxState.hasRhr || wxState.hasFlw)) {
-      var mParts = [];
-      if (wxState.humidity !== null) { mParts.push('濕度 ' + wxState.humidity + '%'); }
-      if (wxState.rainMm > 0) {
-        mParts.push('雨量 ' + wxState.rainMm + 'mm');
-      } else if (wxState.uvVal !== null) {
-        mParts.push('UV ' + wxState.uvVal + (wxState.uvDesc ? '(' + wxState.uvDesc + ')' : ''));
-      }
-      if (wxState.rhrTime) { mParts.push(wxState.rhrTime + ' 更新'); }
-      metaEl.textContent = mParts.join(' · ');
-    }
-
-    if (nowEl && (wxState.hasRhr || wxState.hasFlw)) {
-      var nowBase = '';
-      if (wxState.specialTips.length > 0 && wxState.specialTips[0]) {
-        nowBase = wxState.specialTips[0];
-        if (wxState.flwFull) { nowBase += ' ' + wxState.flwFull; }
-      } else if (wxState.flwFull) {
-        nowBase = (shortW ? (shortW + '生效。') : '') + wxState.flwFull;
+    if (metaEl) {
+      if (wxState.hasRhr || wxState.hasFlw) {
+        var mParts = [];
+        if (wxState.humidity !== null) {
+          mParts.push((en ? 'RH ' : '濕度 ') + wxState.humidity + '%');
+        }
+        if (wxState.rainMm > 0) {
+          mParts.push((en ? 'Rain ' : '雨量 ') + wxState.rainMm + 'mm');
+        } else if (wxState.uvVal !== null) {
+          var uvLbl = formatUvLevel(wxState.uvVal, wxState.uvDesc);
+          mParts.push('UV ' + wxState.uvVal + (uvLbl ? '(' + uvLbl + ')' : ''));
+        }
+        if (wxState.rhrTime) {
+          mParts.push(wxState.rhrTime + (en ? ' Upd' : ' 更新'));
+        }
+        metaEl.textContent = mParts.join(' · ');
       } else {
-        var rParts = [];
-        if (shortW) { rParts.push(shortW + '現正生效'); }
-        if (skyCap) { rParts.push('現時' + skyCap); }
-        if (wxState.temp !== null) { rParts.push('氣溫 ' + wxState.temp + '°C'); }
-        if (wxState.rainMm > 0) { rParts.push('荃灣雨量 ' + wxState.rainMm + ' 毫米'); }
-        nowBase = rParts.join('，') + (rParts.length ? '。' : '');
-      }
-      if (nowBase) {
-        nowEl.textContent = compactWxBrief(nowBase, 60);
+        metaEl.textContent = en ? 'Connecting to HKO...' : '天文台連線中…';
       }
     }
 
-    if (outEl && wxState.hasFlw) {
-      var outBase = wxState.flwOutlook || wxState.flwGeneral || '';
-      if (outBase) {
-        outEl.textContent = compactWxBrief(outBase, 56);
+    var rhrMatch = (wxState.rhrLang === curLang);
+    var flwMatch = (wxState.flwLang === curLang);
+
+    if (nowEl) {
+      if (wxState.hasRhr || wxState.hasFlw) {
+        var nowBase = '';
+        if (rhrMatch && wxState.specialTips.length > 0 && wxState.specialTips[0]) {
+          nowBase = wxState.specialTips[0];
+          if (flwMatch && wxState.flwFull) { nowBase += ' ' + wxState.flwFull; }
+        } else if (flwMatch && wxState.flwFull) {
+          if (en) {
+            nowBase = (shortW ? (shortW + ' in force. ') : '') + wxState.flwFull;
+          } else {
+            nowBase = (shortW ? (shortW + '生效。') : '') + wxState.flwFull;
+          }
+        } else {
+          var rParts = [];
+          if (en) {
+            if (shortW) { rParts.push(shortW + ' in force'); }
+            if (skyCap) { rParts.push(skyCap); }
+            if (wxState.temp !== null) { rParts.push(wxState.temp + '°C'); }
+            if (wxState.rainMm > 0) { rParts.push('Tsuen Wan rain ' + wxState.rainMm + 'mm'); }
+            nowBase = rParts.join(', ') + (rParts.length ? '.' : '');
+          } else {
+            if (shortW) { rParts.push(shortW + '現正生效'); }
+            if (skyCap) { rParts.push('現時' + skyCap); }
+            if (wxState.temp !== null) { rParts.push('氣溫 ' + wxState.temp + '°C'); }
+            if (wxState.rainMm > 0) { rParts.push('荃灣雨量 ' + wxState.rainMm + ' 毫米'); }
+            nowBase = rParts.join('，') + (rParts.length ? '。' : '');
+          }
+        }
+        if (nowBase) {
+          nowEl.textContent = compactWxBrief(nowBase, 60, 134);
+        }
+      } else {
+        nowEl.textContent = en ? 'Loading live weather from HKO...' : '連線天文台載入即時天氣資訊…';
+      }
+    }
+
+    if (outEl) {
+      if (wxState.hasFlw && flwMatch) {
+        var outBase = wxState.flwOutlook || wxState.flwGeneral || '';
+        if (outBase) {
+          outEl.textContent = compactWxBrief(outBase, 56, 126);
+        }
+      } else {
+        outEl.textContent = en ? 'Loading multi-day outlook from HKO...' : '連線天文台載入未來數日展望…';
       }
     }
   }
@@ -2279,20 +2625,48 @@
     var umbEl = document.getElementById('advUmb');
     var coatEl = document.getElementById('advCoat');
     var windEl = document.getElementById('advWind');
+    var en = isEn();
 
     var warnText = wxState.warnings.join(' ');
     var flw = wxState.flwToday || '';
     var shortW = '';
-    if (warnText.indexOf('暴雨') !== -1) { shortW = '暴雨警告'; }
-    else if (warnText.indexOf('熱帶氣旋') !== -1 || warnText.indexOf('風球') !== -1) { shortW = '風球生效'; }
-    else if (warnText.indexOf('雷暴') !== -1) { shortW = '雷暴警告'; }
-    else if (warnText.indexOf('強烈季候風') !== -1) { shortW = '季候風信號'; }
-    else if (warnText.indexOf('寒冷') !== -1) { shortW = '寒冷警告'; }
-    else if (warnText.indexOf('酷熱') !== -1) { shortW = '酷熱警告'; }
+    if (warnText.indexOf('黑') !== -1 && warnText.indexOf('暴雨') !== -1 || /black rainstorm/i.test(warnText)) {
+      shortW = en ? 'Black Rain' : '黑雨警告';
+    } else if (warnText.indexOf('紅') !== -1 && warnText.indexOf('暴雨') !== -1 || /red rainstorm/i.test(warnText)) {
+      shortW = en ? 'Red Rain' : '紅雨警告';
+    } else if (warnText.indexOf('暴雨') !== -1 || /rainstorm/i.test(warnText)) {
+      shortW = en ? 'Rainstorm' : '暴雨警告';
+    } else if (warnText.indexOf('熱帶氣旋') !== -1 || warnText.indexOf('風球') !== -1 || /tropical cyclone|gale or storm|standby signal|strong wind signal|hurricane signal/i.test(warnText)) {
+      shortW = en ? 'Typhoon' : '風球生效';
+    } else if (warnText.indexOf('雷暴') !== -1 || /thunderstorm/i.test(warnText)) {
+      shortW = en ? 'Thunderstorm' : '雷暴警告';
+    } else if (warnText.indexOf('強烈季候風') !== -1 || /strong monsoon/i.test(warnText)) {
+      shortW = en ? 'Monsoon' : '季候風信號';
+    } else if (warnText.indexOf('寒冷') !== -1 || /cold weather/i.test(warnText)) {
+      shortW = en ? 'Cold Warn' : '寒冷警告';
+    } else if (warnText.indexOf('酷熱') !== -1 || /very hot/i.test(warnText)) {
+      shortW = en ? 'Very Hot' : '酷熱警告';
+    }
 
     var skyCap = shortIconCaption(wxState.icons, wxState.rainMm);
 
     if (!wxState.hasRhr) {
+      if (tempEl) {
+        tempEl.className = 'loading-txt';
+        tempEl.textContent = en ? 'Loading...' : '載入天氣';
+      }
+      if (umbEl) {
+        umbEl.className = 'adv-pill';
+        umbEl.textContent = en ? 'Connecting...' : '連線天文台中';
+      }
+      if (coatEl) {
+        coatEl.className = 'adv-pill';
+        coatEl.textContent = en ? 'Please wait' : '請稍候';
+      }
+      if (windEl) {
+        windEl.className = 'adv-pill';
+        windEl.textContent = en ? 'Live HKO' : '實時更新';
+      }
       renderWeatherBrief(skyCap, shortW);
       return;
     }
@@ -2311,41 +2685,57 @@
       if (ic === 80) { hasWindIcon = true; }
     }
 
+    var hasHeavyRainWarn = (warnText.indexOf('暴雨') !== -1 || warnText.indexOf('雷暴') !== -1 || /rainstorm|thunderstorm/i.test(warnText));
+    var hasFlwRainZh = (flw.indexOf('大雨') !== -1 || flw.indexOf('雷暴') !== -1 || flw.indexOf('驟雨') !== -1 || (flw.indexOf('有雨') !== -1 && flw.indexOf('無雨') === -1));
+    var hasFlwLightRainZh = (flw.indexOf('微雨') !== -1 || flw.indexOf('幾陣雨') !== -1 || flw.indexOf('一兩陣雨') !== -1);
+    var hasFlwLightRainEn = (/light rain|drizzle|a few patches of rain|one or two rain patches|one or two light rain/i.test(flw));
+    var hasFlwRainEn = (!hasFlwLightRainEn && !/no rain/i.test(flw) && /heavy rain|thunderstorm|showers|rainy|rain/i.test(flw));
+
     var rainAlert = false;
-    var umbTxt = '唔使帶遮';
-    if (wxState.rainMm > 0 || warnText.indexOf('暴雨') !== -1 || warnText.indexOf('雷暴') !== -1 || hasRainIcon) {
+    var umbTxt = en ? 'No Umbrella' : '唔使帶遮';
+    if (wxState.rainMm > 0 || hasHeavyRainWarn || hasRainIcon || hasFlwRainZh || hasFlwRainEn) {
       rainAlert = true;
-      umbTxt = '☂ 要帶遮';
-    } else if (flw.indexOf('大雨') !== -1 || flw.indexOf('雷暴') !== -1 || flw.indexOf('驟雨') !== -1 || (flw.indexOf('有雨') !== -1 && flw.indexOf('無雨') === -1)) {
+      umbTxt = en ? '☂ Bring Umbrella' : '☂ 要帶遮';
+    } else if (hasFlwLightRainZh || hasFlwLightRainEn) {
       rainAlert = true;
-      umbTxt = '☂ 要帶遮';
-    } else if (flw.indexOf('微雨') !== -1 || flw.indexOf('幾陣雨') !== -1 || flw.indexOf('一兩陣雨') !== -1) {
-      rainAlert = true;
-      umbTxt = '☂ 帶定遮';
+      umbTxt = en ? '☂ Take Umbrella' : '☂ 帶定遮';
     }
 
     var coatAlert = false;
-    var coatTxt = '唔使厚外套';
-    var hasColdWarn = (warnText.indexOf('寒冷') !== -1 || warnText.indexOf('霜凍') !== -1);
+    var coatTxt = en ? 'No Jacket' : '唔使厚外套';
+    var hasColdWarn = (warnText.indexOf('寒冷') !== -1 || warnText.indexOf('霜凍') !== -1 || /cold weather|frost/i.test(warnText));
     if ((wxState.temp !== null && wxState.temp <= 17) || hasColdWarn) {
       coatAlert = true;
-      coatTxt = '著厚外套';
+      coatTxt = en ? 'Warm Coat' : '著厚外套';
     } else if (wxState.temp !== null && wxState.temp <= 21) {
       coatAlert = false;
-      coatTxt = '著薄外套';
+      coatTxt = en ? 'Light Jacket' : '著薄外套';
     }
 
+    var hasWindWarn = (
+      warnText.indexOf('強烈季候風') !== -1 ||
+      warnText.indexOf('熱帶氣旋') !== -1 ||
+      warnText.indexOf('風球') !== -1 ||
+      (warnText.indexOf('信號') !== -1 && warnText.indexOf('風') !== -1) ||
+      /strong monsoon|tropical cyclone|gale|storm signal|strong wind signal/i.test(warnText)
+    );
+    var hasStrongWindFlw = (
+      flw.indexOf('烈風') !== -1 ||
+      flw.indexOf('暴風') !== -1 ||
+      flw.indexOf('吹強風') !== -1 ||
+      flw.indexOf('清勁至強風') !== -1 ||
+      /gale|storm|strong winds|fresh to strong/i.test(flw)
+    );
+    var hasFreshWindFlw = (flw.indexOf('清勁') !== -1 || /fresh/i.test(flw));
+
     var windAlert = false;
-    var windTxt = '唔大風';
-    if (hasWindIcon || warnText.indexOf('強烈季候風') !== -1 || warnText.indexOf('熱帶氣旋') !== -1 || warnText.indexOf('風球') !== -1 || (warnText.indexOf('信號') !== -1 && warnText.indexOf('風') !== -1)) {
+    var windTxt = en ? 'Calm Wind' : '唔大風';
+    if (hasWindIcon || hasWindWarn || hasStrongWindFlw) {
       windAlert = true;
-      windTxt = '大風';
-    } else if (flw.indexOf('烈風') !== -1 || flw.indexOf('暴風') !== -1 || flw.indexOf('吹強風') !== -1 || flw.indexOf('清勁至強風') !== -1) {
-      windAlert = true;
-      windTxt = '大風';
-    } else if (flw.indexOf('清勁') !== -1) {
+      windTxt = en ? 'Strong Wind' : '大風';
+    } else if (hasFreshWindFlw) {
       windAlert = false;
-      windTxt = '風勢清勁';
+      windTxt = en ? 'Breezy' : '風勢清勁';
     }
 
     if (umbEl) {
@@ -2363,7 +2753,9 @@
 
     var parts = [];
     if (skyCap) { parts.push(skyCap); }
-    if (wxState.humidity !== null) { parts.push('濕度 ' + wxState.humidity + '%'); }
+    if (wxState.humidity !== null) {
+      parts.push((en ? 'RH ' : '濕度 ') + wxState.humidity + '%');
+    }
     if (infoEl) {
       infoEl.textContent = parts.length ? parts.join(' · ') : '';
     }
@@ -2387,10 +2779,18 @@
 
   function fetchWeather() {
     lastWeatherFetchMs = new Date().getTime();
-    xhrGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc', function (txt) {
+    wxReqGen++;
+    var reqGen = wxReqGen;
+    var reqLang = curLang;
+    var hkoLang = (reqLang === 'en') ? 'en' : 'tc';
+
+    xhrGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=' + hkoLang, function (txt) {
+      if (reqGen !== wxReqGen) { return; }
       try {
         var d = JSON.parse(txt);
-        var stationOrder = ['荃灣可觀', '荃灣城門谷', '青衣', '屯門', '深水埗', '香港天文台'];
+        var stationOrder = (reqLang === 'en')
+          ? ['Tsuen Wan Ho Koon', 'Tsuen Wan Shing Mun Valley', 'Tsing Yi', 'Tuen Mun', 'Sham Shui Po', 'Hong Kong Observatory']
+          : ['荃灣可觀', '荃灣城門谷', '青衣', '屯門', '深水埗', '香港天文台'];
         var tList = (d.temperature && d.temperature.data) ? d.temperature.data : [];
         var pickedTemp = null;
         var pickedStn = '';
@@ -2427,8 +2827,9 @@
         }
         if (d.rainfall && d.rainfall.data) {
           var rList = d.rainfall.data;
+          var twPlace = (reqLang === 'en') ? 'Tsuen Wan' : '荃灣';
           for (j = 0; j < rList.length; j++) {
-            if (rList[j].place === '荃灣') {
+            if (rList[j].place === twPlace || rList[j].place === '荃灣' || rList[j].place === 'Tsuen Wan') {
               wxState.rainMm = typeof rList[j].max === 'number' ? rList[j].max : 0;
               break;
             }
@@ -2454,20 +2855,23 @@
           tips = d.specialWxTips;
         }
         wxState.specialTips = tips;
+        wxState.rhrLang = reqLang;
         wxState.hasRhr = true;
         renderWeather();
       } catch (e) {}
     });
 
-    xhrGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=flw&lang=tc', function (txt) {
+    xhrGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=flw&lang=' + hkoLang, function (txt) {
+      if (reqGen !== wxReqGen) { return; }
       try {
         var d = JSON.parse(txt);
         var desc = (d && d.forecastDesc) ? String(d.forecastDesc) : '';
-        var cutIdx = desc.indexOf('明日');
+        var cutIdx = (reqLang === 'en') ? desc.search(/\btomorrow\b/i) : desc.indexOf('明日');
         wxState.flwToday = cutIdx !== -1 ? desc.substring(0, cutIdx) : desc;
         wxState.flwFull = desc;
         wxState.flwOutlook = (d && d.outlook) ? String(d.outlook) : '';
         wxState.flwGeneral = (d && d.generalSituation) ? String(d.generalSituation) : '';
+        wxState.flwLang = reqLang;
         wxState.hasFlw = true;
         renderWeather();
       } catch (e) {}
@@ -2513,15 +2917,31 @@
     });
   }
 
+  function formatBusDestInfo(zhKey) {
+    if (isEn()) {
+      var enDest = BUS_DEST_EN[zhKey] || zhKey;
+      return {
+        txt: 'To ' + enDest,
+        isLong: enDest.length >= 18
+      };
+    }
+    return {
+      txt: '往 ' + zhKey,
+      isLong: zhKey.length >= 7
+    };
+  }
+
   function renderSingleBus(cfg, etasMs, dynDest) {
     var destEl = document.getElementById('bDest' + cfg.idx);
     var etaEl = document.getElementById('bEta' + cfg.idx);
+    var en = isEn();
     if (!etaEl) { return; }
 
     if (destEl) {
-      var dLabel = dynDest || cfg.label;
-      var nextDestTxt = '往 ' + dLabel;
-      var nextDestCls = dLabel.length >= 7 ? 'b-dest long-dest' : 'b-dest';
+      var dKey = dynDest || cfg.label;
+      var dInfo = formatBusDestInfo(dKey);
+      var nextDestTxt = dInfo.txt;
+      var nextDestCls = dInfo.isLong ? 'b-dest long-dest' : 'b-dest';
       if (destEl.textContent !== nextDestTxt) { destEl.textContent = nextDestTxt; }
       if (destEl.className !== nextDestCls) { destEl.className = nextDestCls; }
     }
@@ -2539,19 +2959,19 @@
 
     var html;
     if (upcoming.length === 0) {
-      html = '<span class="eta-none">暫無班次</span>';
+      html = '<span class="eta-none">' + (en ? 'No service' : '暫無班次') + '</span>';
     } else {
       var first = upcoming[0];
       var hasMore = upcoming.length > 1;
       var boxCls = 'eta-first' + (first.mins <= 5 ? ' urgent' : '') + (hasMore ? '' : ' single-eta');
-      var firstTxt = first.mins <= 0 ? '即將' : (first.mins + ' 分');
+      var firstTxt = first.mins <= 0 ? (en ? 'Due' : '即將') : (first.mins + (en ? ' min' : ' 分'));
       html = '<span class="' + boxCls + '">' + firstTxt + '</span>';
 
       if (hasMore) {
         var restParts = [];
         for (i = 1; i < upcoming.length && i < 3; i++) {
           var u = upcoming[i];
-          var mTxt = u.mins <= 0 ? '即將' : (u.mins + '分');
+          var mTxt = u.mins <= 0 ? (en ? 'Due' : '即將') : (u.mins + (en ? 'm' : '分'));
           restParts.push(mTxt + '(' + fmtHM(new Date(u.ms)) + ')');
         }
         html += '<span class="eta-rest">' + restParts.join(' · ') + '</span>';
@@ -2632,22 +3052,41 @@
       }
       if (window.history && typeof window.history.replaceState === 'function') {
         var base = String(loc.href).split('#')[0].split('?')[0];
-        var nextUrl = base + '?stop=' + encodeURIComponent(pair.id);
+        var nextUrl = base + '?stop=' + encodeURIComponent(pair.id) + (isEn() ? '&lang=en' : '');
         window.history.replaceState(null, '', nextUrl);
       }
     } catch (e) {}
   }
 
+  function updateStopHeaderLabels() {
+    var pair = STOP_PAIRS[currentPairIdx] || STOP_PAIRS[0];
+    if (!pair) { return; }
+    var pTr = PAIR_I18N[pair.id];
+    var en = isEn();
+    var lTitle = document.getElementById('leftStopTitle');
+    var lDir = document.getElementById('leftDirBadge');
+    var rTitle = document.getElementById('rightStopTitle');
+    var rDir = document.getElementById('rightDirBadge');
+    if (lTitle) { lTitle.textContent = (en && pTr) ? pTr.leftTitleEn : pair.leftTitle; }
+    if (lDir) { lDir.textContent = en ? 'To Kln / HK / Airport' : pair.leftDir; }
+    if (rTitle) { rTitle.textContent = (en && pTr) ? pTr.rightTitleEn : pair.rightTitle; }
+    if (rDir) { rDir.textContent = en ? 'To Tuen Mun' : pair.rightDir; }
+  }
+
   function updateModalSelectionUI() {
     var hintEl = document.getElementById('stopUrlHint');
+    var en = isEn();
     if (hintEl) {
       hintEl.textContent = '';
     }
     var i;
     for (i = 0; i < STOP_PAIRS.length; i++) {
       var p = STOP_PAIRS[i];
+      var pTr = PAIR_I18N[p.id];
       var btnEl = document.getElementById('stopOpt' + p.id);
       var tagEl = document.getElementById('stopTag' + p.id);
+      var nameEl = document.getElementById('optName' + p.id);
+      var stopsEl = document.getElementById('optStops' + p.id);
       var isAct = (i === currentPairIdx);
       if (btnEl) {
         var baseCls = 'stop-opt-btn';
@@ -2661,8 +3100,14 @@
         }
         btnEl.className = baseCls;
       }
+      if (nameEl && pTr) {
+        nameEl.textContent = en ? pTr.nameEn : p.name;
+      }
+      if (stopsEl && pTr) {
+        stopsEl.textContent = en ? pTr.stopsEn : pTr.stopsZh;
+      }
       if (tagEl) {
-        tagEl.textContent = isAct ? '✓ 目前站點' : '';
+        tagEl.textContent = isAct ? (en ? '✓ Selected' : '✓ 目前站點') : '';
       }
     }
   }
@@ -2671,9 +3116,12 @@
     if (pairIdx < 0 || pairIdx >= STOP_PAIRS.length) { pairIdx = 0; }
     currentPairIdx = pairIdx;
     var pair = STOP_PAIRS[pairIdx];
+    var en = isEn();
     busReqGen++;
     busCache = {};
     busDomCache = {};
+    lastBusUpdLHM = '';
+    lastBusUpdRHM = '';
 
     var leftBuses = [];
     var rightBuses = [];
@@ -2686,23 +3134,18 @@
       }
     }
 
-    var lTitle = document.getElementById('leftStopTitle');
-    var lDir = document.getElementById('leftDirBadge');
-    var rTitle = document.getElementById('rightStopTitle');
-    var rDir = document.getElementById('rightDirBadge');
     var lUpd = document.getElementById('busUpdL');
     var rUpd = document.getElementById('busUpdR');
     var lList = document.getElementById('leftBusList');
 
-    if (lTitle) { lTitle.textContent = pair.leftTitle; }
-    if (lDir) { lDir.textContent = pair.leftDir; }
-    if (rTitle) { rTitle.textContent = pair.rightTitle; }
-    if (rDir) { rDir.textContent = pair.rightDir; }
-    if (lUpd) { lUpd.textContent = '連線中…'; }
-    if (rUpd) { rUpd.textContent = '連線中…'; }
+    updateStopHeaderLabels();
+    if (lUpd) { lUpd.textContent = en ? 'Connecting...' : '連線中…'; }
+    if (rUpd) { rUpd.textContent = en ? 'Connecting...' : '連線中…'; }
     if (lList) {
       lList.className = leftBuses.length <= 4 ? 'bus-list rows-4' : 'bus-list';
     }
+
+    var loadHtml = '<span class="eta-none">' + (en ? 'Loading...' : '載入中…') + '</span>';
 
     BUS_CONFIGS = [];
     for (i = 0; i < 6; i++) {
@@ -2730,10 +3173,11 @@
         }
         if (rtL) { rtL.textContent = cfgL.route; }
         if (dstL) {
-          dstL.textContent = '往 ' + cfgL.label;
-          dstL.className = cfgL.label.length >= 7 ? 'b-dest long-dest' : 'b-dest';
+          var dInfoL = formatBusDestInfo(cfgL.label);
+          dstL.textContent = dInfoL.txt;
+          dstL.className = dInfoL.isLong ? 'b-dest long-dest' : 'b-dest';
         }
-        if (etaL) { etaL.innerHTML = '<span class="eta-none">載入中…</span>'; }
+        if (etaL) { etaL.innerHTML = loadHtml; }
       } else {
         if (rowL) {
           rowL.style.display = 'none';
@@ -2769,10 +3213,11 @@
         }
         if (rtR) { rtR.textContent = cfgR.route; }
         if (dstR) {
-          dstR.textContent = '往 ' + cfgR.label;
-          dstR.className = cfgR.label.length >= 7 ? 'b-dest long-dest' : 'b-dest';
+          var dInfoR = formatBusDestInfo(cfgR.label);
+          dstR.textContent = dInfoR.txt;
+          dstR.className = dInfoR.isLong ? 'b-dest long-dest' : 'b-dest';
         }
-        if (etaR) { etaR.innerHTML = '<span class="eta-none">載入中…</span>'; }
+        if (etaR) { etaR.innerHTML = loadHtml; }
       } else {
         if (rowR) { rowR.style.display = 'none'; }
         if (etaR) { etaR.innerHTML = ''; }
@@ -2804,7 +3249,10 @@
     var pathEl = document.getElementById('siteQrPath');
     var subEl = document.getElementById('siteQrSub');
     if (subEl) {
-      subEl.textContent = '免打字直入 · ' + pair.name;
+      var pTr = PAIR_I18N[pair.id];
+      subEl.textContent = isEn()
+        ? ('Direct link · ' + (pTr ? pTr.nameEn : pair.name))
+        : ('免打字直入 · ' + pair.name);
     }
     if (!qData || !pathEl) { return; }
     var n = qData.n;
@@ -2874,31 +3322,47 @@
     var tabIos = document.getElementById('guideTabIos');
     var tabAnd = document.getElementById('guideTabAnd');
     var tipEl = document.getElementById('guideTipLine');
+    var en = isEn();
 
     if (iosSteps) { iosSteps.style.display = guidePlatform === 'ios' ? 'block' : 'none'; }
     if (andSteps) { andSteps.style.display = guidePlatform === 'android' ? 'block' : 'none'; }
     if (tabIos) { tabIos.className = guidePlatform === 'ios' ? 'guide-tab-btn active' : 'guide-tab-btn'; }
     if (tabAnd) { tabAnd.className = guidePlatform === 'android' ? 'guide-tab-btn active' : 'guide-tab-btn'; }
     if (tipEl) {
-      tipEl.textContent = guidePlatform === 'android'
-        ? '小貼士：先揀好屋苑站點再加到主畫面，由桌面新圖示打開即享全屏橫向兼自動防熄芒'
-        : '小貼士：舊 iPad 如想長開唔熄芒，可去「設定 → 螢幕顯示與亮度 → 自動鎖定」設為「永不」';
+      if (en) {
+        tipEl.textContent = guidePlatform === 'android'
+          ? 'Tip: Select your estate stop before adding to Home screen for fullscreen landscape & wake-lock'
+          : 'Tip: To keep an old iPad screen on, set Settings → Display & Brightness → Auto-Lock to "Never"';
+      } else {
+        tipEl.textContent = guidePlatform === 'android'
+          ? '小貼士：先揀好屋苑站點再加到主畫面，由桌面新圖示打開即享全屏橫向兼自動防熄芒'
+          : '小貼士：舊 iPad 如想長開唔熄芒，可去「設定 → 螢幕顯示與亮度 → 自動鎖定」設為「永不」';
+      }
     }
   }
 
   function prepareGuidePane() {
     renderSiteQrForCurrentStop();
     var env = detectClientEnv();
+    var en = isEn();
     setGuidePlatform(env.isAndroid ? 'android' : 'ios');
     var warnEl = document.getElementById('guideInAppWarn');
     if (!warnEl) { return; }
     if (env.isInApp) {
-      warnEl.textContent = env.isAndroid
-        ? '提示：你正使用 App 內置瀏覽器（如 WhatsApp），請先撳右上角「⋮」揀「喺 Chrome 開啟」再加到主畫面'
-        : '提示：你正使用 App 內置瀏覽器（如 WhatsApp），請先由右下／右上角揀「喺 Safari 開啟」再加至主畫面';
+      if (en) {
+        warnEl.textContent = env.isAndroid
+          ? 'Note: You are in an in-app browser (e.g. WhatsApp). Tap "⋮" → "Open in Chrome" first.'
+          : 'Note: You are in an in-app browser (e.g. WhatsApp). Open in Safari first before adding to Home Screen.';
+      } else {
+        warnEl.textContent = env.isAndroid
+          ? '提示：你正使用 App 內置瀏覽器（如 WhatsApp），請先撳右上角「⋮」揀「喺 Chrome 開啟」再加到主畫面'
+          : '提示：你正使用 App 內置瀏覽器（如 WhatsApp），請先由右下／右上角揀「喺 Safari 開啟」再加至主畫面';
+      }
       warnEl.style.display = 'block';
     } else if (env.isIosAltBrowser) {
-      warnEl.textContent = '提示：iPad / iPhone 建議改用系統內置 Safari 開啟此網頁，全屏加至主畫面效果最穩定';
+      warnEl.textContent = en
+        ? 'Note: On iPad / iPhone, please open this page in Safari for the best fullscreen Home Screen experience.'
+        : '提示：iPad / iPhone 建議改用系統內置 Safari 開啟此網頁，全屏加至主畫面效果最穩定';
       warnEl.style.display = 'block';
     } else {
       warnEl.textContent = '';
@@ -2914,6 +3378,7 @@
     var cofBtn = document.getElementById('coffeeBtn');
     var gdeBtn = document.getElementById('guideBtn');
     var titleEl = document.getElementById('stopModalTitle');
+    var en = isEn();
 
     if (listEl) { listEl.style.display = (modalMode === 'list') ? 'block' : 'none'; }
     if (cofEl) { cofEl.style.display = (modalMode === 'coffee') ? 'block' : 'none'; }
@@ -2926,11 +3391,11 @@
     }
     if (titleEl) {
       if (modalMode === 'coffee') {
-        titleEl.textContent = '請飲杯咖啡';
+        titleEl.textContent = en ? 'Buy Me a Coffee' : '請飲杯咖啡';
       } else if (modalMode === 'guide') {
-        titleEl.textContent = '加到主畫面全屏教學';
+        titleEl.textContent = en ? 'Fullscreen Setup' : '加到主畫面全屏教學';
       } else {
-        titleEl.textContent = '選擇巴士站點';
+        titleEl.textContent = en ? 'Select Bus Stop' : '選擇巴士站點';
       }
     }
   }
@@ -2994,8 +3459,9 @@
         var dynDest = cfg.label;
         for (i = 0; i < matched.length; i++) {
           var item = matched[i];
-          if (i === 0 && cfg.route === '952' && cfg.dir === 'O' && item.dest_tc) {
-            if (String(item.dest_tc).indexOf('金鐘') !== -1) {
+          if (i === 0 && cfg.route === '952' && cfg.dir === 'O') {
+            if ((item.dest_tc && String(item.dest_tc).indexOf('金鐘') !== -1) ||
+                (item.dest_en && /admiralty/i.test(String(item.dest_en)))) {
               dynDest = '金鐘';
             }
           }
@@ -3016,10 +3482,16 @@
         busCache[cfg.idx] = { etasMs: dedup, dynDest: dynDest };
         renderSingleBus(cfg, dedup, dynDest);
 
+        var hmStr = fmtHM(new Date());
+        if (cfg.col === 'L') {
+          lastBusUpdLHM = hmStr;
+        } else {
+          lastBusUpdRHM = hmStr;
+        }
         var updId = cfg.col === 'L' ? 'busUpdL' : 'busUpdR';
         var updEl = document.getElementById(updId);
         if (updEl) {
-          updEl.textContent = fmtHM(new Date()) + ' 更新';
+          updEl.textContent = hmStr + (isEn() ? ' Upd' : ' 更新');
         }
       } catch (e) {}
     });
@@ -3148,7 +3620,7 @@
         if (validCnt === 0) { continue; }
         var tailMin = (r.tailKm / r.tailSpd) * 60;
         var totalMin = Math.max(5, Math.round(sumMin + tailMin + r.baseMin));
-        var labelTxt = '約 ' + totalMin + ' 分鐘';
+        var labelTxt = isEn() ? ('~' + totalMin + ' min') : ('約 ' + totalMin + ' 分鐘');
         var routeQSpd = calcSlowestQuarterSpeed(segs, speedMap);
         var rCls = speedClass(routeQSpd);
 
@@ -3176,9 +3648,10 @@
       if (parsed) {
         lastSpeedMap = parsed;
         renderTraffic(lastSpeedMap);
+        lastTdUpdHM = fmtHM(new Date());
         var tdEl = document.getElementById('tdUpdTxt');
         if (tdEl) {
-          tdEl.textContent = '車速 ' + fmtHM(new Date()) + ' 更新';
+          tdEl.textContent = isEn() ? ('Speed ' + lastTdUpdHM + ' Upd') : ('車速 ' + lastTdUpdHM + ' 更新');
         }
       }
     });
@@ -3196,10 +3669,11 @@
       var cleanUrl = String(loc.href).split('#')[0].split('?')[0];
       var scopeUrl = cleanUrl.replace(/[^\/]*$/, '');
       var activePair = STOP_PAIRS[currentPairIdx] || STOP_PAIRS[0];
-      var startUrl = cleanUrl + '?stop=' + encodeURIComponent(activePair.id);
+      var en = isEn();
+      var startUrl = cleanUrl + '?stop=' + encodeURIComponent(activePair.id) + (en ? '&lang=en' : '');
       var mf = {
-        name: '深井出門口 Dashboard',
-        short_name: '深井出門',
+        name: en ? 'Sham Tseng Departure Dashboard' : '深井出門口 Dashboard',
+        short_name: en ? 'Sham Tseng' : '深井出門',
         start_url: startUrl,
         scope: scopeUrl,
         display: 'fullscreen',
@@ -3279,6 +3753,166 @@
     } catch (e) {}
   }
 
+  function setTxt(id, val) {
+    var el = document.getElementById(id);
+    if (el && el.textContent !== val) {
+      el.textContent = val;
+    }
+  }
+
+  function setAttr(id, attr, val) {
+    var el = document.getElementById(id);
+    if (el && el.getAttribute(attr) !== val) {
+      el.setAttribute(attr, val);
+    }
+  }
+
+  function applyLanguageUI(isUserToggle) {
+    var en = isEn();
+    try {
+      if (document.documentElement) {
+        document.documentElement.lang = en ? 'en' : 'zh-HK';
+      }
+      document.title = en ? 'Sham Tseng Departure Dashboard' : '深井出門口 Dashboard';
+    } catch (e) {}
+
+    applyTheme();
+    tickClock();
+
+    /* Top Bar & Weather Static Labels */
+    setTxt('wxDistrict', en ? 'Sham Tseng' : '深井');
+    setTxt('advTitleLbl', en ? 'Tips:' : '出門：');
+    setTxt('stopBtn', en ? 'Stops' : '站點');
+    setTxt('wxbTagNow', en ? 'Now' : '即時');
+    setTxt('wxbTagOut', en ? 'Outlook' : '展望');
+
+    /* Bus Headers, Update Timestamps & Active Rows */
+    updateStopHeaderLabels();
+    setTxt('busUpdL', lastBusUpdLHM ? (lastBusUpdLHM + (en ? ' Upd' : ' 更新')) : (en ? 'Connecting...' : '連線中…'));
+    setTxt('busUpdR', lastBusUpdRHM ? (lastBusUpdRHM + (en ? ' Upd' : ' 更新')) : (en ? 'Connecting...' : '連線中…'));
+
+    busDomCache = {};
+    var i;
+    for (i = 0; i < BUS_CONFIGS.length; i++) {
+      var cfg = BUS_CONFIGS[i];
+      var cached = busCache[cfg.idx];
+      if (cached) {
+        renderSingleBus(cfg, cached.etasMs, cached.dynDest);
+      } else {
+        var dEl = document.getElementById('bDest' + cfg.idx);
+        var eEl = document.getElementById('bEta' + cfg.idx);
+        if (dEl) {
+          var dInf = formatBusDestInfo(cfg.label);
+          dEl.textContent = dInf.txt;
+          dEl.className = dInf.isLong ? 'b-dest long-dest' : 'b-dest';
+        }
+        if (eEl) {
+          eEl.innerHTML = '<span class="eta-none">' + (en ? 'Loading...' : '載入中…') + '</span>';
+        }
+      }
+    }
+
+    /* Traffic Map Header, Legend, Compass, Home & 8 Destinations */
+    setTxt('mapTitleTxt', en ? 'Live Traffic (From Sham Tseng)' : '實時交通情況（由深井出發）');
+    setAttr('lgOkDot', 'cx', en ? '596' : '644');
+    setAttr('lgOkTxt', 'x', en ? '606' : '654');
+    setTxt('lgOkTxt', en ? 'Smooth' : '暢順');
+    setAttr('lgSlowDot', 'cx', en ? '668' : '698');
+    setAttr('lgSlowTxt', 'x', en ? '678' : '708');
+    setTxt('lgSlowTxt', en ? 'Slow' : '緩慢');
+    setAttr('lgJamDot', 'cx', en ? '726' : '752');
+    setAttr('lgJamTxt', 'x', en ? '736' : '762');
+    setTxt('lgJamTxt', en ? 'Jam' : '擠塞');
+    setTxt('tdUpdTxt', lastTdUpdHM ? ((en ? 'Speed ' : '車速 ') + lastTdUpdHM + (en ? ' Upd' : ' 更新')) : (en ? 'Connecting...' : '車速連線中…'));
+    setTxt('mapNorthTxt', en ? 'N' : '北');
+    setTxt('homeHaloTxt', en ? 'Sham Tseng' : '深井');
+    setTxt('homeNameTxt', en ? 'Sham Tseng' : '深井');
+
+    var rKey;
+    for (rKey in MAP_DEST_EN) {
+      if (MAP_DEST_EN.hasOwnProperty(rKey)) {
+        var mInfo = MAP_DEST_EN[rKey];
+        var dTxt = en ? mInfo.en : rKey;
+        var xPos = en ? mInfo.xEn : mInfo.xZh;
+        setTxt('dnameh-' + rKey, dTxt);
+        setTxt('dname-' + rKey, dTxt);
+        setAttr('dnameh-' + rKey, 'x', xPos);
+        setAttr('dname-' + rKey, 'x', xPos);
+        setAttr('minh-' + rKey, 'x', xPos);
+        setAttr('min-' + rKey, 'x', xPos);
+        if (!lastSpeedMap) {
+          setTxt('minh-' + rKey, en ? 'Loading' : '載入中');
+          setTxt('min-' + rKey, en ? 'Loading' : '載入中');
+        }
+      }
+    }
+    if (lastSpeedMap) {
+      renderTraffic(lastSpeedMap);
+    }
+
+    /* Stop Modal Header, 7 Cards, Coffee Pane & Fullscreen Guide Pane */
+    setTxt('langBtn', en ? '中文' : 'EN');
+    setTxt('guideBtn', en ? '📱 Fullscreen' : '📱 全屏教學');
+    setTxt('coffeeBtn', en ? '☕ Buy me a coffee' : '☕ 覺得好用可以請我飲杯咖啡');
+    setTxt('stopModalClose', en ? '✕ Close' : '✕ 關閉');
+    setTxt('stopModalFoot', en ? 'Selected stop & language are saved automatically' : '點選後會自動記住站點');
+
+    setTxt('coffeeHeading', en ? 'Thanks for Your Support ☕' : '多謝街坊支持 ☕');
+    setTxt('coffeeDesc', en ? 'If this Sham Tseng Departure Dashboard helps your daily commute, feel free to buy me a coffee!' : '如果呢個深井出門口 Dashboard 幫到你日常睇車同交通，歡迎隨心請我飲杯咖啡！');
+    setTxt('coffeeTip1', en ? '· Wall iPad / Tablet: Scan the PayMe QR code on the left with your phone' : '· 平板／掛牆 iPad：用手機掃描左邊 PayMe QR Code');
+    setTxt('coffeeTip2', en ? '· On Mobile: Tap the button below to open PayMe directly' : '· 手機瀏覽：直接撳下面粒掣開啟 PayMe 連結');
+    setTxt('paymeOpenLink', en ? 'Open PayMe Link ↗' : '開啟 PayMe 連結 ↗');
+    setTxt('coffeeBackBtn', en ? '← Back to Stops' : '← 返回站點');
+
+    setTxt('guideBackBtn', en ? '← Back to Stops' : '← 返回站點');
+    setTxt('guideQrTitle', en ? 'Scan with Tablet Camera' : '舊平板相機一掃即開');
+    setTxt('iosS1Pill', en ? 'Step 1' : '第 1 步');
+    setTxt('iosS1Title', en ? 'Tap Safari "Share" Icon' : '撳 Safari「分享」圖示');
+    setTxt('iosS1Desc', en ? 'Scan the QR code with your iPad to open in Safari, then tap the Share square-arrow icon.' : '用舊 iPad 相機掃左邊 QR 開頁後，喺 Safari 頂部或底部撳方框向上箭咀掣。');
+    setTxt('iosS2Pill', en ? 'Step 2' : '第 2 步');
+    setTxt('iosS2Title', en ? 'Tap "Add to Home Screen"' : '揀「加至主畫面」');
+    setTxt('iosS2Desc', en ? 'Choose "Add to Home Screen" then "Add". Open from the new icon for fullscreen without URL bar!' : '選單向下拉揀「加至主畫面」再撳「新增」，由新圖示打開即全屏隱藏網址列！');
+    setTxt('andS1Pill', en ? 'Step 1' : '第 1 步');
+    setTxt('andS1Title', en ? 'Tap Chrome "⋮" Menu' : '撳 Chrome 右上角「⋮」');
+    setTxt('andS1Desc', en ? 'Scan the QR code to open in Chrome, then tap the 3-dot menu icon at the top right.' : '掃左邊 QR 用 Chrome 開啟此頁後，撳網址列右上角嘅三點選單圖示。');
+    setTxt('andS2Pill', en ? 'Step 2' : '第 2 步');
+    setTxt('andS2Title', en ? 'Tap "Add to Home screen"' : '揀「加到主畫面」');
+    setTxt('andS2Desc', en ? 'Tap "Add to Home screen" (or Install app), then launch from the new icon for fullscreen!' : '點選「加到主畫面」（或安裝應用程式），由桌面新圖示打開即全屏兼防熄芒！');
+
+    var safetyEl = document.getElementById('guideSafetyBox');
+    if (safetyEl) {
+      safetyEl.innerHTML = en
+        ? '<div><strong>Battery Safety:</strong> For always-on old tablets, lower brightness (30%–50%), turn off screen at night (updates pause when screen is off &amp; slow down 00:00–06:00), and use a timer plug instead of 24/7 charging.</div><div class="safety-disc"><strong>Disclaimer:</strong> Public transport &amp; traffic data are for reference only and may vary. Please monitor device battery safety.</div>'
+        : '<div><strong>舊機用電安全：</strong>長開請調低螢幕亮度（30%–50%）、夜間熄芒（熄芒自動暫停更新，00:00–06:00 亦會自動減慢更新），並配時間掣插座定時充電，避免老化電池長插滿電發脹。</div><div class="safety-disc"><strong>免責聲明：</strong>本頁僅整合政府及巴士公開數據作參考，班次或路況或有延誤；請自行留意裝置電池及用電安全。</div>';
+    }
+
+    updateModalSelectionUI();
+    setModalView(modalMode);
+    if (modalMode === 'guide') {
+      prepareGuidePane();
+    } else {
+      renderSiteQrForCurrentStop();
+      setGuidePlatform(guidePlatform);
+    }
+
+    renderWeather();
+
+    if (isUserToggle) {
+      var activePair = STOP_PAIRS[currentPairIdx] || STOP_PAIRS[0];
+      if (activePair) { syncUrlStopParam(activePair); }
+      setupDynamicManifest();
+      fetchWeather();
+    }
+  }
+
+  function toggleLanguage() {
+    curLang = isEn() ? 'zh' : 'en';
+    try {
+      window.localStorage.setItem(LANG_KEY, curLang);
+    } catch (e) {}
+    applyLanguageUI(true);
+  }
+
   function wireStopOptionButton(btnId, idx) {
     var el = document.getElementById(btnId);
     if (el) {
@@ -3291,13 +3925,13 @@
 
   function init() {
     detectTrafficSource();
+    loadInitialLang();
+    loadSavedTheme();
     var initStopIdx = loadInitialStopIndex();
     applyStopPair(initStopIdx, false);
+    applyLanguageUI(false);
     setupDynamicManifest();
     fitBoard();
-    loadSavedTheme();
-    tickClock();
-    applyTheme();
     setupWakeLockListeners();
 
     var btn = document.getElementById('themeBtn');
@@ -3307,6 +3941,10 @@
     var sBtn = document.getElementById('stopBtn');
     if (sBtn) {
       sBtn.onclick = openStopModal;
+    }
+    var lBtn = document.getElementById('langBtn');
+    if (lBtn) {
+      lBtn.onclick = toggleLanguage;
     }
     updateGuideBtnVisibility();
     try {
