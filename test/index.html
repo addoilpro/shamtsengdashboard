@@ -995,7 +995,7 @@
   .guide-qr-box {
     float: left;
     width: 214px;
-    height: 210px;
+    height: 214px;
     margin-right: 12px;
     padding: 9px 10px 7px 10px;
     text-align: center;
@@ -1045,6 +1045,87 @@
   }
   .guide-card.col-l {
     margin-right: 12px;
+  }
+  .guide-card.ios-c3 {
+    width: 174px;
+    height: 164px;
+    padding: 9px 10px;
+  }
+  .guide-card.ios-c3.col-l {
+    margin-right: 10px;
+  }
+  .guide-card.ios-c3 .guide-illu-row {
+    height: 36px;
+  }
+  .guide-card.ios-c3 .guide-svg {
+    width: 36px;
+    height: 36px;
+  }
+  .guide-card.ios-c3 .guide-step-pill {
+    margin-left: 6px;
+    margin-top: 6px;
+    padding: 1px 7px;
+    font-size: 12px;
+  }
+  .guide-card.ios-c3 .guide-card-title {
+    margin-top: 6px;
+    font-size: 14.8px;
+    line-height: 19px;
+  }
+  body.lang-en .guide-card.ios-c3 .guide-card-title {
+    font-size: 13.8px;
+    line-height: 18px;
+  }
+  .guide-card.ios-c3 .guide-card-desc {
+    margin-top: 4px;
+    font-size: 12.3px;
+    line-height: 16.8px;
+  }
+  body.lang-en .guide-card.ios-c3 .guide-card-desc {
+    font-size: 11.6px;
+    line-height: 15.8px;
+  }
+  .guide-done-bar {
+    clear: both;
+    float: left;
+    width: 542px;
+    height: 42px;
+    margin-top: 8px;
+    padding: 5px 10px;
+    background-color: #FFFFFF;
+    color: #181816;
+    border: 2px solid #181816;
+    border-radius: 9px 7px 10px 8px;
+    overflow: hidden;
+  }
+  body.dark .guide-done-bar {
+    background-color: #21211E;
+    color: #F4F1EA;
+    border-color: #F4F1EA;
+  }
+  .guide-goose-ico {
+    float: left;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1.5px solid #181816;
+    margin-right: 9px;
+    background-color: #FAF8F2;
+  }
+  body.dark .guide-goose-ico {
+    border-color: #F4F1EA;
+  }
+  .guide-done-txt {
+    display: block;
+    font-size: 13.4px;
+    font-weight: 700;
+    line-height: 28px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.lang-en .guide-done-txt {
+    font-size: 12.6px;
   }
   body.dark .guide-card {
     background-color: #21211E;
@@ -1125,7 +1206,7 @@
   }
   #coffeePane {
     display: none;
-    padding: 26px 34px 0 34px;
+    padding: 20px 34px 0 34px;
     overflow: hidden;
   }
   .coffee-qr-card {
@@ -1176,12 +1257,29 @@
     font-size: 15px;
     line-height: 23px;
     opacity: 0.84;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     padding-left: 12px;
     border-left: 2.2px dashed rgba(24, 24, 22, 0.32);
   }
   body.dark .coffee-tips {
     border-left-color: rgba(244, 241, 234, 0.34);
+  }
+  .coffee-feedback {
+    margin-top: 14px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 20px;
+    border: 1.5px dashed rgba(24, 24, 22, 0.34);
+    border-radius: 8px 6px 9px 7px;
+    opacity: 0.92;
+  }
+  body.dark .coffee-feedback {
+    border-color: rgba(244, 241, 234, 0.36);
+  }
+  .coffee-mail-link {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
   }
   .payme-open-btn {
     display: inline-block;
@@ -1845,12 +1943,26 @@
   body.mobile-mode .modal-coffee-btn {
     height: 30px;
     line-height: 26px;
-    font-size: 12.6px;
-    padding: 0 8px;
-    margin-right: 5px;
+    font-size: 12.1px;
+    padding: 0 7px;
+    margin-right: 4px;
+  }
+  body.mobile-mode .modal-coffee-btn {
+    margin-right: 0;
   }
   body.mobile-mode .modal-lang-btn {
-    min-width: 42px;
+    min-width: 38px;
+  }
+  body.mobile-mode.lang-en .modal-view-btn,
+  body.mobile-mode.lang-en .modal-lang-btn,
+  body.mobile-mode.lang-en .modal-guide-btn,
+  body.mobile-mode.lang-en .modal-coffee-btn {
+    font-size: 11.2px;
+    padding: 0 6px;
+    margin-right: 4px;
+  }
+  body.mobile-mode.lang-en .modal-coffee-btn {
+    margin-right: 0;
   }
   body.mobile-mode .modal-grid {
     padding: 8px 14px 0 14px;
@@ -1901,17 +2013,17 @@
 
   /* Mobile Coffee Pane */
   body.mobile-mode #coffeePane {
-    padding: 14px 20px 0 20px;
+    padding: 12px 20px 0 20px;
   }
   body.mobile-mode .coffee-qr-card {
     float: none;
-    width: 196px;
-    margin: 0 auto 12px auto;
-    padding: 10px 10px 7px 10px;
+    width: 192px;
+    margin: 0 auto 10px auto;
+    padding: 9px 10px 6px 10px;
   }
   body.mobile-mode #paymeQrSvg {
-    width: 172px;
-    height: 172px;
+    width: 168px;
+    height: 168px;
   }
   body.mobile-mode .coffee-qr-cap {
     font-size: 12px;
@@ -1923,79 +2035,85 @@
     padding-top: 2px;
   }
   body.mobile-mode .coffee-heading {
-    font-size: 20px;
-    line-height: 26px;
-    margin-bottom: 6px;
+    font-size: 19.5px;
+    line-height: 25px;
+    margin-bottom: 5px;
     text-align: center;
   }
   body.mobile-mode .coffee-desc {
-    font-size: 14.5px;
-    line-height: 21px;
-    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 8px;
   }
   body.mobile-mode .coffee-tips {
-    font-size: 13.2px;
-    line-height: 19.5px;
-    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 19px;
+    margin-bottom: 12px;
   }
   body.mobile-mode .payme-open-btn,
   body.mobile-mode .payme-back-btn {
-    height: 40px;
-    line-height: 36px;
-    font-size: 14.5px;
+    height: 38px;
+    line-height: 34px;
+    font-size: 14px;
     padding: 0 13px;
+  }
+  body.mobile-mode .coffee-feedback {
+    margin-top: 11px;
+    padding: 7px 10px;
+    font-size: 12.6px;
+    line-height: 18px;
   }
 
   /* Mobile Fullscreen Guide Pane */
   body.mobile-mode #guidePane {
-    padding: 8px 14px 0 14px;
+    padding: 6px 14px 0 14px;
   }
   body.mobile-mode .guide-warn {
-    font-size: 12px;
-    line-height: 16.5px;
-    padding: 4px 9px;
-    margin-bottom: 6px;
+    font-size: 11.6px;
+    line-height: 15.5px;
+    padding: 4px 8px;
+    margin-bottom: 5px;
   }
   body.mobile-mode .guide-bar {
-    height: 32px;
-    margin-bottom: 7px;
+    height: 30px;
+    margin-bottom: 6px;
   }
   body.mobile-mode .guide-tab-btn {
-    height: 30px;
-    line-height: 26px;
+    height: 28px;
+    line-height: 24px;
     padding: 0 9px;
     margin-right: 5px;
-    font-size: 12.2px;
+    font-size: 12px;
   }
   body.mobile-mode .guide-back-right {
-    height: 30px;
-    line-height: 26px;
+    height: 28px;
+    line-height: 24px;
     padding: 0 9px;
-    font-size: 12.2px;
+    font-size: 12px;
   }
   body.mobile-mode .guide-qr-box {
     float: none;
     width: 372px;
-    height: 118px;
+    height: 82px;
     margin-right: 0;
-    margin-bottom: 7px;
-    padding: 8px 12px;
+    margin-bottom: 6px;
+    padding: 6px 10px;
     text-align: left;
     overflow: hidden;
   }
   body.mobile-mode #siteQrSvg {
     float: left;
-    width: 100px;
-    height: 100px;
-    margin: 0 14px 0 0;
+    width: 68px;
+    height: 68px;
+    margin: 0 12px 0 0;
   }
   body.mobile-mode .guide-qr-title {
-    margin-top: 24px;
-    font-size: 15px;
+    margin-top: 13px;
+    font-size: 14px;
   }
   body.mobile-mode .guide-qr-sub {
-    margin-top: 4px;
-    font-size: 12.8px;
+    margin-top: 2px;
+    font-size: 12px;
   }
   body.mobile-mode .guide-steps-wrap {
     float: none;
@@ -2008,6 +2126,70 @@
   }
   body.mobile-mode .guide-card.col-l {
     margin-right: 10px;
+  }
+  body.mobile-mode .guide-card.ios-c3,
+  body.mobile-mode .guide-card.ios-c3.col-l {
+    float: none;
+    display: block;
+    width: 372px;
+    height: auto;
+    margin-right: 0;
+    margin-bottom: 5px;
+    padding: 6px 10px;
+    overflow: hidden;
+  }
+  body.mobile-mode .guide-card.ios-c3 .guide-illu-row {
+    float: left;
+    width: 38px;
+    height: 44px;
+    margin-right: 10px;
+  }
+  body.mobile-mode .guide-card.ios-c3 .guide-svg {
+    width: 38px;
+    height: 38px;
+    margin-top: 3px;
+  }
+  body.mobile-mode .guide-card.ios-c3 .guide-step-pill {
+    display: none;
+  }
+  body.mobile-mode .guide-card.ios-c3 .guide-card-title {
+    margin-top: 0;
+    font-size: 13.8px;
+    line-height: 18.5px;
+  }
+  body.mobile-mode.lang-en .guide-card.ios-c3 .guide-card-title {
+    font-size: 13px;
+    line-height: 17.5px;
+  }
+  body.mobile-mode .guide-card.ios-c3 .guide-card-desc {
+    margin-top: 1px;
+    font-size: 11.8px;
+    line-height: 15.8px;
+  }
+  body.mobile-mode.lang-en .guide-card.ios-c3 .guide-card-desc {
+    font-size: 11.2px;
+    line-height: 15px;
+  }
+  body.mobile-mode .guide-done-bar {
+    float: none;
+    width: 372px;
+    height: auto;
+    margin-top: 0;
+    padding: 6px 10px;
+  }
+  body.mobile-mode .guide-goose-ico {
+    width: 32px;
+    height: 32px;
+    margin-top: 1px;
+  }
+  body.mobile-mode .guide-done-txt {
+    white-space: normal;
+    font-size: 12.2px;
+    line-height: 16.5px;
+  }
+  body.mobile-mode.lang-en .guide-done-txt {
+    font-size: 11.5px;
+    line-height: 15.5px;
   }
   body.mobile-mode .guide-illu-row {
     height: 36px;
@@ -2393,6 +2575,7 @@
             <div>
               <a id="paymeOpenLink" class="payme-open-btn" href="https://payme.hsbc/shamtseng" target="_blank" rel="noopener noreferrer">開啟 PayMe 連結 ↗</a><button id="coffeeBackBtn" type="button" class="payme-back-btn">← 返回站點</button>
             </div>
+            <div id="coffeeFeedback" class="coffee-feedback">有任何意見或提議新功能歡迎 fb 留言俾我或聯絡 <a class="coffee-mail-link" href="mailto:addoilpro@gmail.com">addoilpro@gmail.com</a></div>
           </div>
         </div>
         <div id="guidePane">
@@ -2411,27 +2594,42 @@
               <div id="siteQrSub" class="guide-qr-sub">免打字直入 · 碧堤海韻</div>
             </div>
             <div id="guideIosSteps" class="guide-steps-wrap">
-              <div class="guide-card col-l">
+              <div class="guide-card ios-c3 col-l">
+                <div class="guide-illu-row">
+                  <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                    <rect x="6" y="14" width="48" height="32" rx="16" />
+                    <path d="M 16,24 L 31,24 M 16,30 L 31,30 M 16,36 L 26,36" />
+                  </svg>
+                  <span id="iosS1Pill" class="guide-step-pill">第 1 步</span>
+                </div>
+                <div id="iosS1Title" class="guide-card-title">1. 按網址左邊三劃</div>
+                <div id="iosS1Desc" class="guide-card-desc">先按 Safari 網址列左邊嘅「≡」三劃掣彈出選單。</div>
+              </div>
+              <div class="guide-card ios-c3 col-l">
                 <div class="guide-illu-row">
                   <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
                     <path d="M 19,23 L 14,23 C 11,23 10,25 10,28 L 10,48 C 10,51 12,53 15,53 L 45,53 C 48,53 50,51 50,48 L 50,28 C 50,25 49,23 46,23 L 41,23" />
                     <path d="M 30,38 L 30,8 M 21,17 L 30,8 L 39,17" />
                   </svg>
-                  <span id="iosS1Pill" class="guide-step-pill">第 1 步</span>
-                </div>
-                <div id="iosS1Title" class="guide-card-title">撳 Safari「分享」圖示</div>
-                <div id="iosS1Desc" class="guide-card-desc">用舊 iPad 相機掃左邊 QR 開頁後，喺 Safari 頂部或底部撳方框向上箭咀掣。</div>
-              </div>
-              <div class="guide-card">
-                <div class="guide-illu-row">
-                  <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
-                    <rect x="10" y="10" width="40" height="40" rx="10" />
-                    <path d="M 30,20 L 30,40 M 20,30 L 40,30" />
-                  </svg>
                   <span id="iosS2Pill" class="guide-step-pill">第 2 步</span>
                 </div>
-                <div id="iosS2Title" class="guide-card-title">揀「加至主畫面」</div>
-                <div id="iosS2Desc" class="guide-card-desc">選單向下拉揀「加至主畫面」再撳「新增」，由新圖示打開即全屏隱藏網址列！</div>
+                <div id="iosS2Title" class="guide-card-title">2. 按「共享」鍵</div>
+                <div id="iosS2Desc" class="guide-card-desc">喺彈出選單按「共享」（舊 iPad 可直接撳頂部共享掣）。</div>
+              </div>
+              <div class="guide-card ios-c3">
+                <div class="guide-illu-row">
+                  <svg class="guide-svg" viewBox="0 0 60 60" aria-hidden="true">
+                    <rect x="11" y="11" width="38" height="38" rx="9" />
+                    <path d="M 30,20 L 30,40 M 20,30 L 40,30" />
+                  </svg>
+                  <span id="iosS3Pill" class="guide-step-pill">第 3 步</span>
+                </div>
+                <div id="iosS3Title" class="guide-card-title">3. 檢視更多 → 主畫面</div>
+                <div id="iosS3Desc" class="guide-card-desc">先按「檢視更多」，最後搵到並按「加至主畫面」按鈕。</div>
+              </div>
+              <div id="iosDoneBar" class="guide-done-bar">
+                <img id="guideGooseImg" class="guide-goose-ico" alt="" />
+                <span id="iosDoneTxt" class="guide-done-txt">最後喺主畫面見到隻鵝就成功！由隻鵝打開即全屏無網址列</span>
               </div>
             </div>
             <div id="guideAndroidSteps" class="guide-steps-wrap" style="display:none">
@@ -4662,7 +4860,7 @@
     }
     if (titleEl) {
       if (modalMode === 'coffee') {
-        titleEl.textContent = en ? 'Buy Me a Coffee' : '請飲杯咖啡';
+        titleEl.textContent = en ? 'Buy me a coffee' : '請我飲咖啡';
       } else if (modalMode === 'guide') {
         titleEl.textContent = en ? 'Fullscreen Setup' : '加到主畫面全屏教學';
       } else {
@@ -5129,15 +5327,25 @@
     setTxt('coffeeTip2', en ? '· On Mobile: Tap the button below to open PayMe directly' : '· 手機瀏覽：直接撳下面粒掣開啟 PayMe 連結');
     setTxt('paymeOpenLink', en ? 'Open PayMe Link ↗' : '開啟 PayMe 連結 ↗');
     setTxt('coffeeBackBtn', en ? '← Back to Stops' : '← 返回站點');
+    var cfFbEl = document.getElementById('coffeeFeedback');
+    if (cfFbEl) {
+      cfFbEl.innerHTML = en
+        ? 'For any feedback or feature ideas, feel free to leave a comment on FB or contact <a class="coffee-mail-link" href="mailto:addoilpro@gmail.com">addoilpro@gmail.com</a>'
+        : '有任何意見或提議新功能歡迎 fb 留言俾我或聯絡 <a class="coffee-mail-link" href="mailto:addoilpro@gmail.com">addoilpro@gmail.com</a>';
+    }
 
     setTxt('guideBackBtn', en ? '← Back to Stops' : '← 返回站點');
     setTxt('guideQrTitle', en ? 'Scan with Tablet Camera' : '舊平板相機一掃即開');
     setTxt('iosS1Pill', en ? 'Step 1' : '第 1 步');
-    setTxt('iosS1Title', en ? 'Tap Safari "Share" Icon' : '撳 Safari「分享」圖示');
-    setTxt('iosS1Desc', en ? 'Scan the QR code with your iPad to open in Safari, then tap the Share square-arrow icon.' : '用舊 iPad 相機掃左邊 QR 開頁後，喺 Safari 頂部或底部撳方框向上箭咀掣。');
+    setTxt('iosS1Title', en ? '1. Tap "≡" by URL' : '1. 按網址左邊三劃');
+    setTxt('iosS1Desc', en ? 'Tap the 3-line menu icon on the left of the Safari address bar.' : '先按 Safari 網址列左邊嘅「≡」三劃掣彈出選單。');
     setTxt('iosS2Pill', en ? 'Step 2' : '第 2 步');
-    setTxt('iosS2Title', en ? 'Tap "Add to Home Screen"' : '揀「加至主畫面」');
-    setTxt('iosS2Desc', en ? 'Choose "Add to Home Screen" then "Add". Open from the new icon for fullscreen without URL bar!' : '選單向下拉揀「加至主畫面」再撳「新增」，由新圖示打開即全屏隱藏網址列！');
+    setTxt('iosS2Title', en ? '2. Tap "Share"' : '2. 按「共享」鍵');
+    setTxt('iosS2Desc', en ? 'Tap "Share" in the popup menu (old iPads: tap the top Share icon).' : '喺彈出選單按「共享」（舊 iPad 可直接撳頂部共享掣）。');
+    setTxt('iosS3Pill', en ? 'Step 3' : '第 3 步');
+    setTxt('iosS3Title', en ? '3. View More → Add' : '3. 檢視更多 → 主畫面');
+    setTxt('iosS3Desc', en ? 'Tap "View More" first, then find and tap "Add to Home Screen".' : '先按「檢視更多」，最後搵到並按「加至主畫面」按鈕。');
+    setTxt('iosDoneTxt', en ? 'Seeing the goose icon on your Home Screen means success — tap it for fullscreen!' : '最後喺主畫面見到隻鵝就成功！由隻鵝打開即全屏無網址列');
     setTxt('andS1Pill', en ? 'Step 1' : '第 1 步');
     setTxt('andS1Title', en ? 'Tap Chrome "⋮" Menu' : '撳 Chrome 右上角「⋮」');
     setTxt('andS1Desc', en ? 'Scan the QR code to open in Chrome, then tap the 3-dot menu icon at the top right.' : '掃左邊 QR 用 Chrome 開啟此頁後，撳網址列右上角嘅三點選單圖示。');
@@ -5199,7 +5407,7 @@
     var mob = isMobileActive();
     setTxt('viewModeBtn', mob ? (en ? '🖥 Tablet' : '🖥 平板版') : (en ? '📱 Mobile' : '📱 手機版'));
     setTxt('coffeeBtn', mob
-      ? (en ? '☕ Coffee' : '☕ 請飲咖啡')
+      ? (en ? '☕ Buy me a coffee' : '☕ 請我飲咖啡')
       : (en ? '☕ Buy me a coffee' : '☕ 覺得好用可以請我飲杯咖啡'));
   }
 
@@ -5243,6 +5451,10 @@
     fitBoard();
     setupDynamicManifest();
     setupWakeLockListeners();
+    var gGooseEl = document.getElementById('guideGooseImg');
+    if (gGooseEl) {
+      gGooseEl.src = ICON_DATA_URI;
+    }
 
     var btn = document.getElementById('themeBtn');
     if (btn) {
